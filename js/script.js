@@ -1,252 +1,128 @@
-/* eslint-disable no-undef */
-/* If you're using ESLint, disable or adjust rules as needed */
+/**
+ * Safe, dependency-free UI helpers.
+ * Everything is guarded so pages without matching elements won't throw.
+ */
 
-//////////////////////////////////////////////////////////////
-// HAMBURGER MENU & NAV
-//////////////////////////////////////////////////////////////
-$(document).ready(function() {
-  // Toggle hamburger & nav
-  $('.hamburger').on('click', function() {
-    const $this = $(this);
-    const $nav = $('.main-nav');
-    const isExpanded = $this.attr('aria-expanded') === 'true';
+document.addEventListener('DOMContentLoaded', () => {
+  const qs = (sel) => document.querySelector(sel);
+  const qsa = (sel) => Array.from(document.querySelectorAll(sel));
 
-    $this.attr('aria-expanded', !isExpanded);
-    $nav.toggleClass('open');
+  // Hamburger toggle (if present)
+  const hamburger = qs('.hamburger');
+  const mainNav = qs('.main-nav');
+  if (hamburger && mainNav) {
+    const toggleNav = () => {
+      const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+      hamburger.setAttribute('aria-expanded', String(!isExpanded));
+      mainNav.classList.toggle('open', !isExpanded);
+      if (!isExpanded) {
+        const firstLink = mainNav.querySelector('a');
+        if (firstLink) firstLink.focus();
+      }
+    };
+    hamburger.addEventListener('click', toggleNav);
 
-    // Focus on the first nav link when opened
-    if (!isExpanded) {
-      $nav.find('a').first().focus();
-    }
-  });
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !mainNav.contains(e.target)) {
+        mainNav.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
 
-  // Close nav if clicking outside
-  $(document).on('click', function(event) {
-    if (!$(event.target).closest('.hamburger, .main-nav').length) {
-      $('.main-nav').removeClass('open');
-      $('.hamburger').attr('aria-expanded', 'false');
-    }
-  });
-
-  // Close nav on Escape
-  $(document).on('keydown', function(event) {
-    if (event.key === 'Escape') {
-      $('.main-nav').removeClass('open');
-      $('.hamburger').attr('aria-expanded', 'false');
-    }
-  });
-
-
-  //////////////////////////////////////////////////////////////
-  // SMOOTH SCROLLING FOR ANCHOR LINKS
-  //////////////////////////////////////////////////////////////
-  $('a[href^="#"]').on('click', function(e) {
-    e.preventDefault();
-    const targetId = $(this).attr('href');
-    if ($(targetId).length) {
-      $('html, body').animate(
-        { scrollTop: $(targetId).offset().top },
-        600
-      );
-    }
-  });
-
-
-  //////////////////////////////////////////////////////////////
-  // FADE-IN ANIMATIONS ON SCROLL
-  //////////////////////////////////////////////////////////////
-  function isInViewport($el) {
-    const rect = $el[0].getBoundingClientRect();
-    return rect.top < window.innerHeight * 0.85;
-  }
-
-  function checkFadeIn() {
-    $('section').each(function() {
-      const $sec = $(this);
-      if ($sec.hasClass('before-animate') && isInViewport($sec)) {
-        $sec.addClass('animate').removeClass('before-animate');
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        mainNav.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
       }
     });
   }
 
-  $(window).on('scroll resize', checkFadeIn);
-  $('section').addClass('before-animate');
+  // Smooth scrolling for on-page anchors
+  qsa('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const targetId = link.getAttribute('href') || '';
+      if (targetId.length <= 1) return;
+      const target = qs(targetId);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Fade-in on scroll
+  const sections = qsa('section');
+  const checkFadeIn = () => {
+    sections.forEach((sec) => {
+      if (sec.classList.contains('before-animate')) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.85) {
+          sec.classList.add('animate');
+          sec.classList.remove('before-animate');
+        }
+      }
+    });
+  };
+  sections.forEach((sec) => sec.classList.add('before-animate'));
+  window.addEventListener('scroll', checkFadeIn);
+  window.addEventListener('resize', checkFadeIn);
   checkFadeIn();
 
-
-  //////////////////////////////////////////////////////////////
-  // TYPEWRITER EFFECT (Hero Headline)
-  //////////////////////////////////////////////////////////////
-  const $heroHeadline = $('#heroHeadline');
-  const headlineText = 'SAFE FUN TRAINING';
-  let index = 0;
-
-  function typeWriter() {
-    if (index < headlineText.length) {
-      $heroHeadline.text($heroHeadline.text() + headlineText.charAt(index));
-      index++;
-      setTimeout(typeWriter, 150);
-    } else {
-      $heroHeadline.css('border-right', 'none');
-    }
-  }
-
-  if ($heroHeadline.length) {
-    // Debugging log
-    console.log('Typewriter Effect Initialized');
-    $heroHeadline.text('');
-    $heroHeadline.css({
-      'white-space': 'nowrap',
-      overflow: 'hidden',
-      'border-right': '2px solid #e63946'
-    });
+  // Typewriter effect
+  const heroHeadline = qs('#heroHeadline');
+  if (heroHeadline) {
+    const headlineText = 'SAFE FUN TRAINING';
+    let index = 0;
+    heroHeadline.textContent = '';
+    heroHeadline.style.whiteSpace = 'nowrap';
+    heroHeadline.style.overflow = 'hidden';
+    heroHeadline.style.borderRight = '2px solid #e63946';
+    const typeWriter = () => {
+      if (index < headlineText.length) {
+        heroHeadline.textContent += headlineText.charAt(index);
+        index += 1;
+        setTimeout(typeWriter, 150);
+      } else {
+        heroHeadline.style.borderRight = 'none';
+      }
+    };
     setTimeout(typeWriter, 500);
   }
 
+  // Scroll-to-top
+  const scrollToTop = qs('#scrollToTop');
+  if (scrollToTop) {
+    const toggleBtn = () => {
+      scrollToTop.style.display = window.scrollY > 300 ? 'block' : 'none';
+    };
+    window.addEventListener('scroll', toggleBtn);
+    scrollToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    toggleBtn();
+  }
 
-  //////////////////////////////////////////////////////////////
-  // SCROLL-TO-TOP BUTTON
-  //////////////////////////////////////////////////////////////
-  const $scrollToTop = $('#scrollToTop');
-  $(window).on('scroll', function() {
-    if ($(this).scrollTop() > 300) {
-      $scrollToTop.fadeIn();
-    } else {
-      $scrollToTop.fadeOut();
-    }
-  });
-  $scrollToTop.on('click', function() {
-    $('html, body').animate({ scrollTop: 0 }, 600);
-  });
-
-
-  //////////////////////////////////////////////////////////////
-  // NAVBAR SHRINK ON SCROLL (optional)
-  //////////////////////////////////////////////////////////////
-  $(window).on('scroll', function() {
-    if ($(this).scrollTop() > 100) {
-      $('.site-header').addClass('shrink');
-    } else {
-      $('.site-header').removeClass('shrink');
-    }
-  });
-
-
-  //////////////////////////////////////////////////////////////
-  // SCROLL PROGRESS BAR
-  //////////////////////////////////////////////////////////////
-  $(window).on('scroll', function() {
-    const totalHeight = $(document).height() - $(window).height();
-    const progress = ($(this).scrollTop() / totalHeight) * 100;
-    $('#scrollProgress').css('width', progress + '%');
-  });
-
-
-  //////////////////////////////////////////////////////////////
-  // MODAL POPUP (Welcome Message)
-  //////////////////////////////////////////////////////////////
-  const $popupModal = $('#popupModal');
-  const $closeModalBtn = $('#closeModal');
-
-  if ($closeModalBtn.length) {
-    $closeModalBtn.on('click', function() {
-      $popupModal.fadeOut();
+  // Navbar shrink
+  const siteHeader = qs('.site-header');
+  if (siteHeader) {
+    window.addEventListener('scroll', () => {
+      siteHeader.classList.toggle('shrink', window.scrollY > 100);
     });
   }
 
-  // Show modal after X seconds
-  setTimeout(function() {
-    if ($popupModal.length) {
-      $popupModal.css('display', 'flex'); // or fadeIn
-    }
-  }, 3000);
-
-
-  //////////////////////////////////////////////////////////////
-  // EXIT INTENT LOGIC
-  //////////////////////////////////////////////////////////////
-  const $exitPopup = $('#exitPopup');
-  const $exitFormClose = $('.close-popup');
-  let exitShown = false;
-
-  function showExitPopup() {
-    if (!exitShown && $exitPopup.length) {
-      $exitPopup.css('display', 'flex');
-      exitShown = true;
-    }
-  }
-
-  // Mouseleave top detection
-  $(document).on('mouseout', function(e) {
-    if (e.clientY < 50) {
-      showExitPopup();
-    }
-  });
-
-  // Close exit popup
-  if ($exitFormClose.length) {
-    $exitFormClose.on('click', function() {
-      $exitPopup.fadeOut();
+  // Scroll progress
+  const scrollProgress = qs('#scrollProgress');
+  if (scrollProgress) {
+    window.addEventListener('scroll', () => {
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
+      scrollProgress.style.width = `${progress}%`;
     });
   }
-});
 
-//////////////////////////////////////////////////////////////
-// EXIT-POPUP FORM SUBMIT HANDLER (if needed)
-////////////////////////////////////////////////////////////
-document.addEventListener('DOMContentLoaded', function() {
-  const exitPopup = document.getElementById('exitPopup');
-  const exitForm = document.getElementById('exitEmailForm');
-  const exitFeedback = document.getElementById('exitFeedback');
-
-  if (exitForm) {
-    exitForm.addEventListener('submit', function(event) {
-      event.preventDefault();
-      const email = document.getElementById('exitEmail').value;
-
-      // Placeholder fetch
-      fetch('https://your-email-api.com/subscribe', { // Update with your real endpoint
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email })
-      })
-        .then(response => response.json())
-        .then(data => {
-          if (data.success) {
-            exitFeedback.textContent = 'Success! Check your email for your free guide.';
-            exitFeedback.style.color = 'green';
-            exitForm.reset();
-            setTimeout(() => { exitPopup.style.display = 'none'; }, 3000);
-          } else {
-            exitFeedback.textContent = 'Oops! Something went wrong.';
-            exitFeedback.style.color = 'red';
-          }
-        })
-        .catch(error => {
-          exitFeedback.textContent = 'Error: Unable to process request.';
-          exitFeedback.style.color = 'red';
-        });
+  // Parallax background if heroSection exists
+  const heroSection = qs('#heroSection');
+  if (heroSection) {
+    window.addEventListener('scroll', () => {
+      const offset = window.scrollY * 0.5;
+      heroSection.style.backgroundPosition = `center calc(50% + ${offset}px)`;
     });
-  }
-});
-
-window.addEventListener('scroll', function() {
-    const scrollY = window.scrollY;
-    // Adjust the 0.5 multiplier as desired for a faster/slower parallax
-    const offset = scrollY * 0.5; 
-    document.getElementById('heroSection').style.backgroundPosition = `center calc(50% + ${offset}px)`;
-  });
-const popupModal = document.getElementById('popupModal');
-
-// On open:
-popupModal.setAttribute('tabindex', '-1');
-popupModal.focus();
-
-// On close:
-popupModal.removeAttribute('tabindex');
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    popupModal.style.display = 'none';
   }
 });
