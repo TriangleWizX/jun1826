@@ -37,7 +37,7 @@ const CALENDLY_BOOKING_URL = 'https://calendly.com/senseisandy?background_color=
 const defaultDecisionConfig = {
   pricingVisibility: 'site-wide',
   primaryCtaLabel: 'Reserve Free Intro',
-  primaryCtaUrl: '/book-free-intro',
+  primaryCtaUrl: '/free-bjj-intro-tannersville-ny',
   secondaryCtaLabel: 'Text Sandy First',
   secondaryCtaUrl: 'sms:+19177368649'
 };
@@ -169,15 +169,15 @@ window.SENSEI_DECISIONS = decisionOverrides;
   };
 
   const resolveIntroPath = (lane) => {
-    return '/book-free-intro';
+    return '/free-bjj-intro-tannersville-ny';
   };
 
   const normalizeLegacyIntroPath = (pathname) => {
     if (!pathname) return '';
     const normalized = pathname.replace(/\/+$/, '').toLowerCase() || '/';
-    const legacyMatch = normalized.match(/^\/book-free-intro(kids|teens|adults)$/);
+    const legacyMatch = normalized.match(/^\/free-bjj-intro-tannersville-ny(kids|teens|adults)$/);
     if (!legacyMatch) return '';
-    return `/book-free-intro/${legacyMatch[1]}`;
+    return `/free-bjj-intro-tannersville-ny/${legacyMatch[1]}`;
   };
 
   const isSenseiHost = (hostname) => {
@@ -188,10 +188,10 @@ window.SENSEI_DECISIONS = decisionOverrides;
   const isBookIntroPath = (pathname) => {
     if (!pathname) return false;
     const normalized = (normalizeLegacyIntroPath(pathname) || pathname.replace(/\/+$/, '').toLowerCase()) || '/';
-    return normalized === '/book-free-intro'
-      || normalized === '/book-free-intro/kids'
-      || normalized === '/book-free-intro/teens'
-      || normalized === '/book-free-intro/adults';
+    return normalized === '/free-bjj-intro-tannersville-ny'
+      || normalized === '/free-bjj-intro-tannersville-ny/kids'
+      || normalized === '/free-bjj-intro-tannersville-ny/teens'
+      || normalized === '/free-bjj-intro-tannersville-ny/adults';
   };
 
   const buildBookIntroUrl = ({ base, loc, src, lane } = {}) => {
@@ -244,8 +244,8 @@ const defaultSenseiConfig = {
   newStudentSpots: 3,
   grandSlamSpots: 3,
   calendlyUrl: 'https://calendly.com/senseisandy?background_color=f8f8f8&primary_color=68963c&text_color=333',
-  canonicalIntroUrl: 'https://senseisandy.com/book-free-intro',
-  bookIntroUrl: 'https://senseisandy.com/book-free-intro',
+  canonicalIntroUrl: 'https://senseisandy.com/free-bjj-intro-tannersville-ny',
+  bookIntroUrl: 'https://senseisandy.com/free-bjj-intro-tannersville-ny',
   kidsCalendlyUrl: 'https://calendly.com/senseisandy/free-first-class-youth-ages-5-17',
   teensCalendlyUrl: 'https://calendly.com/senseisandy/free-first-class-youth-ages-5-17',
   adultsCalendlyUrl: 'https://calendly.com/senseisandy/free-first-class-adult-bjj',
@@ -253,7 +253,7 @@ const defaultSenseiConfig = {
   tannersvilleCalendlyUrl: 'https://calendly.com/senseisandy?background_color=f8f8f8&primary_color=68963c&text_color=333',
   smsNumber: '+19177368649',
   primaryCtaLabel: 'Reserve Free Intro',
-  primaryCtaUrl: '/book-free-intro',
+  primaryCtaUrl: '/free-bjj-intro-tannersville-ny',
   secondaryCtaLabel: 'Text Sandy First',
   secondaryCtaUrl: 'sms:+19177368649',
   laneAges: {
@@ -355,25 +355,25 @@ window.SECONDARY_CTA_URL = SECONDARY_CTA_URL;
   const normalizeBookPath = (pathname) => {
     if (!pathname) return '';
     const normalized = pathname.replace(/\/+$/, '').toLowerCase() || '/';
-    const legacyMatch = normalized.match(/^\/book-free-intro(kids|teens|adults)$/);
-    if (legacyMatch) return `/book-free-intro/${legacyMatch[1]}`;
+    const legacyMatch = normalized.match(/^\/free-bjj-intro-tannersville-ny(kids|teens|adults)$/);
+    if (legacyMatch) return `/free-bjj-intro-tannersville-ny/${legacyMatch[1]}`;
     return normalized;
   };
 
   const getLaneFromBookPath = (pathname) => {
     const normalized = normalizeBookPath(pathname);
-    if (normalized === '/book-free-intro/kids') return 'kids';
-    if (normalized === '/book-free-intro/teens') return 'teens';
-    if (normalized === '/book-free-intro/adults') return 'adults';
+    if (normalized === '/free-bjj-intro-tannersville-ny/kids') return 'kids';
+    if (normalized === '/free-bjj-intro-tannersville-ny/teens') return 'teens';
+    if (normalized === '/free-bjj-intro-tannersville-ny/adults') return 'adults';
     return '';
   };
 
   const isBookIntroPath = (pathname) => {
     const normalized = normalizeBookPath(pathname);
-    return normalized === '/book-free-intro'
-      || normalized === '/book-free-intro/kids'
-      || normalized === '/book-free-intro/teens'
-      || normalized === '/book-free-intro/adults';
+    return normalized === '/free-bjj-intro-tannersville-ny'
+      || normalized === '/free-bjj-intro-tannersville-ny/kids'
+      || normalized === '/free-bjj-intro-tannersville-ny/teens'
+      || normalized === '/free-bjj-intro-tannersville-ny/adults';
   };
 
   const buildLocationRegex = (phrases) => {
@@ -619,7 +619,7 @@ window.SECONDARY_CTA_URL = SECONDARY_CTA_URL;
     setText('[data-lane-age="teens"]', laneAges.teens);
     setText('[data-lane-age="adults"]', laneAges.adults);
 
-    // Keep internal /book-free-intro links canonical (clean URL, no tracking params).
+    // Keep internal /free-bjj-intro-tannersville-ny links canonical (clean URL, no tracking params).
     if (typeof window.buildBookIntroUrl === 'function') {
       document.querySelectorAll('a[href]').forEach((link) => {
         const rawHref = link.getAttribute('href');

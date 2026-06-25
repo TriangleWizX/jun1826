@@ -2056,9 +2056,12 @@ body[data-layout="booking"] .ss-book .schedule-location-switch .text-muted a[hre
     contain: none !important;
   }
 
-  .navbar-collapse,
-  .ss-mobile-menu,
-  .collapse.show {
+  .navbar .navbar-collapse.show,
+  .navbar .navbar-collapse.collapsing,
+  .ss-nav .navbar-collapse.show,
+  .ss-nav .navbar-collapse.collapsing,
+  .ss-mobile-menu.show,
+  .ss-mobile-menu.is-open {
     position: absolute !important;
     top: 100% !important;
     left: 0;
@@ -4415,4 +4418,280 @@ body.page-schedule .ss-main::before {
   .page-schedule .ss-day-column-card .ss-double-bezel-inner {
     padding: 1rem 0.95rem;
   }
+}
+
+/* HIGH-END VISUAL DESIGN OVERRIDES */
+body.page-schedule {
+  background-color: #ffffff;
+  color: #111111;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fluid Island Nav */
+.page-schedule nav.navbar {
+  position: fixed;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 9999px;
+  padding: 0.5rem 1.5rem;
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.05);
+  z-index: 50;
+  transition: all 0.7s cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (max-width: 768px) {
+  .page-schedule nav.navbar {
+    top: 1rem;
+    width: calc(100% - 2rem);
+    border-radius: 2rem;
+  }
+}
+
+/* Macro Whitespace */
+.page-schedule .ss-section, .page-schedule section {
+  padding-top: clamp(6rem, 15vw, 10rem) !important;
+  padding-bottom: clamp(6rem, 15vw, 10rem) !important;
+}
+
+/* Typography */
+.page-schedule h1, .page-schedule h2, .page-schedule h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #050505;
+}
+
+.page-schedule h1 {
+  font-size: clamp(3rem, 8vw, 5rem) !important;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+}
+
+.page-schedule h2 {
+  font-size: clamp(2.5rem, 6vw, 4rem) !important;
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+}
+
+.page-schedule .ss-eyebrow, .page-schedule .ss-eyebrow-badge {
+  display: inline-block;
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  background: rgba(0,0,0,0.04);
+  color: #111;
+  margin-bottom: 1.5rem;
+}
+
+/* Double-Bezel Containers */
+.page-schedule .ss-double-bezel {
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  padding: 0.5rem;
+  border-radius: 2rem;
+  box-shadow: 0 40px 80px -20px rgba(0,0,0,0.05);
+}
+.page-schedule .ss-double-bezel-inner {
+  background: #ffffff;
+  border-radius: calc(2rem - 0.5rem);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,1), 0 10px 30px -10px rgba(0,0,0,0.03);
+  padding: 2.5rem;
+  height: 100%;
+}
+
+/* Button-in-Button CTA (Nested CTA) */
+.page-schedule .ss-btn.group {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.75rem 0.75rem 0.75rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.7s cubic-bezier(0.32, 0.72, 0, 1);
+  text-decoration: none;
+  background: #050505;
+  color: #ffffff;
+  border: none;
+}
+.page-schedule .ss-btn.ss-btn-secondary.group {
+  background: rgba(0,0,0,0.04);
+  color: #050505;
+}
+
+.page-schedule .ss-btn.group .ss-btn-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  margin-left: 1rem;
+  transition: all 0.7s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.page-schedule .ss-btn.ss-btn-secondary.group .ss-btn-icon-wrapper {
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* Magnetic Button Hover Physics */
+.page-schedule .ss-btn.group:hover {
+  transform: scale(0.98);
+}
+.page-schedule .ss-btn.group:hover .ss-btn-icon-wrapper {
+  transform: translate(4px, -1px) scale(1.05);
+}
+
+/* Scroll Entry Animations */
+.page-schedule .ss-reveal {
+  opacity: 0;
+  transform: translateY(4rem) scale(0.98);
+  filter: blur(10px);
+  transition: opacity 1s cubic-bezier(0.32, 0.72, 0, 1), transform 1s cubic-bezier(0.32, 0.72, 0, 1), filter 1s cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform, opacity, filter;
+}
+.page-schedule .ss-reveal.delay-1 { transition-delay: 100ms; }
+.page-schedule .ss-reveal.delay-2 { transition-delay: 200ms; }
+.page-schedule .ss-reveal.delay-3 { transition-delay: 300ms; }
+.page-schedule .ss-reveal.delay-4 { transition-delay: 400ms; }
+
+.page-schedule .ss-is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* Asymmetrical Bento Grid overrides for Schedule */
+.page-schedule .ss-schedule-grid-shell {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.page-schedule .ss-day-card {
+  grid-column: span 4;
+  background: #fff;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(0,0,0,0.04);
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.03);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+/* Make some cards span more columns for bento effect */
+.page-schedule .ss-day-card:nth-child(1),
+.page-schedule .ss-day-card:nth-child(4) {
+  grid-column: span 8;
+}
+
+@media (max-width: 992px) {
+  .page-schedule .ss-day-card,
+  .page-schedule .ss-day-card:nth-child(1),
+  .page-schedule .ss-day-card:nth-child(4) {
+    grid-column: span 6;
+  }
+}
+@media (max-width: 768px) {
+  .page-schedule .ss-schedule-grid-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 0 1rem;
+    width: 100%;
+  }
+}
+
+/* Styling the slot items inside the bento grid */
+.page-schedule .ss-day-card-header {
+  margin-bottom: 2rem;
+}
+.page-schedule .ss-day-label {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+.page-schedule .ss-day-note {
+  font-size: 0.85rem;
+  color: rgba(0,0,0,0.5);
+  font-weight: 500;
+}
+.page-schedule .ss-day-slot-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex-grow: 1;
+}
+.page-schedule .ss-day-slot-item {
+  display: flex;
+  align-items: center;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: rgba(0,0,0,0.02);
+  gap: 1rem;
+  transition: all 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.page-schedule .ss-day-slot-item:hover {
+  background: rgba(0,0,0,0.04);
+  transform: translateY(-2px);
+}
+.page-schedule .ss-slot-time-text {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #050505;
+}
+.page-schedule .ss-slot-main {
+  flex-grow: 1;
+}
+.page-schedule .ss-slot-name-text {
+  font-weight: 700;
+  margin-bottom: 0.1rem;
+}
+.page-schedule .ss-slot-meta {
+  font-size: 0.8rem;
+  color: rgba(0,0,0,0.5);
+  margin: 0;
+}
+.page-schedule .ss-slot-cta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: #050505;
+  color: #fff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.page-schedule .ss-slot-cta:hover {
+  transform: scale(0.95);
+}
+
+/* Image wrappers */
+.page-schedule .ss-home-media-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: calc(2rem - 0.75rem);
+  overflow: hidden;
+}
+.page-schedule .ss-schedule-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 10s ease;
+}
+.page-schedule .ss-schedule-hero-image-wrap:hover .ss-schedule-hero-image {
+  transform: scale(1.05);
 }
