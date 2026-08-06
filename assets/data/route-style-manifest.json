@@ -13760,15 +13760,15 @@
         "/sensei-sandy-logo-global.css"
       ],
       "droppedRemoteFontImports": [],
-      "gzipBytes": 18436,
+      "gzipBytes": 17953,
       "memberRoutes": [
         "/bjj-classes/kids-tannersville-ny"
       ],
       "memberSourceHtml": [
         "bjj-classes/kids-tannersville-ny/index.html"
       ],
-      "minifiedBytes": 73821,
-      "minifiedGzipBytes": 15510,
+      "minifiedBytes": 71181,
+      "minifiedGzipBytes": 15044,
       "minifiedHref": "/assets/css/routes/site-207d810a38d2.min.css",
       "orderedInputs": [
         "/assets/css/bootstrap-site.css",
@@ -13778,7 +13778,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "rawBytes": 88753,
+      "rawBytes": 85855,
       "rejectedSelectors": [
         "\n  .birthday-mobile-sticky",
         "\n  .birthday-mobile-sticky a",
@@ -14651,6 +14651,7 @@
         " .ss-location-card",
         " .ss-location-card h2",
         " .ss-location__parking",
+        " .ss-main",
         " .ss-main>.ss-retro-frame>section",
         " .ss-main>.ss-retro-frame>section.ss-hero::after",
         " .ss-main>.ss-retro-frame>section:first-of-type",
@@ -14666,6 +14667,13 @@
         " .ss-main>.ss-retro-frame>section:not(.ss-hero):not([class*=\"bg-\"])",
         " .ss-main>.ss-retro-frame>section>.container",
         " .ss-main>.ss-retro-frame>section>.ss-container",
+        " .ss-main>header:first-of-type",
+        " .ss-main>header:first-of-type .small",
+        " .ss-main>header:first-of-type :is(.btn-primary, .ss-btn--primary)",
+        " .ss-main>header:first-of-type :is(.lead, p, li)",
+        " .ss-main>header:first-of-type :is(.mb-4, .mb-3, .mb-2)",
+        " .ss-main>header:first-of-type :is(h1, .h1, .display-6, .hero__title, .ss-hero__headline, .ss-pagehead__title)",
+        " .ss-main>section>.ss-container",
         " .ss-media",
         " .ss-mini-card",
         " .ss-mobile-actions",
@@ -17781,9 +17789,23 @@
         ".ss-location-list",
         ".ss-location__meta",
         ".ss-location__title",
+        ".ss-main",
+        ".ss-main .btn",
         ".ss-main .row>[class*=\"col-\"]",
+        ".ss-main>section",
+        ".ss-main>section.ss-hero::after",
+        ".ss-main>section:first-of-type",
         ".ss-main>section:first-of-type .free-intro-promise.ss-section",
         ".ss-main>section:first-of-type .free-intro-promise__card",
+        ".ss-main>section:first-of-type .small",
+        ".ss-main>section:first-of-type :is(.btn-primary, .ss-btn--primary)",
+        ".ss-main>section:first-of-type :is(.lead, p, li)",
+        ".ss-main>section:first-of-type :is(.mb-4, .mb-3, .mb-2)",
+        ".ss-main>section:first-of-type :is(.ss-hero__surface, .hero-content-card, .ss-book-hero__surface)",
+        ".ss-main>section:first-of-type :is(h1, .h1, .display-6, .hero__title, .ss-hero__headline, .ss-pagehead__title)",
+        ".ss-main>section:not(.ss-hero)::before",
+        ".ss-main>section:not(.ss-hero):not([class*=\"bg-\"])",
+        ".ss-main>section>.container",
         ".ss-map",
         ".ss-map iframe",
         ".ss-map__actions",
@@ -18467,6 +18489,7 @@
         "body.page-summer-bjj [data-ss-final-cta]",
         "body.ss-page-kids .hero-content-card",
         "body:has(.ss-mobile-actionbar) .ss-mobile-sticky-cta",
+        "body:not(.page-blog):not(.page-faq) .ss-main section>.container>p",
         "caption",
         "code",
         "dd",
@@ -34959,7 +34982,7 @@
         "/sensei-sandy-logo-global.css"
       ],
       "droppedRemoteFontImports": [],
-      "gzipBytes": 17122,
+      "gzipBytes": 16600,
       "memberRoutes": [
         "/bjj-classes/adults-tannersville-ny",
         "/nervous-first-timers"
@@ -34968,8 +34991,8 @@
         "bjj-classes/adults-tannersville-ny/index.html",
         "nervous-first-timers.html"
       ],
-      "minifiedBytes": 69399,
-      "minifiedGzipBytes": 14590,
+      "minifiedBytes": 66743,
+      "minifiedGzipBytes": 14061,
       "minifiedHref": "/assets/css/routes/site-42403dc40454.min.css",
       "orderedInputs": [
         "/assets/css/bootstrap-site.css",
@@ -34979,7 +35002,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "rawBytes": 82747,
+      "rawBytes": 79825,
       "rejectedSelectors": [
         "\n  .adults-nearby-card",
         "\n  .birthday-mobile-sticky",
@@ -35771,6 +35794,7 @@
         " .ss-location-card",
         " .ss-location-card h2",
         " .ss-location__parking",
+        " .ss-main",
         " .ss-main>.ss-retro-frame>section",
         " .ss-main>.ss-retro-frame>section.ss-hero::after",
         " .ss-main>.ss-retro-frame>section:first-of-type",
@@ -35786,6 +35810,13 @@
         " .ss-main>.ss-retro-frame>section:not(.ss-hero):not([class*=\"bg-\"])",
         " .ss-main>.ss-retro-frame>section>.container",
         " .ss-main>.ss-retro-frame>section>.ss-container",
+        " .ss-main>header:first-of-type",
+        " .ss-main>header:first-of-type .small",
+        " .ss-main>header:first-of-type :is(.btn-primary, .ss-btn--primary)",
+        " .ss-main>header:first-of-type :is(.lead, p, li)",
+        " .ss-main>header:first-of-type :is(.mb-4, .mb-3, .mb-2)",
+        " .ss-main>header:first-of-type :is(h1, .h1, .display-6, .hero__title, .ss-hero__headline, .ss-pagehead__title)",
+        " .ss-main>section>.ss-container",
         " .ss-media",
         " .ss-mini-card",
         " .ss-mobile-actions",
@@ -38853,8 +38884,23 @@
         ".ss-location-list",
         ".ss-location__meta",
         ".ss-location__title",
+        ".ss-main",
+        ".ss-main .btn",
+        ".ss-main .row>[class*=\"col-\"]",
+        ".ss-main>section",
+        ".ss-main>section.ss-hero::after",
+        ".ss-main>section:first-of-type",
         ".ss-main>section:first-of-type .free-intro-promise.ss-section",
         ".ss-main>section:first-of-type .free-intro-promise__card",
+        ".ss-main>section:first-of-type .small",
+        ".ss-main>section:first-of-type :is(.btn-primary, .ss-btn--primary)",
+        ".ss-main>section:first-of-type :is(.lead, p, li)",
+        ".ss-main>section:first-of-type :is(.mb-4, .mb-3, .mb-2)",
+        ".ss-main>section:first-of-type :is(.ss-hero__surface, .hero-content-card, .ss-book-hero__surface)",
+        ".ss-main>section:first-of-type :is(h1, .h1, .display-6, .hero__title, .ss-hero__headline, .ss-pagehead__title)",
+        ".ss-main>section:not(.ss-hero)::before",
+        ".ss-main>section:not(.ss-hero):not([class*=\"bg-\"])",
+        ".ss-main>section>.container",
         ".ss-map",
         ".ss-map iframe",
         ".ss-map__actions",
@@ -39534,6 +39580,7 @@
         "body.page-spring-armor-drop .ss-main",
         "body.page-summer-bjj [data-ss-final-cta]",
         "body:has(.ss-mobile-actionbar) .ss-mobile-sticky-cta",
+        "body:not(.page-blog):not(.page-faq) .ss-main section>.container>p",
         "body[data-audience=\"adults\"]",
         "body[data-audience=\"adults\"] .hero-content-card",
         "caption",
@@ -58161,15 +58208,15 @@
         "/sensei-sandy-logo-global.css"
       ],
       "droppedRemoteFontImports": [],
-      "gzipBytes": 14904,
+      "gzipBytes": 14403,
       "memberRoutes": [
         "/contact"
       ],
       "memberSourceHtml": [
         "contact.html"
       ],
-      "minifiedBytes": 61884,
-      "minifiedGzipBytes": 12817,
+      "minifiedBytes": 59168,
+      "minifiedGzipBytes": 12351,
       "minifiedHref": "/assets/css/routes/site-60d52f5f177f.min.css",
       "orderedInputs": [
         "/assets/css/bootstrap-site.css",
@@ -58179,7 +58226,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "rawBytes": 73661,
+      "rawBytes": 70649,
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -59009,6 +59056,7 @@
         " .ss-location-card",
         " .ss-location-card h2",
         " .ss-location__parking",
+        " .ss-main",
         " .ss-main > .ss-retro-frame > section",
         " .ss-main > .ss-retro-frame > section > .container",
         " .ss-main > .ss-retro-frame > section > .ss-container",
@@ -59024,6 +59072,12 @@
         " .ss-main > .ss-retro-frame > section:first-of-type :is(h1, .h1, .display-6, .hero__title, .ss-hero__headline, .ss-pagehead__title)",
         " .ss-main > .ss-retro-frame > section:not(.ss-hero)::before",
         " .ss-main > .ss-retro-frame > section:not(.ss-hero):not([class*=\"bg-\"])",
+        " .ss-main > header:first-of-type",
+        " .ss-main > header:first-of-type .small",
+        " .ss-main > header:first-of-type :is(.btn-primary, .ss-btn--primary)",
+        " .ss-main > header:first-of-type :is(.lead, p, li)",
+        " .ss-main > header:first-of-type :is(.mb-4, .mb-3, .mb-2)",
+        " .ss-main > header:first-of-type :is(h1, .h1, .display-6, .hero__title, .ss-hero__headline, .ss-pagehead__title)",
         " .ss-main > section > .ss-container",
         " .ss-media",
         " .ss-mini-card",
@@ -62113,9 +62167,23 @@
         ".ss-location-list",
         ".ss-location__meta",
         ".ss-location__title",
+        ".ss-main",
+        ".ss-main .btn",
         ".ss-main .row > [class*=\"col-\"]",
+        ".ss-main > section",
+        ".ss-main > section > .container",
+        ".ss-main > section.ss-hero::after",
+        ".ss-main > section:first-of-type",
         ".ss-main > section:first-of-type .free-intro-promise.ss-section",
         ".ss-main > section:first-of-type .free-intro-promise__card",
+        ".ss-main > section:first-of-type .small",
+        ".ss-main > section:first-of-type :is(.btn-primary, .ss-btn--primary)",
+        ".ss-main > section:first-of-type :is(.lead, p, li)",
+        ".ss-main > section:first-of-type :is(.mb-4, .mb-3, .mb-2)",
+        ".ss-main > section:first-of-type :is(.ss-hero__surface, .hero-content-card, .ss-book-hero__surface)",
+        ".ss-main > section:first-of-type :is(h1, .h1, .display-6, .hero__title, .ss-hero__headline, .ss-pagehead__title)",
+        ".ss-main > section:not(.ss-hero)::before",
+        ".ss-main > section:not(.ss-hero):not([class*=\"bg-\"])",
         ".ss-map",
         ".ss-map iframe",
         ".ss-map__actions",
@@ -62553,6 +62621,7 @@
         "body.page-programs[data-audience=\"teens\"] .lane-intro .bg-light.rounded-3",
         "body.page-programs[data-audience=\"teens\"] .lane-intro .d-flex.flex-column.flex-sm-row",
         "body.page-programs[data-audience=\"teens\"] .lane-intro .list-unstyled.ms-3",
+        "body:not(.page-blog):not(.page-faq) .ss-main section > .container > p",
         "caption",
         "code",
         "dd",
@@ -139578,15 +139647,15 @@
         "/sensei-sandy-logo-global.css"
       ],
       "droppedRemoteFontImports": [],
-      "gzipBytes": 16940,
+      "gzipBytes": 16429,
       "memberRoutes": [
         "/bjj-tannersville-ny-directions"
       ],
       "memberSourceHtml": [
         "bjj-tannersville-ny-directions.html"
       ],
-      "minifiedBytes": 69237,
-      "minifiedGzipBytes": 14526,
+      "minifiedBytes": 66621,
+      "minifiedGzipBytes": 14025,
       "minifiedHref": "/assets/css/routes/site-e24317089673.min.css",
       "orderedInputs": [
         "/assets/css/bootstrap-site.css",
@@ -139596,7 +139665,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "rawBytes": 82533,
+      "rawBytes": 79659,
       "rejectedSelectors": [
         "\n  .birthday-mobile-sticky",
         "\n  .birthday-mobile-sticky a",
@@ -140318,6 +140387,7 @@
         " .ss-location-card",
         " .ss-location-card h2",
         " .ss-location__parking",
+        " .ss-main",
         " .ss-main>.ss-retro-frame>section",
         " .ss-main>.ss-retro-frame>section.ss-hero::after",
         " .ss-main>.ss-retro-frame>section:first-of-type",
@@ -140333,6 +140403,13 @@
         " .ss-main>.ss-retro-frame>section:not(.ss-hero):not([class*=\"bg-\"])",
         " .ss-main>.ss-retro-frame>section>.container",
         " .ss-main>.ss-retro-frame>section>.ss-container",
+        " .ss-main>header:first-of-type",
+        " .ss-main>header:first-of-type .small",
+        " .ss-main>header:first-of-type :is(.btn-primary, .ss-btn--primary)",
+        " .ss-main>header:first-of-type :is(.lead, p, li)",
+        " .ss-main>header:first-of-type :is(.mb-4, .mb-3, .mb-2)",
+        " .ss-main>header:first-of-type :is(h1, .h1, .display-6, .hero__title, .ss-hero__headline, .ss-pagehead__title)",
+        " .ss-main>section>.ss-container",
         " .ss-media",
         " .ss-mini-card",
         " .ss-mobile-actions",
@@ -143518,9 +143595,23 @@
         ".ss-location-list",
         ".ss-location__meta",
         ".ss-location__title",
+        ".ss-main",
+        ".ss-main .btn",
         ".ss-main .row>[class*=\"col-\"]",
+        ".ss-main>section",
+        ".ss-main>section.ss-hero::after",
+        ".ss-main>section:first-of-type",
         ".ss-main>section:first-of-type .free-intro-promise.ss-section",
         ".ss-main>section:first-of-type .free-intro-promise__card",
+        ".ss-main>section:first-of-type .small",
+        ".ss-main>section:first-of-type :is(.btn-primary, .ss-btn--primary)",
+        ".ss-main>section:first-of-type :is(.lead, p, li)",
+        ".ss-main>section:first-of-type :is(.mb-4, .mb-3, .mb-2)",
+        ".ss-main>section:first-of-type :is(.ss-hero__surface, .hero-content-card, .ss-book-hero__surface)",
+        ".ss-main>section:first-of-type :is(h1, .h1, .display-6, .hero__title, .ss-hero__headline, .ss-pagehead__title)",
+        ".ss-main>section:not(.ss-hero)::before",
+        ".ss-main>section:not(.ss-hero):not([class*=\"bg-\"])",
+        ".ss-main>section>.container",
         ".ss-map",
         ".ss-map iframe",
         ".ss-map__actions",
@@ -144032,6 +144123,7 @@
         "body.page-spring-armor-drop .ss-main",
         "body.page-summer-bjj [data-ss-final-cta]",
         "body:has(.ss-mobile-actionbar) .ss-mobile-sticky-cta",
+        "body:not(.page-blog):not(.page-faq) .ss-main section>.container>p",
         "caption",
         "code",
         "dd",
@@ -168347,7 +168439,7 @@
         "/assets/css/bootstrap-site.css",
         "/assets/css/pages/home.css"
       ],
-      "purgeContentSha256": "cd69bd71535e8d36f0f870f3aba44d8918a775d4a1245a61dd222e56a171a4d4",
+      "purgeContentSha256": "6030e51679561bbcaa7b7aeffdddd8eb5167e11f15c74c2f3305fa9051e377e7",
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -170796,11 +170888,11 @@
         },
         {
           "path": "partials/booking-router.html",
-          "sha256": "bb5d816808042883069c56177903b7f0c36afc520917a794300306972d928f1a"
+          "sha256": "2e1f38db904b38e87472a718a2d313d64a3021c5d86f5c2a761a53d4bae3dc95"
         },
         {
           "path": "partials/reviews-village.html",
-          "sha256": "3c5b748be79922ef36ef42cc04bf8275c67e9170d78fd7f4c828c10807cf8e63"
+          "sha256": "43470c23371f447469ae1bf7280efab05b76a72e090252a1f4abfeaa3a03672e"
         }
       ],
       "sourceHtml": "index.html",
@@ -170819,7 +170911,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "6214a53cddd663da8e0b712fca1fb660668a26fdd6ce201415922668f6b1d55d",
+      "purgeContentSha256": "414bc15182285e1f4b37c3ba16bcacbef120a095a5e1dc735c89350fcfefff7b",
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -174906,7 +174998,7 @@
         },
         {
           "path": "partials/reviews-village.html",
-          "sha256": "3c5b748be79922ef36ef42cc04bf8275c67e9170d78fd7f4c828c10807cf8e63"
+          "sha256": "43470c23371f447469ae1bf7280efab05b76a72e090252a1f4abfeaa3a03672e"
         }
       ],
       "sourceHtml": "after-school.html",
@@ -188265,8 +188357,8 @@
     "/bjj-classes/adults-tannersville-ny": {
       "buildVersion": "route-styles-1",
       "canonicalHref": "/assets/css/routes/site-42403dc40454.css",
-      "gzipBytes": 17122,
-      "minifiedGzipBytes": 14590,
+      "gzipBytes": 16600,
+      "minifiedGzipBytes": 14061,
       "minifiedHref": "/assets/css/routes/site-42403dc40454.min.css",
       "orderedInputs": [
         "/assets/css/bootstrap-site.css",
@@ -188276,7 +188368,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "c3df3d9e1950874693c2a6a64b7950fd2467487a9e031707fa6a64172eae201c",
+      "purgeContentSha256": "786eff853e5c1626d85b684374eecc30e04391aa96ac16fa7b9602002f5c2056",
       "rejectedSelectors": [
         "\n  .adults-nearby-card",
         "\n  .birthday-mobile-sticky",
@@ -189068,6 +189160,7 @@
         " .ss-location-card",
         " .ss-location-card h2",
         " .ss-location__parking",
+        " .ss-main",
         " .ss-main>.ss-retro-frame>section",
         " .ss-main>.ss-retro-frame>section.ss-hero::after",
         " .ss-main>.ss-retro-frame>section:first-of-type",
@@ -189083,6 +189176,13 @@
         " .ss-main>.ss-retro-frame>section:not(.ss-hero):not([class*=\"bg-\"])",
         " .ss-main>.ss-retro-frame>section>.container",
         " .ss-main>.ss-retro-frame>section>.ss-container",
+        " .ss-main>header:first-of-type",
+        " .ss-main>header:first-of-type .small",
+        " .ss-main>header:first-of-type :is(.btn-primary, .ss-btn--primary)",
+        " .ss-main>header:first-of-type :is(.lead, p, li)",
+        " .ss-main>header:first-of-type :is(.mb-4, .mb-3, .mb-2)",
+        " .ss-main>header:first-of-type :is(h1, .h1, .display-6, .hero__title, .ss-hero__headline, .ss-pagehead__title)",
+        " .ss-main>section>.ss-container",
         " .ss-media",
         " .ss-mini-card",
         " .ss-mobile-actions",
@@ -192150,8 +192250,23 @@
         ".ss-location-list",
         ".ss-location__meta",
         ".ss-location__title",
+        ".ss-main",
+        ".ss-main .btn",
+        ".ss-main .row>[class*=\"col-\"]",
+        ".ss-main>section",
+        ".ss-main>section.ss-hero::after",
+        ".ss-main>section:first-of-type",
         ".ss-main>section:first-of-type .free-intro-promise.ss-section",
         ".ss-main>section:first-of-type .free-intro-promise__card",
+        ".ss-main>section:first-of-type .small",
+        ".ss-main>section:first-of-type :is(.btn-primary, .ss-btn--primary)",
+        ".ss-main>section:first-of-type :is(.lead, p, li)",
+        ".ss-main>section:first-of-type :is(.mb-4, .mb-3, .mb-2)",
+        ".ss-main>section:first-of-type :is(.ss-hero__surface, .hero-content-card, .ss-book-hero__surface)",
+        ".ss-main>section:first-of-type :is(h1, .h1, .display-6, .hero__title, .ss-hero__headline, .ss-pagehead__title)",
+        ".ss-main>section:not(.ss-hero)::before",
+        ".ss-main>section:not(.ss-hero):not([class*=\"bg-\"])",
+        ".ss-main>section>.container",
         ".ss-map",
         ".ss-map iframe",
         ".ss-map__actions",
@@ -192831,6 +192946,7 @@
         "body.page-spring-armor-drop .ss-main",
         "body.page-summer-bjj [data-ss-final-cta]",
         "body:has(.ss-mobile-actionbar) .ss-mobile-sticky-cta",
+        "body:not(.page-blog):not(.page-faq) .ss-main section>.container>p",
         "body[data-audience=\"adults\"]",
         "body[data-audience=\"adults\"] .hero-content-card",
         "caption",
@@ -192885,7 +193001,7 @@
         },
         {
           "path": "partials/nearby-areas-links.html",
-          "sha256": "7e3c191a785c5b19dbc3682961120914160aff053e4ada19a00b5a24b53e06ad"
+          "sha256": "c44a7c1e59723c47cb28b0ae5dec763746afa3d21a1fe33a5bb3fdb11d6d45a5"
         }
       ],
       "sourceHtml": "bjj-classes/adults-tannersville-ny/index.html",
@@ -192905,7 +193021,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "1d69b5d136a5b57b2b01293c967a05ee72d96f296905bce63d249506b7386adf",
+      "purgeContentSha256": "7c6520c4973923a35affc84d7205200926eb64ded0fb777c65b7134107337ad4",
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -197296,7 +197412,7 @@
         },
         {
           "path": "partials/reviews-village.html",
-          "sha256": "3c5b748be79922ef36ef42cc04bf8275c67e9170d78fd7f4c828c10807cf8e63"
+          "sha256": "43470c23371f447469ae1bf7280efab05b76a72e090252a1f4abfeaa3a03672e"
         }
       ],
       "sourceHtml": "bjj-classes/cairo-ny/index.html",
@@ -197316,7 +197432,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "964a7b3850754b60a47c624c4548afe36dd7e4d0a1d6b613ce28dabd3e1d6360",
+      "purgeContentSha256": "386a343508eb54c75fa35e9f534077ebee66123244fb1ff0c8124c5c29747eda",
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -201707,7 +201823,7 @@
         },
         {
           "path": "partials/reviews-village.html",
-          "sha256": "3c5b748be79922ef36ef42cc04bf8275c67e9170d78fd7f4c828c10807cf8e63"
+          "sha256": "43470c23371f447469ae1bf7280efab05b76a72e090252a1f4abfeaa3a03672e"
         }
       ],
       "sourceHtml": "bjj-classes/catskill-ny/index.html",
@@ -201727,7 +201843,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "9be63a8b84650034e4bdf69fcb44395363b24b4a0c8cb3845db169d9cb1b2768",
+      "purgeContentSha256": "5385bbcd566089432d43f3c52fbd37dc0e3fcb74d8b9259dbf841909c589f279",
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -206118,7 +206234,7 @@
         },
         {
           "path": "partials/reviews-village.html",
-          "sha256": "3c5b748be79922ef36ef42cc04bf8275c67e9170d78fd7f4c828c10807cf8e63"
+          "sha256": "43470c23371f447469ae1bf7280efab05b76a72e090252a1f4abfeaa3a03672e"
         }
       ],
       "sourceHtml": "bjj-classes/haines-falls-ny/index.html",
@@ -206138,7 +206254,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "358c6ce1a7fb35b19c4605d0e287bd91aa82102a24d57787bce8ba777b0507e3",
+      "purgeContentSha256": "3e79021cabf0a617ddba1c51a0a5bba698be2f0ebcaa76fe9275d4dcf6a59bb3",
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -210529,7 +210645,7 @@
         },
         {
           "path": "partials/reviews-village.html",
-          "sha256": "3c5b748be79922ef36ef42cc04bf8275c67e9170d78fd7f4c828c10807cf8e63"
+          "sha256": "43470c23371f447469ae1bf7280efab05b76a72e090252a1f4abfeaa3a03672e"
         }
       ],
       "sourceHtml": "bjj-classes/hunter-ny/index.html",
@@ -210538,8 +210654,8 @@
     "/bjj-classes/kids-tannersville-ny": {
       "buildVersion": "route-styles-1",
       "canonicalHref": "/assets/css/routes/site-207d810a38d2.css",
-      "gzipBytes": 18436,
-      "minifiedGzipBytes": 15510,
+      "gzipBytes": 17953,
+      "minifiedGzipBytes": 15044,
       "minifiedHref": "/assets/css/routes/site-207d810a38d2.min.css",
       "orderedInputs": [
         "/assets/css/bootstrap-site.css",
@@ -210549,7 +210665,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "ee3e9ffdfbb86fdcfa236d8e9798fe4d84aefb7c50e72c147bc77fcef9eeb3c2",
+      "purgeContentSha256": "f4344bb351019adf5dd78a47ca512080a9cbbda58a5622db48d97ddece52ad28",
       "rejectedSelectors": [
         "\n  .birthday-mobile-sticky",
         "\n  .birthday-mobile-sticky a",
@@ -211422,6 +211538,7 @@
         " .ss-location-card",
         " .ss-location-card h2",
         " .ss-location__parking",
+        " .ss-main",
         " .ss-main>.ss-retro-frame>section",
         " .ss-main>.ss-retro-frame>section.ss-hero::after",
         " .ss-main>.ss-retro-frame>section:first-of-type",
@@ -211437,6 +211554,13 @@
         " .ss-main>.ss-retro-frame>section:not(.ss-hero):not([class*=\"bg-\"])",
         " .ss-main>.ss-retro-frame>section>.container",
         " .ss-main>.ss-retro-frame>section>.ss-container",
+        " .ss-main>header:first-of-type",
+        " .ss-main>header:first-of-type .small",
+        " .ss-main>header:first-of-type :is(.btn-primary, .ss-btn--primary)",
+        " .ss-main>header:first-of-type :is(.lead, p, li)",
+        " .ss-main>header:first-of-type :is(.mb-4, .mb-3, .mb-2)",
+        " .ss-main>header:first-of-type :is(h1, .h1, .display-6, .hero__title, .ss-hero__headline, .ss-pagehead__title)",
+        " .ss-main>section>.ss-container",
         " .ss-media",
         " .ss-mini-card",
         " .ss-mobile-actions",
@@ -214552,9 +214676,23 @@
         ".ss-location-list",
         ".ss-location__meta",
         ".ss-location__title",
+        ".ss-main",
+        ".ss-main .btn",
         ".ss-main .row>[class*=\"col-\"]",
+        ".ss-main>section",
+        ".ss-main>section.ss-hero::after",
+        ".ss-main>section:first-of-type",
         ".ss-main>section:first-of-type .free-intro-promise.ss-section",
         ".ss-main>section:first-of-type .free-intro-promise__card",
+        ".ss-main>section:first-of-type .small",
+        ".ss-main>section:first-of-type :is(.btn-primary, .ss-btn--primary)",
+        ".ss-main>section:first-of-type :is(.lead, p, li)",
+        ".ss-main>section:first-of-type :is(.mb-4, .mb-3, .mb-2)",
+        ".ss-main>section:first-of-type :is(.ss-hero__surface, .hero-content-card, .ss-book-hero__surface)",
+        ".ss-main>section:first-of-type :is(h1, .h1, .display-6, .hero__title, .ss-hero__headline, .ss-pagehead__title)",
+        ".ss-main>section:not(.ss-hero)::before",
+        ".ss-main>section:not(.ss-hero):not([class*=\"bg-\"])",
+        ".ss-main>section>.container",
         ".ss-map",
         ".ss-map iframe",
         ".ss-map__actions",
@@ -215238,6 +215376,7 @@
         "body.page-summer-bjj [data-ss-final-cta]",
         "body.ss-page-kids .hero-content-card",
         "body:has(.ss-mobile-actionbar) .ss-mobile-sticky-cta",
+        "body:not(.page-blog):not(.page-faq) .ss-main section>.container>p",
         "caption",
         "code",
         "dd",
@@ -215284,7 +215423,7 @@
         },
         {
           "path": "partials/nearby-areas-links.html",
-          "sha256": "7e3c191a785c5b19dbc3682961120914160aff053e4ada19a00b5a24b53e06ad"
+          "sha256": "c44a7c1e59723c47cb28b0ae5dec763746afa3d21a1fe33a5bb3fdb11d6d45a5"
         }
       ],
       "sourceHtml": "bjj-classes/kids-tannersville-ny/index.html",
@@ -215304,7 +215443,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "986e84168a20ff86e4a21fd4a159fcebcd9c98990650d3453062c31a35ab32d3",
+      "purgeContentSha256": "038dc77daeeb539cfc1d1725d9accfd374110606416e0d6de0fab6827679fd5a",
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -219695,7 +219834,7 @@
         },
         {
           "path": "partials/reviews-village.html",
-          "sha256": "3c5b748be79922ef36ef42cc04bf8275c67e9170d78fd7f4c828c10807cf8e63"
+          "sha256": "43470c23371f447469ae1bf7280efab05b76a72e090252a1f4abfeaa3a03672e"
         }
       ],
       "sourceHtml": "bjj-classes/palenville-ny/index.html",
@@ -219715,7 +219854,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "69d0233f7f6c4119cbcd898f6fc622d26981b02720a01d3422f05ad0889eaab0",
+      "purgeContentSha256": "c25ce8c36223d09960617011b987b3b5a6076286ca8192bf3868c2ae9ce6c491",
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -224106,7 +224245,7 @@
         },
         {
           "path": "partials/reviews-village.html",
-          "sha256": "3c5b748be79922ef36ef42cc04bf8275c67e9170d78fd7f4c828c10807cf8e63"
+          "sha256": "43470c23371f447469ae1bf7280efab05b76a72e090252a1f4abfeaa3a03672e"
         }
       ],
       "sourceHtml": "bjj-classes/tannersville-ny/index.html",
@@ -228894,7 +229033,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "300e80ba68bdad307a02c6342950612038df7164db57519f523cbf1624ae6c55",
+      "purgeContentSha256": "b28a967f57128c50f40f9e953f346a0fafaddb19d2c100da915a6ac659776d6f",
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -233285,7 +233424,7 @@
         },
         {
           "path": "partials/reviews-village.html",
-          "sha256": "3c5b748be79922ef36ef42cc04bf8275c67e9170d78fd7f4c828c10807cf8e63"
+          "sha256": "43470c23371f447469ae1bf7280efab05b76a72e090252a1f4abfeaa3a03672e"
         }
       ],
       "sourceHtml": "bjj-classes/windham-ny/index.html",
@@ -950353,8 +950492,8 @@
     "/bjj-tannersville-ny-directions": {
       "buildVersion": "route-styles-1",
       "canonicalHref": "/assets/css/routes/site-e24317089673.css",
-      "gzipBytes": 16940,
-      "minifiedGzipBytes": 14526,
+      "gzipBytes": 16429,
+      "minifiedGzipBytes": 14025,
       "minifiedHref": "/assets/css/routes/site-e24317089673.min.css",
       "orderedInputs": [
         "/assets/css/bootstrap-site.css",
@@ -950364,7 +950503,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "2f745646056e00d61641401e360e08c3f60621189b9656403f888b753df8b698",
+      "purgeContentSha256": "c2e707acf00ddb9f2bf6bc64f9511da69d9a94efb0664aefb8928d34c7b8ed28",
       "rejectedSelectors": [
         "\n  .birthday-mobile-sticky",
         "\n  .birthday-mobile-sticky a",
@@ -951086,6 +951225,7 @@
         " .ss-location-card",
         " .ss-location-card h2",
         " .ss-location__parking",
+        " .ss-main",
         " .ss-main>.ss-retro-frame>section",
         " .ss-main>.ss-retro-frame>section.ss-hero::after",
         " .ss-main>.ss-retro-frame>section:first-of-type",
@@ -951101,6 +951241,13 @@
         " .ss-main>.ss-retro-frame>section:not(.ss-hero):not([class*=\"bg-\"])",
         " .ss-main>.ss-retro-frame>section>.container",
         " .ss-main>.ss-retro-frame>section>.ss-container",
+        " .ss-main>header:first-of-type",
+        " .ss-main>header:first-of-type .small",
+        " .ss-main>header:first-of-type :is(.btn-primary, .ss-btn--primary)",
+        " .ss-main>header:first-of-type :is(.lead, p, li)",
+        " .ss-main>header:first-of-type :is(.mb-4, .mb-3, .mb-2)",
+        " .ss-main>header:first-of-type :is(h1, .h1, .display-6, .hero__title, .ss-hero__headline, .ss-pagehead__title)",
+        " .ss-main>section>.ss-container",
         " .ss-media",
         " .ss-mini-card",
         " .ss-mobile-actions",
@@ -954286,9 +954433,23 @@
         ".ss-location-list",
         ".ss-location__meta",
         ".ss-location__title",
+        ".ss-main",
+        ".ss-main .btn",
         ".ss-main .row>[class*=\"col-\"]",
+        ".ss-main>section",
+        ".ss-main>section.ss-hero::after",
+        ".ss-main>section:first-of-type",
         ".ss-main>section:first-of-type .free-intro-promise.ss-section",
         ".ss-main>section:first-of-type .free-intro-promise__card",
+        ".ss-main>section:first-of-type .small",
+        ".ss-main>section:first-of-type :is(.btn-primary, .ss-btn--primary)",
+        ".ss-main>section:first-of-type :is(.lead, p, li)",
+        ".ss-main>section:first-of-type :is(.mb-4, .mb-3, .mb-2)",
+        ".ss-main>section:first-of-type :is(.ss-hero__surface, .hero-content-card, .ss-book-hero__surface)",
+        ".ss-main>section:first-of-type :is(h1, .h1, .display-6, .hero__title, .ss-hero__headline, .ss-pagehead__title)",
+        ".ss-main>section:not(.ss-hero)::before",
+        ".ss-main>section:not(.ss-hero):not([class*=\"bg-\"])",
+        ".ss-main>section>.container",
         ".ss-map",
         ".ss-map iframe",
         ".ss-map__actions",
@@ -954800,6 +954961,7 @@
         "body.page-spring-armor-drop .ss-main",
         "body.page-summer-bjj [data-ss-final-cta]",
         "body:has(.ss-mobile-actionbar) .ss-mobile-sticky-cta",
+        "body:not(.page-blog):not(.page-faq) .ss-main section>.container>p",
         "caption",
         "code",
         "dd",
@@ -954849,7 +955011,7 @@
         },
         {
           "path": "partials/reviews-village.html",
-          "sha256": "3c5b748be79922ef36ef42cc04bf8275c67e9170d78fd7f4c828c10807cf8e63"
+          "sha256": "43470c23371f447469ae1bf7280efab05b76a72e090252a1f4abfeaa3a03672e"
         }
       ],
       "sourceHtml": "bjj-tannersville-ny-directions.html",
@@ -954871,7 +955033,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "e3222adf5cf3fd9b6e011124e91421f9eec2b7a1218d555cf375f866b1cf4b2a",
+      "purgeContentSha256": "bc560b18bea0f9752e9f884d38b5fda08b24c5bac8b70afc408d73f7879023ac",
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -959548,11 +959710,11 @@
         },
         {
           "path": "partials/current-schedule.html",
-          "sha256": "d05f2570a12886fa45c917bd7114ee1fa47953bd9ca334cef80360e42ad2771a"
+          "sha256": "7bddce8f843333ce8b17fc9ff8110ceebefd2929870a72b1641f2d8bf0129ec4"
         },
         {
           "path": "partials/schedule-consistency.html",
-          "sha256": "c723b89abaeaaa3c2dfa936c903e114605293e36d8e05c62a780884d6281002c"
+          "sha256": "38f0748f43a4aa067bdff4ee59c2c2deb207a7a9f749a589d6113621cfc51145"
         }
       ],
       "sourceHtml": "blog/index.html",
@@ -1128323,7 +1128485,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "4736f1f6713dbdcbf68f66e8e4fa8b8c29f3a3b865ed08b371a2be0149303e0c",
+      "purgeContentSha256": "33602e54328c286d23ac1faf3c25dca1b27ed31a3848ad179161de6bbc250504",
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -1132638,7 +1132800,7 @@
         },
         {
           "path": "partials/fact-shield-core.html",
-          "sha256": "f0a164d91a669d40fc7823a845ef461d30626dbb0d5b48b59a28eb26a4a6cea6"
+          "sha256": "2912df248b4e3e6513de4f37a02789848c0f6200f67c60a94fbc86c53890fc1a"
         }
       ],
       "sourceHtml": "blog/schedule-sensei/index.html",
@@ -1163604,7 +1163766,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "ad9a3ba8f808446be0446d476e00a08c905570966f223d09d8119f19b6218f68",
+      "purgeContentSha256": "44ff1b3f1d96490a2b00fc5bcb4f3dc32421d40c8b5f13b19936567a8f3fd8da",
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -1168011,11 +1168173,11 @@
         },
         {
           "path": "partials/current-schedule.html",
-          "sha256": "d05f2570a12886fa45c917bd7114ee1fa47953bd9ca334cef80360e42ad2771a"
+          "sha256": "7bddce8f843333ce8b17fc9ff8110ceebefd2929870a72b1641f2d8bf0129ec4"
         },
         {
           "path": "partials/schedule-consistency.html",
-          "sha256": "c723b89abaeaaa3c2dfa936c903e114605293e36d8e05c62a780884d6281002c"
+          "sha256": "38f0748f43a4aa067bdff4ee59c2c2deb207a7a9f749a589d6113621cfc51145"
         }
       ],
       "sourceHtml": "blog/tags/adult-bjj/index.html",
@@ -1168035,7 +1168197,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "c3ce3c050367e25fe876c249274b198956c38969087cf570ccf45d3d46cc7c8b",
+      "purgeContentSha256": "ba739c6c7da4533f25ce744f17f9fe6947647d6dffe73d6bdf605ee0d2dacc71",
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -1172442,11 +1172604,11 @@
         },
         {
           "path": "partials/current-schedule.html",
-          "sha256": "d05f2570a12886fa45c917bd7114ee1fa47953bd9ca334cef80360e42ad2771a"
+          "sha256": "7bddce8f843333ce8b17fc9ff8110ceebefd2929870a72b1641f2d8bf0129ec4"
         },
         {
           "path": "partials/schedule-consistency.html",
-          "sha256": "c723b89abaeaaa3c2dfa936c903e114605293e36d8e05c62a780884d6281002c"
+          "sha256": "38f0748f43a4aa067bdff4ee59c2c2deb207a7a9f749a589d6113621cfc51145"
         }
       ],
       "sourceHtml": "blog/tags/starting-jiu-jitsu/index.html",
@@ -1172466,7 +1172628,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "87620c4e1b31fcb01a81251e7f37ff41b864ce8dd355f65d2038bbbb74f1d019",
+      "purgeContentSha256": "18cdfbaa09f297b114f9da59917597dd3fea2b25f5514410048b70209a1ef80c",
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -1176873,11 +1177035,11 @@
         },
         {
           "path": "partials/current-schedule.html",
-          "sha256": "d05f2570a12886fa45c917bd7114ee1fa47953bd9ca334cef80360e42ad2771a"
+          "sha256": "7bddce8f843333ce8b17fc9ff8110ceebefd2929870a72b1641f2d8bf0129ec4"
         },
         {
           "path": "partials/schedule-consistency.html",
-          "sha256": "c723b89abaeaaa3c2dfa936c903e114605293e36d8e05c62a780884d6281002c"
+          "sha256": "38f0748f43a4aa067bdff4ee59c2c2deb207a7a9f749a589d6113621cfc51145"
         }
       ],
       "sourceHtml": "blog/tags/youth/index.html",
@@ -1216626,7 +1216788,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "1436c128d27c788fc773f1ce8a35f35c30fc2a6e79139a9f46940b7c2fb3e90d",
+      "purgeContentSha256": "bac885b029895df8fd418ab2b1c1c1b2645d98ffbfc6c7b1a316a77f13b1944c",
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -1220713,7 +1220875,7 @@
         },
         {
           "path": "partials/fact-shield-core.html",
-          "sha256": "f0a164d91a669d40fc7823a845ef461d30626dbb0d5b48b59a28eb26a4a6cea6"
+          "sha256": "2912df248b4e3e6513de4f37a02789848c0f6200f67c60a94fbc86c53890fc1a"
         }
       ],
       "sourceHtml": "bully-proof-jiu-jitsu-tannersville-ny.html",
@@ -1229756,8 +1229918,8 @@
     "/contact": {
       "buildVersion": "route-styles-1",
       "canonicalHref": "/assets/css/routes/site-60d52f5f177f.css",
-      "gzipBytes": 14904,
-      "minifiedGzipBytes": 12817,
+      "gzipBytes": 14403,
+      "minifiedGzipBytes": 12351,
       "minifiedHref": "/assets/css/routes/site-60d52f5f177f.min.css",
       "orderedInputs": [
         "/assets/css/bootstrap-site.css",
@@ -1229767,7 +1229929,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "e5e255ef1d7003a1ebbc62a54ce8077f4d7fb7d3f501f8469d5c61e74a644f8f",
+      "purgeContentSha256": "8401f2a00b8969c0072dd19f41dbcfbd286d0ea08b30b882ff8223360518bd90",
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -1230597,6 +1230759,7 @@
         " .ss-location-card",
         " .ss-location-card h2",
         " .ss-location__parking",
+        " .ss-main",
         " .ss-main > .ss-retro-frame > section",
         " .ss-main > .ss-retro-frame > section > .container",
         " .ss-main > .ss-retro-frame > section > .ss-container",
@@ -1230612,6 +1230775,12 @@
         " .ss-main > .ss-retro-frame > section:first-of-type :is(h1, .h1, .display-6, .hero__title, .ss-hero__headline, .ss-pagehead__title)",
         " .ss-main > .ss-retro-frame > section:not(.ss-hero)::before",
         " .ss-main > .ss-retro-frame > section:not(.ss-hero):not([class*=\"bg-\"])",
+        " .ss-main > header:first-of-type",
+        " .ss-main > header:first-of-type .small",
+        " .ss-main > header:first-of-type :is(.btn-primary, .ss-btn--primary)",
+        " .ss-main > header:first-of-type :is(.lead, p, li)",
+        " .ss-main > header:first-of-type :is(.mb-4, .mb-3, .mb-2)",
+        " .ss-main > header:first-of-type :is(h1, .h1, .display-6, .hero__title, .ss-hero__headline, .ss-pagehead__title)",
         " .ss-main > section > .ss-container",
         " .ss-media",
         " .ss-mini-card",
@@ -1233701,9 +1233870,23 @@
         ".ss-location-list",
         ".ss-location__meta",
         ".ss-location__title",
+        ".ss-main",
+        ".ss-main .btn",
         ".ss-main .row > [class*=\"col-\"]",
+        ".ss-main > section",
+        ".ss-main > section > .container",
+        ".ss-main > section.ss-hero::after",
+        ".ss-main > section:first-of-type",
         ".ss-main > section:first-of-type .free-intro-promise.ss-section",
         ".ss-main > section:first-of-type .free-intro-promise__card",
+        ".ss-main > section:first-of-type .small",
+        ".ss-main > section:first-of-type :is(.btn-primary, .ss-btn--primary)",
+        ".ss-main > section:first-of-type :is(.lead, p, li)",
+        ".ss-main > section:first-of-type :is(.mb-4, .mb-3, .mb-2)",
+        ".ss-main > section:first-of-type :is(.ss-hero__surface, .hero-content-card, .ss-book-hero__surface)",
+        ".ss-main > section:first-of-type :is(h1, .h1, .display-6, .hero__title, .ss-hero__headline, .ss-pagehead__title)",
+        ".ss-main > section:not(.ss-hero)::before",
+        ".ss-main > section:not(.ss-hero):not([class*=\"bg-\"])",
         ".ss-map",
         ".ss-map iframe",
         ".ss-map__actions",
@@ -1234141,6 +1234324,7 @@
         "body.page-programs[data-audience=\"teens\"] .lane-intro .bg-light.rounded-3",
         "body.page-programs[data-audience=\"teens\"] .lane-intro .d-flex.flex-column.flex-sm-row",
         "body.page-programs[data-audience=\"teens\"] .lane-intro .list-unstyled.ms-3",
+        "body:not(.page-blog):not(.page-faq) .ss-main section > .container > p",
         "caption",
         "code",
         "dd",
@@ -1234181,7 +1234365,7 @@
         },
         {
           "path": "partials/booking-router.html",
-          "sha256": "bb5d816808042883069c56177903b7f0c36afc520917a794300306972d928f1a"
+          "sha256": "2e1f38db904b38e87472a718a2d313d64a3021c5d86f5c2a761a53d4bae3dc95"
         }
       ],
       "sourceHtml": "contact.html",
@@ -1261053,7 +1261237,7 @@
         "/assets/css/ss.min.css",
         "/assets/css/evidence.min.css"
       ],
-      "purgeContentSha256": "1db4808c1a2761ea7272645b146a15667e362fa7e7d39dc3dd11a370975364e9",
+      "purgeContentSha256": "ca153caed8dda90893da8c8db2a603a63b045dc09b765ea3a0e7aaa277cdbd8a",
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -1265197,7 +1265381,7 @@
         },
         {
           "path": "partials/links-quote-block.html",
-          "sha256": "7fd5ae46c68d5f0ac9fb7893c28cf549423657b5e1bd1a6945dddcc488ae1641"
+          "sha256": "fbe2e06391c39eee2d7d5fb6f1600189586ff00b42b12d1ef5b511cf1814e1cd"
         }
       ],
       "sourceHtml": "jiu-jitsu-safety-tannersville-ny.html",
@@ -1276293,8 +1276477,8 @@
     "/nervous-first-timers": {
       "buildVersion": "route-styles-1",
       "canonicalHref": "/assets/css/routes/site-42403dc40454.css",
-      "gzipBytes": 17122,
-      "minifiedGzipBytes": 14590,
+      "gzipBytes": 16600,
+      "minifiedGzipBytes": 14061,
       "minifiedHref": "/assets/css/routes/site-42403dc40454.min.css",
       "orderedInputs": [
         "/assets/css/bootstrap-site.css",
@@ -1277096,6 +1277280,7 @@
         " .ss-location-card",
         " .ss-location-card h2",
         " .ss-location__parking",
+        " .ss-main",
         " .ss-main>.ss-retro-frame>section",
         " .ss-main>.ss-retro-frame>section.ss-hero::after",
         " .ss-main>.ss-retro-frame>section:first-of-type",
@@ -1277111,6 +1277296,13 @@
         " .ss-main>.ss-retro-frame>section:not(.ss-hero):not([class*=\"bg-\"])",
         " .ss-main>.ss-retro-frame>section>.container",
         " .ss-main>.ss-retro-frame>section>.ss-container",
+        " .ss-main>header:first-of-type",
+        " .ss-main>header:first-of-type .small",
+        " .ss-main>header:first-of-type :is(.btn-primary, .ss-btn--primary)",
+        " .ss-main>header:first-of-type :is(.lead, p, li)",
+        " .ss-main>header:first-of-type :is(.mb-4, .mb-3, .mb-2)",
+        " .ss-main>header:first-of-type :is(h1, .h1, .display-6, .hero__title, .ss-hero__headline, .ss-pagehead__title)",
+        " .ss-main>section>.ss-container",
         " .ss-media",
         " .ss-mini-card",
         " .ss-mobile-actions",
@@ -1280178,8 +1280370,23 @@
         ".ss-location-list",
         ".ss-location__meta",
         ".ss-location__title",
+        ".ss-main",
+        ".ss-main .btn",
+        ".ss-main .row>[class*=\"col-\"]",
+        ".ss-main>section",
+        ".ss-main>section.ss-hero::after",
+        ".ss-main>section:first-of-type",
         ".ss-main>section:first-of-type .free-intro-promise.ss-section",
         ".ss-main>section:first-of-type .free-intro-promise__card",
+        ".ss-main>section:first-of-type .small",
+        ".ss-main>section:first-of-type :is(.btn-primary, .ss-btn--primary)",
+        ".ss-main>section:first-of-type :is(.lead, p, li)",
+        ".ss-main>section:first-of-type :is(.mb-4, .mb-3, .mb-2)",
+        ".ss-main>section:first-of-type :is(.ss-hero__surface, .hero-content-card, .ss-book-hero__surface)",
+        ".ss-main>section:first-of-type :is(h1, .h1, .display-6, .hero__title, .ss-hero__headline, .ss-pagehead__title)",
+        ".ss-main>section:not(.ss-hero)::before",
+        ".ss-main>section:not(.ss-hero):not([class*=\"bg-\"])",
+        ".ss-main>section>.container",
         ".ss-map",
         ".ss-map iframe",
         ".ss-map__actions",
@@ -1280859,6 +1281066,7 @@
         "body.page-spring-armor-drop .ss-main",
         "body.page-summer-bjj [data-ss-final-cta]",
         "body:has(.ss-mobile-actionbar) .ss-mobile-sticky-cta",
+        "body:not(.page-blog):not(.page-faq) .ss-main section>.container>p",
         "body[data-audience=\"adults\"]",
         "body[data-audience=\"adults\"] .hero-content-card",
         "caption",
@@ -1286688,7 +1286896,7 @@
         "/assets/css/partner-pages.min.css",
         "/assets/css/pages/partners-hospitality-hunter-windham.min.css"
       ],
-      "purgeContentSha256": "3edf5ca48609f95f0e674bb9630cae23e2739bcdab2920789a843c214589f333",
+      "purgeContentSha256": "d3e5d156898019ef7bd5ad293ad4ececd767ce7c14965ce519ff89cc3840f0cd",
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -1291013,7 +1291221,7 @@
         },
         {
           "path": "partials/reviews-village.html",
-          "sha256": "3c5b748be79922ef36ef42cc04bf8275c67e9170d78fd7f4c828c10807cf8e63"
+          "sha256": "43470c23371f447469ae1bf7280efab05b76a72e090252a1f4abfeaa3a03672e"
         },
         {
           "path": "partners-hospitality-hunter-windham.html",
@@ -1295269,7 +1295477,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "69ca48e9426ffddf63245a9996bc84fc42df429a1b48cb208e3399ebf31fc9dd",
+      "purgeContentSha256": "ba6ac82a00c1a340d8f56681215ebad004e36d38eac8bdfafcb7987d52f4fff5",
       "rejectedSelectors": [
         "\n  .adults-card",
         "\n  .adults-final-card\n",
@@ -1299802,7 +1300010,7 @@
         },
         {
           "path": "partials/reviews-village.html",
-          "sha256": "3c5b748be79922ef36ef42cc04bf8275c67e9170d78fd7f4c828c10807cf8e63"
+          "sha256": "43470c23371f447469ae1bf7280efab05b76a72e090252a1f4abfeaa3a03672e"
         },
         {
           "path": "private-lessons.html",
@@ -1332573,7 +1332781,7 @@
         "/assets/css/ss.min.css",
         "/assets/css/evidence.min.css"
       ],
-      "purgeContentSha256": "8813ff659219871823769dadf004b4930bb35fdbe3521f018ccf6556a18ec8eb",
+      "purgeContentSha256": "e3254eb82179f185e2939ad8b5bc2b6fca7355d7b0a7cc4191496b17dc5a50bd",
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -1336713,7 +1336921,7 @@
         },
         {
           "path": "partials/fact-shield-core.html",
-          "sha256": "f0a164d91a669d40fc7823a845ef461d30626dbb0d5b48b59a28eb26a4a6cea6"
+          "sha256": "2912df248b4e3e6513de4f37a02789848c0f6200f67c60a94fbc86c53890fc1a"
         },
         {
           "path": "sensei-bully.html",
@@ -1340842,7 +1341050,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "0e7f9db955aade60c3e59d7b86ea7c7f1b63b24fd853773003ea446dd76106e4",
+      "purgeContentSha256": "6ef8293f111310062e00d79c6c34988477ad8b056cbfd1b096d4e47ebf3e026d",
       "rejectedSelectors": [
         "\n  .card-group > .card:not(:first-child) .card-footer",
         "\n  .card-group > .card:not(:first-child) .card-header",
@@ -1344925,7 +1345133,7 @@
         },
         {
           "path": "partials/reviews-village.html",
-          "sha256": "3c5b748be79922ef36ef42cc04bf8275c67e9170d78fd7f4c828c10807cf8e63"
+          "sha256": "43470c23371f447469ae1bf7280efab05b76a72e090252a1f4abfeaa3a03672e"
         },
         {
           "path": "sensei-studio.html",
@@ -1365837,7 +1366045,7 @@
         "/assets/css/goal-mapping.css",
         "/sensei-sandy-logo-global.css"
       ],
-      "purgeContentSha256": "7e8d553cef788e55443cc169918e942b413da9d1a60c824e532d9c9f72adc7ff",
+      "purgeContentSha256": "1af65c8d7f93855fcd0f6ceace068e2d51c01061b6f0af69cbcf3bbf34387fd2",
       "rejectedSelectors": [
         "\n  .birthday-mobile-sticky",
         "\n  .birthday-mobile-sticky a",
@@ -1370164,7 +1370372,7 @@
         },
         {
           "path": "partials/reviews-village.html",
-          "sha256": "3c5b748be79922ef36ef42cc04bf8275c67e9170d78fd7f4c828c10807cf8e63"
+          "sha256": "43470c23371f447469ae1bf7280efab05b76a72e090252a1f4abfeaa3a03672e"
         },
         {
           "path": "success-stories.html",
