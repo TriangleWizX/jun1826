@@ -69,13 +69,20 @@
   --container-wide: 88rem;
   --gutter: clamp(1rem, 3.6vw, 3rem);
 
-  /* Shape and depth. One containment layer; no decorative card nesting. */
+  /* Shape and depth. Doppelrand framing is reserved for functional containment. */
   --rule-hair: 1px;
   --rule-fine: 2px;
+  --radius-outer: 1.25rem;
   --radius-card: 0.75rem;
+  --radius-inner: calc(var(--radius-outer) - var(--space-2xs));
   --radius-button: 0.5rem;
   --radius-input: 0.5rem;
   --radius-pill: 999px;
+  --bezel-outer: 0 0 0 var(--rule-hair) var(--color-rule);
+  --bezel-inner-highlight: inset 0 1px 1px rgb(255 255 255 / 0.4);
+  --bezel-inner-border: rgb(255 255 255 / 0.6);
+  --cta-icon-surface: rgb(255 255 255 / 0.2);
+  --cta-icon-surface-hover: rgb(255 255 255 / 0.3);
   --shadow-card: 0 1px 0 oklch(21.28% 0.0161 53.6 / 0.08), 0 1rem 2.5rem oklch(21.28% 0.0161 53.6 / 0.06);
   --shadow-raised: 0 1.25rem 3.5rem oklch(21.28% 0.0161 53.6 / 0.12);
 
