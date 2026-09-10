@@ -290,7 +290,8 @@ body.page-glossary.page-bjj-glossary .glossary-alpha.is-disabled {
 
 body.page-glossary.page-bjj-glossary .glossary-secondary-paths .ss-glossary-paths {
   width: 100%;
-  max-width: none;
+  max-width: 100%;
+  box-sizing: border-box;
   margin: 16px 0 0;
   padding: clamp(18px, 3vw, 28px);
   border-radius: 20px;
@@ -591,14 +592,23 @@ body.page-glossary.page-bjj-glossary .glossary-pill {
 /* WCAG Contrast Fixes for Glossary Controls & Filters */
 body.page-glossary.page-bjj-glossary details.glossary-advanced-filters summary,
 .glossary-shell details.glossary-advanced-filters summary {
-  color: #044b4e !important;
+  color: #8ffcff !important;
   font-weight: 700;
 }
 
 body.page-glossary.page-bjj-glossary details.glossary-advanced-filters fieldset legend,
 .glossary-shell details.glossary-advanced-filters fieldset legend {
-  color: #211d18 !important;
+  color: #f4fbfb !important;
   font-weight: 700;
+}
+
+.glossary-visit-card h2 {
+  color: #f4fbfb !important;
+}
+
+.glossary-visit-card li,
+.glossary-visit-card p {
+  color: #b8cccc !important;
 }
 
 #copy-term-link {
