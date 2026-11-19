@@ -5,6 +5,31 @@
   {% if headExtra %}
     {{ headExtra | safe }}
   {% endif %}
+  {% set isArticlePage = (layout == "layouts/article.njk") or ("page-article" in (bodyClass or "")) or ("page-bjj-glossary" in (bodyClass or "")) or (page.url and (page.url.startsWith("/blog/") or page.url.startsWith("/bjj-glossary") or page.url.startsWith("/sources/") or page.url in ["/how-class-works.html", "/how-class-works/", "/parent-resources.html", "/parent-resources/", "/success-stories.html", "/success-stories/", "/parents-guide-kids-bjj.html", "/parents-guide-kids-bjj/", "/bjj-stretches.html", "/bjj-stretches/"])) %}
+  {% if isArticlePage and ('"@type": "Article"' not in content) and ('"@type":"Article"' not in content) %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": {{ (title or "Sensei Sandy BJJ") | dump | safe }},
+    "description": {{ (description or "") | dump | safe }},
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": {{ (canonicalUrl or ("https://senseisandy.com" + (page.url or "/"))) | dump | safe }}
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Sensei Sandy",
+      "url": "https://senseisandy.com/sensei-sandy"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sensei Sandy BJJ",
+      "url": "https://senseisandy.com/"
+    }
+  }
+  </script>
+  {% endif %}
 </head>
 <body class="{{ bodyClass | default("ss-page") }}"{% if audience %} data-audience="{{ audience }}"{% endif %}>
 
