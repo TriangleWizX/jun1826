@@ -5,7 +5,7 @@
   {% if headExtra %}
     {{ headExtra | safe }}
   {% endif %}
-  {% set isArticlePage = (layout == "layouts/article.njk") or ("page-article" in (bodyClass or "")) or ("page-bjj-glossary" in (bodyClass or "")) or (page.url and (page.url.startsWith("/blog/") or page.url.startsWith("/bjj-glossary") or page.url.startsWith("/sources/") or page.url in ["/how-class-works.html", "/how-class-works/", "/parent-resources.html", "/parent-resources/", "/success-stories.html", "/success-stories/", "/parents-guide-kids-bjj.html", "/parents-guide-kids-bjj/", "/bjj-stretches.html", "/bjj-stretches/"])) %}
+  {% set isArticlePage = (layout == "layouts/article.njk") or ("page-article" in (bodyClass or "")) or ("page-bjj-glossary" in (bodyClass or "")) or (page.url and (page.url.startsWith("/blog/") or page.url.startsWith("/bjj-glossary") or page.url.startsWith("/sources/") or page.url.startsWith("/research/") or page.url.startsWith("/athlete-cross-training/evidence") or page.url in ["/how-class-works.html", "/how-class-works/", "/parent-resources.html", "/parent-resources/", "/success-stories.html", "/success-stories/", "/parents-guide-kids-bjj.html", "/parents-guide-kids-bjj/", "/bjj-stretches.html", "/bjj-stretches/"])) %}
   {% if isArticlePage and ('"@type": "Article"' not in content) and ('"@type":"Article"' not in content) %}
   <script type="application/ld+json">
   {
