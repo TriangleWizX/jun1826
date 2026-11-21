@@ -1,7 +1,11 @@
 {
   "camp": {
     "name": "Winter Break Mat Camp",
-    "dates": ["2026-12-28", "2026-12-29", "2026-12-30"],
+    "dates": [
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30"
+    ],
     "datesDisplay": "Dec 28, 29, and 30",
     "time": "9 AM to 12 PM",
     "ageMin": 5,
@@ -20,7 +24,12 @@
   },
   "parentsNightOut": {
     "name": "Parents' Night Out",
-    "nights": ["2026-12-04", "2027-01-08", "2027-02-05", "2027-03-05"],
+    "nights": [
+      "2026-12-04",
+      "2027-01-08",
+      "2027-02-05",
+      "2027-03-05"
+    ],
     "nightsDisplay": "Dec 4, Jan 8, Feb 5, Mar 5",
     "time": "7 to 9 PM",
     "ageMin": 5,
@@ -37,10 +46,22 @@
     "goNoGoDateDisplay": "Dec 1",
     "keyword": "NIGHT",
     "skills": [
-      { "night": "Dec 4", "skill": "falling safe" },
-      { "night": "Jan 8", "skill": "hold-downs" },
-      { "night": "Feb 5", "skill": "balance" },
-      { "night": "Mar 5", "skill": "escapes" }
+      {
+        "night": "Dec 4",
+        "skill": "falling safe"
+      },
+      {
+        "night": "Jan 8",
+        "skill": "hold-downs"
+      },
+      {
+        "night": "Feb 5",
+        "skill": "balance"
+      },
+      {
+        "night": "Mar 5",
+        "skill": "escapes"
+      }
     ]
   },
   "giftCard": {
@@ -52,5 +73,58 @@
     "validityYears": 9,
     "firstPrintRun": 20,
     "keyword": "GIFT"
+  },
+  "christmasYear": {
+    "name": "A Year on the Mats",
+    "slug": "year-on-the-mats",
+    "windowOpen": "2026-12-14",
+    "windowClose": "2026-12-20",
+    "windowDisplay": "Dec 14 to 20",
+    "yearStart": "2027-01-04",
+    "yearStartDisplay": "Monday, January 4, 2027",
+    "cap": 6,
+    "keyword": "YEAR",
+    "privates": 12,
+    "sessionsPerYear": 116,
+    "adult": {
+      "price": 4000,
+      "priceDisplay": "$4,000",
+      "pricePerTerm": 1000,
+      "pricePerTermDisplay": "$1,000",
+      "annualList": 2475,
+      "annualListDisplay": "$2,475",
+      "privatesList": 2100,
+      "privatesListDisplay": "$2,100",
+      "rashguardList": 54,
+      "rashguardListDisplay": "$54",
+      "buddyPassesList": 840,
+      "buddyPassesListDisplay": "$840",
+      "listValue": 5469,
+      "listValueDisplay": "$5,469",
+      "saving": 1469,
+      "savingDisplay": "$1,469",
+      "perSession": "34.48",
+      "perSessionDisplay": "$34.48"
+    },
+    "youth": {
+      "price": 3300,
+      "priceDisplay": "$3,300",
+      "pricePerTerm": 825,
+      "pricePerTermDisplay": "$825",
+      "annualList": 1980,
+      "annualListDisplay": "$1,980",
+      "privatesList": 2100,
+      "privatesListDisplay": "$2,100",
+      "rashguardList": 54,
+      "rashguardListDisplay": "$54",
+      "buddyPassesList": 840,
+      "buddyPassesListDisplay": "$840",
+      "listValue": 4974,
+      "listValueDisplay": "$4,974",
+      "saving": 1674,
+      "savingDisplay": "$1,674",
+      "perSession": "28.45",
+      "perSessionDisplay": "$28.45"
+    }
   }
 }
