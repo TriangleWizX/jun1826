@@ -38,15 +38,15 @@ eleventyComputed:
 {% set guest = sale.tiers[2] %}
 {% set heroPhoto = winterArmor.kits[0].image %}
 <main id="main-content" class="wa-page" data-open="{{ sale.openDate }}" data-close="{{ sale.closeDate }}">
-  <div class="wa-banner" role="status" data-live hidden>Cyber Monday week. Winter Armor 2027 is open again. Closes Sunday, December 6.</div>
+  <div class="wa-banner" role="status" data-live hidden>Cyber Monday. Winter Armor 2027 is open again. Closes Sunday, December 6.</div>
   <section class="wa-hero" aria-labelledby="wa-title">
     <div class="wa-hero-copy">
       <p class="wa-kicker">Sensei Sandy BJJ · Tannersville, NY</p>
       <h1 id="wa-title">Winter Armor 2027.</h1>
       <p class="wa-lead">Built for the mats. Warm for the mountain.</p>
-      <p data-live hidden>Cyber Monday week. One week, then the vault closes.</p>
+      <p data-live hidden>Cyber Monday week. Open through December 6, then the vault closes.</p>
       <p>Our print shop is in Kingston, NY.</p>
-      <p class="wa-state" data-before hidden>Orders open Monday, November 30.</p>
+      <p class="wa-state" data-before hidden>Orders open Friday, November 27.</p>
       <p class="wa-state" data-live hidden>Printing starts Dec 7. Sandy texts you when your gear is ready.</p>
       <p class="wa-state" data-after hidden>This drop has closed. Join the next drop list.</p>
       <a class="wa-button" href="#wa-order" data-order-link hidden>Build My Pre-Order</a>
@@ -329,7 +329,7 @@ eleventyComputed:
   <section class="wa-section wa-section--faq" aria-labelledby="wa-faq" data-live hidden>
     <div class="wa-section-head"><h2 id="wa-faq">Your questions</h2></div>
     <div class="wa-faq">
-      <div><h3>When can I order?</h3><p>November 30 through December 6, 2026.</p></div>
+      <div><h3>When can I order?</h3><p>November 27 through December 6, 2026.</p></div>
       <div><h3>How do I get {{ (kingston.discount * 100) }}% off at Ascension Kingston?</h3><p>Text Sandy. He teaches there and knows the team. He can check with Pedro if he needs help.</p></div>
       <div><h3>Can I use my student deal and get free delivery?</h3><p>Each order gets one tier. If you use the student deal, pick up your gear. Guest orders of {{ guest.freeDeliveryThreshold | usd }} or more ship free.</p></div>
       <div><h3>What if my order is under {{ guest.freeDeliveryThreshold | usd }}?</h3><p>Guest orders under {{ guest.freeDeliveryThreshold | usd }} ship for a flat {{ sale.flatShippingFeeUnder50 | usd }} fee.</p></div>
