@@ -1,8 +1,22 @@
 {
-  "openDate": "2026-11-16",
-  "closeDate": "2026-11-23",
-  "closedDate": "2026-11-24",
-  "pickup": "December 7–21, 2026",
+  "firstWindow": {
+    "openDate": "2026-11-16",
+    "closeDate": "2026-11-23",
+    "closedDate": "2026-11-24",
+    "pickup": "December 7–21, 2026"
+  },
+  "cyberMonday": {
+    "openDate": "2026-11-30",
+    "closeDate": "2026-12-06",
+    "pickup": "In time for Christmas (exact dates from the printer)",
+    "tiers": [
+      {"audience": "Current Sensei Sandy BJJ students", "discount": 0.15, "appliesTo": "singles"},
+      {"audience": "Current Ascension BJJ Kingston students", "discount": 0.1, "appliesTo": "singles"},
+      {"audience": "Non-locals", "discount": 0, "freeDeliveryThreshold": 50}
+    ],
+    "flatShippingFeeUnder50": "TBD",
+    "oneOfEachBonus": "Free 30-minute mini private (APPROVED owner Nov 27, 2026)"
+  },
   "youthSizes": "Youth XS–L",
   "adultSizes": "Adult XS–3XL",
   "youthColors": ["white", "grey", "yellow", "orange", "green"],
