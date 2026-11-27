@@ -175,7 +175,7 @@ body.page-winter-armor .ss-global-nav-wrapper .ss-nav-cta:focus-visible {
   object-fit: cover;
   object-position: center;
 }
-.wa-card--item .wa-card-media--single img { height: 220px; }
+.wa-card--item .wa-card-media--pair .wa-product-photo:first-child img { object-fit: contain; }
 .wa-card--item .wa-product-photo figcaption { text-align: center; }
 .wa-item-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; }
 .wa-item-heading .wa-price { margin: 0; white-space: nowrap; }
