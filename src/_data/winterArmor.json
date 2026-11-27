@@ -8,13 +8,13 @@
   "cyberMonday": {
     "openDate": "2026-11-30",
     "closeDate": "2026-12-06",
-    "pickup": "In time for Christmas (exact dates from the printer)",
+    "pickup": "Printing starts Dec 7. Sandy texts you when your gear is ready.",
     "tiers": [
       {"audience": "Current Sensei Sandy BJJ students", "discount": 0.15, "appliesTo": "singles"},
       {"audience": "Current Ascension BJJ Kingston students", "discount": 0.1, "appliesTo": "singles"},
       {"audience": "Non-locals", "discount": 0, "freeDeliveryThreshold": 50}
     ],
-    "flatShippingFeeUnder50": "TBD",
+    "flatShippingFeeUnder50": 15,
     "oneOfEachBonus": "Free 30-minute mini private (APPROVED owner Nov 27, 2026)"
   },
   "youthSizes": "Youth XS–L",
@@ -31,8 +31,12 @@
     {"name": "Academy Tee", "price": 22, "colors": "Black", "backPrint": true, "images": [
       {"src": "/assets/images/winter-armor-2027-shirt-hoodie-combo.webp", "width": 258, "height": 162, "alt": "Black academy shirt front beside the hoodie back with STAY SPICY print.", "label": "Tee front and hoodie back"}
     ]},
-    {"name": "Rashguard", "price": 54, "colors": "Rank colors"},
-    {"name": "Shorts", "price": 51, "colors": "Rank colors"}
+    {"name": "Rashguard", "price": 54, "colors": "Rank colors", "images": [
+      {"src": "/assets/images/winter-armor-2027-rashguard.webp", "width": 630, "height": 740, "alt": "White academy rashguard, front, with the Sensei Sandy crest."}
+    ]},
+    {"name": "Shorts", "price": 51, "colors": "Rank colors", "images": [
+      {"src": "/assets/images/winter-armor-2027-shorts.webp", "width": 560, "height": 530, "alt": "White academy shorts with SPICY print."}
+    ]}
   ],
   "kits": [
     {"name": "No-Gi Armor Kit", "parts": "Rashguard + shorts", "price": 90, "image": {"src": "/assets/images/winter-armor-2027-white-no-gi.webp", "width": 1200, "height": 847, "alt": "White academy rashguard and shorts laid flat, with the Sensei Sandy crest and SPICY print.", "caption": "Shown in white."}},

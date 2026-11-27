@@ -72,6 +72,7 @@ body.page-winter-armor .ss-global-nav-wrapper .ss-nav-cta:focus-visible {
 .wa-state { font-weight: 700; }
 .wa-hero-media { margin: 0; }
 .wa-hero-media img { display: block; width: 100%; height: auto; }
+.wa-hero-media picture:not([hidden]) + img { display: none; }
 
 .wa-button {
   display: inline-flex;
@@ -140,6 +141,15 @@ body.page-winter-armor .ss-global-nav-wrapper .ss-nav-cta:focus-visible {
 }
 .wa-card--kit .wa-card-media img { width: 100%; max-height: 225px; }
 .wa-card--kit:nth-child(2) .wa-card-media img { width: min(100%, 258px); }
+.wa-gift-photo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+.wa-gift-photo img {
+  width: 100%;
+  height: clamp(14rem, 28vw, 20rem);
+}
 .wa-card-media figcaption { margin-top: .4rem; font-size: .875rem; color: #455c65; }
 .wa-card-media--pair {
   min-height: 220px;
