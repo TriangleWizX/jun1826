@@ -156,7 +156,12 @@ body.page-winter-armor .ss-global-nav-wrapper .ss-nav-cta:focus-visible {
 .wa-choice { font-weight: 700; }
 
 .wa-help-grid { display: grid; gap: 1rem; margin-top: 1.5rem; }
-.wa-help-grid > div { padding: 1.25rem; border-left: 4px solid var(--wa-red); background: var(--wa-ice); }
+.wa-help-grid > div {
+  padding: 1.25rem;
+  border-left: 4px solid var(--wa-red);
+  color: var(--wa-ink);
+  background: var(--wa-ice);
+}
 .wa-help-grid h3 { margin: 0 0 .6rem; }
 .wa-help-grid p { margin: .25rem 0; }
 .wa-help-grid a { color: #80231f; text-decoration-thickness: 2px; text-underline-offset: .2em; }
@@ -206,6 +211,12 @@ body.page-winter-armor .ss-global-nav-wrapper .ss-nav-cta:focus-visible {
 
 .wa-product-photo { min-width: 0; margin: 0; }
 .wa-product-photo img { margin-inline: auto; }
+.wa-card--item .wa-product-photo img {
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.wa-card--item .wa-card-media--single img { height: 220px; }
 .wa-product-photo figcaption { margin-top: .4rem; text-align: center; }
 
 @media (max-width: 550px) {
