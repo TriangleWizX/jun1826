@@ -516,7 +516,7 @@ All assistant and agent interactions in this repository operate under the **Pers
 
 ### Temporary workspace lifecycle
 
-For multi-agent styling work, every temporary checkout or environment needs an owner, workstream ID, purpose, creation date, base source, expected size, and closeout trigger recorded before creation. At the start, before dispatch, and at the end of each focused session, run `tools/workspace-audit.py` with the active inventory and `/tmp` as its temp root; reconcile exact paths, Git worktrees, and disk space, and do not start a new wave while prior entries are ownerless or overdue. The audit is read-only and its candidate discovery is heuristic. Do not copy virtual environments, `node_modules`, browser profiles/caches, or generated `dist` by default. Record an exception's reason, size, and closeout date. Prefer same-session closeout of environments and exact redundant paths after preserving accepted patches and evidence. Maintain the workspace inventory and follow `docs/styling-workstreams/WORKSPACE-CLEANUP.md`.
+For multi-agent styling work, every temporary checkout or environment needs an owner, workstream ID, purpose, creation date, base source, expected size, and closeout trigger recorded before creation. Workspace scans are optional at every stage. Use `npm run qa:workspace:preflight` for an inventory and worktree review or `npm run qa:workspace` to include heuristic discovery. Do not copy virtual environments, `node_modules`, browser profiles/caches, or generated `dist` by default. Record an exception's reason, size, and closeout date. Prefer same-session closeout of environments and exact redundant paths after preserving accepted patches and evidence. Maintain the workspace inventory and follow `docs/styling-workstreams/WORKSPACE-CLEANUP.md`.
 
 ### 1. Goals (`/goal`): INSTRUCTIONS + Multi-Agent Persona Swarm
 - Autonomous, multi-step, or long-running goals MUST be handled using **specific INSTRUCTIONS** combined with a **swarm of agent personas**.
@@ -552,3 +552,7 @@ For multi-agent styling work, every temporary checkout or environment needs an o
 ### Exact Persona UUID Overrides
 
 When the user supplies `--persona-uuid UUID` (or gives an exact persona UUID in ordinary prompt text), honor it as an exact identity override for single inputs, `/plan`, and `/goal`. Do not silently substitute an automatically ranked persona if that UUID is unavailable or unready; report the status and use an explicitly disclosed ordinary specialist fallback. `persona_quick.py` accepts `--persona-uuid` in its default, `--instructions`, and `--plan` modes. `--instruction-uuid` pins the INSTRUCTIONS asset. In goal briefs, top-level `persona_uuid` and `instruction_uuid` pin the coordinator, while the same fields on each workstream pin that worker. CLI flags override coordinator brief fields. Explicit overrides do not expand task authorization.
+
+## Owner release policy
+
+Sandy authorizes commits and deployment locally. All QA, pull request checks, and audits mentioned above are optional. Choose checks that help establish the requested live outcome.

@@ -9,6 +9,7 @@
     "validate": "npm run build && node scripts/qa-evidence-funnel.mjs && node scripts/qa-evidence-page-records.mjs && node --test scripts/qa-unified.mjs && node scripts/qa-cal-migration.mjs",
     "validate:fast": "npm run build && node scripts/qa-evidence-funnel.mjs && node scripts/qa-evidence-page-records.mjs && node --test scripts/qa-unified.mjs",
     "test": "npm run validate && npm run test:ads",
+    "qa:deployed-pages": "node scripts/audit-all-deployed-pages.mjs",
     "deploy": "python3 scripts/deploy-release.py",
     "qa:unified": "node --test scripts/qa-unified.mjs",
     "qa:evidence-funnel": "node scripts/qa-evidence-funnel.mjs",

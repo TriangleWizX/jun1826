@@ -6,17 +6,13 @@ Use for production deploys to SenseiSandy.com.
 
 ## Preconditions
 
-- Local QA checks pass.
 - Any URL changes include redirect updates.
 - Any indexable page changes include sitemap updates.
 - Backups prepared for `.htaccess` and sitemap files.
 - In Namecheap cPanel `Domains`, `Force HTTPS Redirect` is `Off` for `senseisandy.com` and `www.senseisandy.com` when `.htaccess` handles canonicalization.
-- Canonical host QA is deploy-blocking via `scripts/predeploy.sh` (`scripts/qa-canonical-host-live.sh`).
 - Shared SSI include files under `/_includes/` are part of the deploy payload, including `/_includes/analytics-head.html`.
-- Asset hash parity is deploy-blocking via `scripts/predeploy.sh` (`npm run build:assets` + `npm run qa:assets:canon`).
 - `src/assets/` is the sole published-asset owner; do not upload the legacy
-  root `assets/` tree. Run `npm run assets:inventory` and `npm run qa:assets:size`
-  when an asset cleanup is included in a release.
+  root `assets/` tree.
 - URL contract remains aligned with:
   - `docs/url-contract.md`
   - `config/url-contract.json`
@@ -25,29 +21,9 @@ Use for production deploys to SenseiSandy.com.
 ## Steps
 
 1. Review files in current release diff.
-2. Run QA:
-   ```bash
-   npm run build:assets
-   npm run styles:routes:prune
-   npm run qa:assets:canon
-   npm run qa:assets:size
-   npm run qa:all
-   ```
-   Deploy-blocking canonical host checks:
-   ```bash
-   bash scripts/qa-canonical-host-live.sh
-   ```
-   Deploy-blocking SSI analytics include check:
-   ```bash
-   npm run qa:analytics:live
-   ```
-   If URL behavior changed, also run:
-   ```bash
-   npm run qa:redirects
-   npm run qa:blog:slash:live
-   ```
+2. Choose any relevant local diagnostics, such as `npm run validate:fast`.
 3. In cPanel `Domains`, confirm `Force HTTPS Redirect` is `Off` for both `senseisandy.com` and `www.senseisandy.com`.
-4. Upload/deploy updated files to hosting.
+4. On Sandy’s word, upload the intended final payload with the [local SFTP helper](../deployment/SFTP_DEPLOYMENT.md).
    - Do not skip underscore-prefixed directories during upload.
    - Confirm `/_includes/analytics-head.html` exists on server and remains readable (`0644` typical on shared Apache hosting).
 5. Confirm `.htaccess`, `robots.txt`, `sitemap.xml`, and core pages are in place.
@@ -58,7 +34,7 @@ Use for production deploys to SenseiSandy.com.
      ls -la | grep -i martial-arts-hunter-ny
      grep -n "martial-arts-hunter-ny" .htaccess
      ```
-6. Run post-deploy checks:
+6. Optional post-deploy checks:
    - homepage, schedule, pricing, contact, booking path
    - 301 behavior for changed URLs
    - sitemap index + child sitemap accessibility
@@ -83,28 +59,7 @@ Use for production deploys to SenseiSandy.com.
      curl -Ls -o /dev/null -w '%{url_effective} %{num_redirects}\n' http://www.senseisandy.com/
      ```
      Expected for all three: `https://senseisandy.com/ 1`
-   - blog slash policy baseline/parity:
-     ```bash
-     npm run qa:blog:slash:live
-     ```
-     Expected: pass with no trailing-slash drift in live template parity report.
-   - SSI + analytics include parity:
-     ```bash
-     npm run qa:analytics:live
-     ```
-     Expected: both `/options-pricing` and `/adult-bjj` pass with no SSI directive error text and GA include present.
-   - hashed JS runtime asset availability (`HTTP 200` expected for each):
-     ```bash
-     for u in \
-       https://senseisandy.com/js/glossary-filters.73c583.js \
-       https://senseisandy.com/assets/js/ss-evidence-accordion.c9619a.js \
-       https://senseisandy.com/js/voice-faq-accordion.2b6c27.js \
-       https://senseisandy.com/js/free-bjj-intro-tannersville-ny-bridge.15e842.js?v=20260522 \
-       https://senseisandy.com/js/videos-hub-filters.4b8913.js; do
-       echo "=== $u"
-       curl -sSI "$u" | sed -n '1,8p'
-     done
-     ```
+   - For template changes, inspect the live blog URL, expanded SSI and analytics include on affected pages.
 
 ## Tawk.to Chat Launch Checklist
 

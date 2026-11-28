@@ -140,43 +140,30 @@ def changed_outputs(commit, only=()):
             if not candidate.is_file():
                 raise ValueError(f'Missing generated Bio dependency: {rel}')
             outputs.add((candidate, rel))
-    # Alley Bootcamp directly loads route-owned fingerprinted CSS.
-    if 'src/assets/css/pages/alley-bootcamp.css' in names:
-        page = DIST_ROOT / 'alley-bootcamp' / 'index.html'
+    for slug, label, page_rel, missing_page in (
+        ('alley-bootcamp', 'Alley Bootcamp', 'alley-bootcamp/index.html',
+         'Alley Bootcamp CSS release requires fresh route build'),
+        ('friday-night-fanatics', 'Friday Night Fanatics', 'friday-night-fanatics.html',
+         'Friday Night Fanatics release requires a fresh route build'),
+    ):
+        if f'src/assets/css/pages/{slug}.css' not in names:
+            continue
+        page = DIST_ROOT / page_rel
         if not page.is_file():
-            raise ValueError('Alley Bootcamp CSS release requires fresh route build')
-        page_text = page.read_text(encoding='utf-8')
-        fingerprints = re.findall(
-            r'''href=["']/?(assets/css/pages/alley-bootcamp\.[a-f0-9]+\.css)["']''',
-            page_text,
+            raise ValueError(missing_page)
+        references = re.findall(
+            rf"""href=["']/?(assets/css/pages/{slug}\.[a-f0-9]+\.css)["']""",
+            page.read_text(encoding='utf-8'),
         )
-        if len(fingerprints) != 1:
-            raise ValueError('Alley Bootcamp must reference exactly one fingerprinted stylesheet')
-        css_rel = fingerprints[0]
+        if len(references) != 1:
+            raise ValueError(f'{label} must reference exactly one fingerprinted stylesheet')
+        css_rel = references[0]
         css_path = DIST_ROOT / css_rel
         if not css_path.is_file():
-            raise ValueError(f'Missing Alley Bootcamp stylesheet: {css_rel}')
-        outputs.add((page, 'alley-bootcamp/index.html'))
+            raise ValueError(f'Missing {label} stylesheet: {css_rel}')
+        outputs.add((page, page_rel))
         outputs.add((css_path, css_rel))
 
-    # Friday Night Fanatics directly loads its route-owned fingerprinted CSS.
-    if 'src/assets/css/pages/friday-night-fanatics.css' in names:
-        page = DIST_ROOT / 'friday-night-fanatics.html'
-        if not page.is_file():
-            raise ValueError('Friday Night Fanatics release requires a fresh route build')
-        page_text = page.read_text(encoding='utf-8')
-        fingerprints = re.findall(
-            r'''href=["']/?(assets/css/pages/friday-night-fanatics\.[a-f0-9]+\.css)["']''',
-            page_text,
-        )
-        if len(fingerprints) != 1:
-            raise ValueError('Friday Night Fanatics must reference exactly one fingerprinted stylesheet')
-        css_rel = fingerprints[0]
-        css_path = DIST_ROOT / css_rel
-        if not css_path.is_file():
-            raise ValueError(f'Missing Friday Night Fanatics stylesheet: {css_rel}')
-        outputs.add((page, 'friday-night-fanatics.html'))
-        outputs.add((css_path, css_rel))
     # The partner footer fragment is included by SSI and deployed as its own root file.
     if 'src/footer-partner.html' in names:
         candidate = DIST_ROOT / 'footer-partner.html'
