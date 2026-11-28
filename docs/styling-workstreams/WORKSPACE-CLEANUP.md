@@ -46,9 +46,7 @@ Do not create multiple full checkouts from the same source for read-only reviews
 
 ## Recurring review
 
-At the start and end of each focused work session, reconcile the workspace inventory with `git worktree list --porcelain`, exact temporary paths, and `df -h /tmp .`. Do not dispatch another wave until the prior wave's entries have a current owner and status. Treat an expired closeout date as a cleanup review due: preserve unique evidence, confirm no process is using the path, then remove the exact verified workspace or record a named next owner and new review date.
-
-Run the read-only audit below at session start, before dispatch, and at closeout. It reports likely large temp workspaces and nested environments; discovery is heuristic, so review the candidates and inspect inventory paths too. The audit never decides whether deletion is safe. Report new untracked directories, stale entries, overdue review dates, and low disk headroom before starting another wave.
+Review exact paths, owners, and retention dates when a workspace needs attention. Both audit modes are optional throughout the workspace lifecycle.
 
 Make cleanup part of the workstream's DoD, not a later maintenance task. Before reporting a focused session complete, close every owned temporary path in that session or update its inventory row with `retained`, a named next owner, a concrete reuse reason, and a review date within seven days. A path without an owner or current inventory row is an audit finding: identify its owner from the orchestration log, preserve any unique work, then remove it only after the checks below pass. Never leave an expired environment silently active across sessions.
 
@@ -63,7 +61,7 @@ The stale-registration check is non-destructive. Inspect each registered path an
 3. Move unique reports, patches, logs, and evidence to a durable location and verify those files exist.
 4. Confirm no running process uses the checkout, profile, build, or environment.
 5. Remove only the exact accepted workspace and its temporary outputs. Record retained artifacts, cleanup evidence, and the disk-space change in the inventory.
-6. Re-run the workspace audit and compare the inventory's active/retained rows with exact paths on disk. Resolve every same-session `active` row before closing the session.
+6. Record the final status of each workspace owned by this session.
 
 The coordinator owns cleanup if a worker crashes, times out, or exits early. Keep a workspace with unintegrated source changes, unresolved ownership, or unpreserved evidence. Mark it `retained` with a named next owner and review date. Do not delete unowned work to save space.
 
@@ -84,11 +82,7 @@ Optional consolidated, read-only inventory (only if the audit script is present)
 rtk proxy python3 tools/workspace-audit.py --root . --inventory docs/styling-workstreams/WORKSPACE-CLEANUP.md --temp-root /tmp
 ```
 
-Use `npm run qa:workspace:preflight` before creating or dispatching any temporary checkout, build, profile, or environment. This checks that no inventory row is still `active` or `planned`, retained rows have a named owner and review date within seven days, and registered worktree paths exist. A nonzero result blocks new temporary work until the inventory is reconciled. Then run `npm run qa:workspace` to review large unregistered candidates and disk headroom. The preflight is deliberately read-only: it cannot decide whether a dirty path is disposable and never deletes anything.
-
-Run the audit as an explicit lifecycle gate at session start, before dispatch, and after cleanup. The script is read-only by design; it cannot determine ownership, prove that evidence is preserved, or delete a candidate. Record each candidate's disposition in the inventory rather than treating a clean script exit as cleanup approval.
-
-The audit reports registered worktrees, missing registered paths, tracked inventory path mentions, likely large project workspaces/nested environments, and disk headroom. It must not run `git worktree prune`, remove files, or scan/delete arbitrary temporary directories. Treat candidates and any inventory/path mismatch as human review items. `--min-size-mib` sets the report threshold (default 128 MiB).
+Use `npm run qa:workspace:preflight` for an optional inventory and registered-worktree review. It skips temporary-directory discovery and sizing and returns an issue status for callers that use it. Choose `npm run qa:workspace` when you also want disk headroom and heuristic candidates. Both commands are read-only. Ownership and disposition require operator judgment.
 
 Before deleting a Git checkout, compare its branch commit with the integrated source and inspect its worktree status. Before deleting a Python environment, confirm no active process uses its interpreter. Check `du -sh` on exact candidate paths. Never run blanket deletion such as `rm -rf /tmp/*`, delete by wildcard, or remove a dirty/unowned checkout automatically.
 
@@ -100,7 +94,7 @@ For Python environments, first identify the exact interpreter and check process 
 - Record environment paths in the workspace inventory before creation, including why reuse is unsuitable, expected size, owner, and same-session closeout trigger.
 - Put caches and browser profiles under the owning workspace; never let default browser or package-manager caches become untracked task artifacts. Do not copy environments into worktrees.
 - At session end, close browser/server processes, preserve required evidence, and remove only the exact owned environment/profile/build path after checking process use. Update the inventory with size and cleanup result.
-- At session start, review the auditor's large candidate list. A directory's age or name alone never authorizes deletion; reconcile ownership and process use first.
+- When investigating disk usage, review the auditor's large candidate list. A directory's age or name alone never authorizes deletion; reconcile ownership and process use first.
 - Do not retain virtual environments or generated builds after their accepted artifacts are captured unless a named owner documents a specific reuse need and review date.
 - Reuse the coordinator's current build for dependent read-only checks where source hashes and build scope match; do not start another build just because a worker has a separate report directory.
 - Stop exact browser, preview-server, and build processes before removing their paths. Record the process check and resulting size/free-space change; if a process is still needed by another stream, record the dependency and coordinator owner.

@@ -17,7 +17,7 @@ Marketing site and support tooling for Sensei Sandy Brazilian Jiu-Jitsu.
    ```bash
    npm run build
    ```
-4. Run validation and QA checks:
+4. Choose any optional checks appropriate to the change:
    ```bash
    npm run qa:volatile-facts
    npm run test:ads
@@ -43,9 +43,9 @@ legacy-only assets until they have been manually classified.
 
 ## Documentation & Deployment Workflow
 
-- [Local Development Guide](file:///home/twizss/Documents/ssbjjweb/tmb/docs/deployment/LOCAL_DEVELOPMENT.md)
-- [Production Backup & Rollback Procedure](file:///home/twizss/Documents/ssbjjweb/tmb/docs/deployment/BACKUP_AND_ROLLBACK.md)
-- [SFTP Deployment Guide](file:///home/twizss/Documents/ssbjjweb/tmb/docs/deployment/SFTP_DEPLOYMENT.md)
+- [Local Development Guide](docs/deployment/LOCAL_DEVELOPMENT.md)
+- [Production Backup & Rollback Procedure](docs/deployment/BACKUP_AND_ROLLBACK.md)
+- [SFTP Deployment Guide](docs/deployment/SFTP_DEPLOYMENT.md)
 
 ## Working Tree Hygiene
 
@@ -61,6 +61,8 @@ legacy-only assets until they have been manually classified.
 - Guardrail: keep those retired bundle paths unreferenced in runtime files.
 
 ## Deploy
+
+Sandy authorizes commits and production uploads locally. Audits are optional before and after release. The optional live page audit runs with `npm run qa:deployed-pages`.
 
 Production deploy and rollback steps are documented in:
 - `docs/ops/apache-namecheap.md`

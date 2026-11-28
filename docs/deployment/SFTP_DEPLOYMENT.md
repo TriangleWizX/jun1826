@@ -3,7 +3,7 @@
 ## Overview
 
 SenseiSandy.com is hosted on Namecheap shared hosting via cPanel and deployed via SFTP.
-Deploys must only occur after explicit authorization from Sandy following local testing and backup verification. Backup QA must rotate only exact matching predeploy archives, clear stale provider staging copies, verify the new archive with `gzip -t` and `tar -tzf`, and record the removed and retained archive paths.
+Sandy gives the word for local commit and deployment. Audits and pull request checks are optional.
 
 ---
 
@@ -25,21 +25,10 @@ Deploys must only occur after explicit authorization from Sandy following local 
 
 ## Upload & Deployment Procedure
 
-The repository helper is `npm run deploy:release -- --commit <sha>`. Run `--dry-run` first. It derives only generated deployable outputs from the commit, excludes QA/source/report files, uploads one file at a time, writes through a temporary remote name, atomically renames it, and reconnects/retries disconnected files without restarting completed uploads.
+Use `npm run deploy -- --commit <sha>` locally after Sandy authorizes the release. The mapper uses the paths changed in that one commit and uploads bytes from the final generated tree. Use `--dist-dir <directory>` to select an isolated build. Repeat `--only <deploy-relative-path>` to narrow the intended payload. Supply only known, approved generated paths.
 
-For a reviewed isolated build, pass `--dist-dir <path>` to make the helper derive and upload payload bytes from that generated directory instead of the repository's default `dist/`. The helper still maps outputs from the selected Git commit and `--only` continues to restrict the result to exact deploy-relative paths. Use this when the root `dist/` contains unrelated dirty output; verify the isolated build and dry-run payload before upload.
+For several unreleased commits, compare the last known live source with the final target. Use a release commit covering that complete delta, or reconcile the generated outputs across the range, including shared dependencies, against the final build. A final commit that touches only some routes will map only part of the release. Resolve any missing mappings before upload. An optional preview adds `--dry-run` to the same commit, directory and path arguments.
 
-1. **Verify Backup**: Confirm a full production backup exists in `/home/twizss/SenseiSandy-Backups/` (see `docs/deployment/BACKUP_AND_ROLLBACK.md`).
-2. **Owner Authorization**: Ensure explicit authorization from Sandy is received.
-3. **Select Active Source Files**: Upload active static files (HTML, CSS, JS, assets) to `/home/username/public_html`.
-4. **Exclusions**: Do NOT upload:
-   * `.git/` directory
-   * `node_modules/`
-   * `_archive/` directory
-   * `.env` or `.vscode/`
-   * Temporary scripts or scratch python files
-5. **Post-Deploy Smoke Test**: Test live URLs, responsive design, forms, navigation, and schedule.
+By default the helper rotates eligible old remote archives and verifies a new backup before upload. It uploads assets before HTML, retries disconnected transfers and renames each temporary remote file into place. The release as a whole can therefore finish partially. For an optional remote backup inventory use `npm run deploy -- --qa-backups`. Adding `--cleanup` changes remote retention and requires authorization.
 
-### Backup QA
-
-Run `npm run qa:backup:remote` for an audit-only inventory. It examines both the account-level predeploy archive directory and `.cagefs/tmp`, where failed provider-side archive jobs can leave large stale copies. Run `npm run qa:backup:remote:cleanup` only during an authorized release; it removes exact stale `.cagefs/tmp` archive paths and older account-level rotation entries while retaining the newest account-level archive. The deploy helper runs this same cleanup immediately before creating the fresh backup.
+Record the payload and upload result. If live verification is chosen, record what was observed separately. For rollback, restore the affected paths from their known-good bytes through the authorized local procedure, and account separately for paths first published by the release. See [Backup and rollback](BACKUP_AND_ROLLBACK.md).

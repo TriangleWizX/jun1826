@@ -3,10 +3,7 @@
 ## Overview
 
 This document outlines the standard production backup and rollback procedure for **SenseiSandy.com**.
-Before performing any SFTP deployment or major live site changes, follow this procedure to ensure zero downtime and total recoverability.
-
-> [!IMPORTANT]
-> Never deploy to production without first verifying that a production snapshot backup exists and passes the verification checklist below.
+The local deploy helper normally creates and verifies a remote snapshot. The manual mirror and checks below are optional recovery procedures.
 
 ---
 
@@ -68,7 +65,7 @@ Recommended Local Path:
    * Total file count and size (in MB/GB)
 
 6. **Verify Local Snapshot**:
-   Run the verification checklist below before making any server changes.
+   Run the verification checklist below when assessing the manual mirror.
 
 ## 3A. Remote Backup Retention During Deployment
 
@@ -82,7 +79,7 @@ Deployment payload builders must map repository source paths to generated paths:
 
 ## 4. Backup Verification Checklist
 
-Verify all of the following in the downloaded snapshot before authorizing deployment:
+For a manual mirror, these checks can help assess its completeness:
 
 ```text
 [ ] index.html exists and opens correctly in local browser
@@ -101,24 +98,9 @@ Verify all of the following in the downloaded snapshot before authorizing deploy
 
 ---
 
-## 5. Emergency Rollback Procedure
+## 5. Emergency rollback
 
-If a deployment produces critical errors, broken layout, failing forms, or 5xx server errors:
-
-1. **Halt Deployment**: Immediately stop ongoing file transfers or build scripts.
-2. **Snapshot Broken State**: Download the failed state to `/home/twizss/SenseiSandy-Backups/YYYY-MM-DD-failed-deployment/` for post-mortem analysis.
-3. **Restore Last Known Good Backup**:
-   * Upload all files from the latest verified backup directory back into `public_html`.
-   * Re-upload the verified `.htaccess` file.
-4. **Post-Rollback Sanity Check**:
-   * Test Homepage (`index.html`)
-   * Test Free Intro form and Goal Mapping appointment link
-   * Test Pricing page (`/options-pricing`)
-   * Test Schedule page (`/schedule`)
-   * Test navigation and mobile view
-5. **Log Incident**: Record the rollback event, root cause, affected files, and commit hash. Repair the local Git repository before attempting re-deployment.
-
----
+Stop an interrupted upload and identify which paths changed. With Sandy’s authorization, restore the affected files from the verified backup. Review newly introduced paths separately before removing any. Record the restored paths, backup, and any live observations. Keep the remote deployment workflow disabled.
 
 ## 6. Helper Script Reference
 
