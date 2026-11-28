@@ -11,18 +11,11 @@ Document production hosting assumptions and safe deployment process for Apache o
 - Public root: account web root mapped to this project
 - Primary crawl controls: `robots.txt`, `sitemap.xml` (index), `pages-sitemap.xml`, `video-sitemap.xml`
 - Canonical redirect authority is `.htaccess`; cPanel `Force HTTPS Redirect` must stay `Off` for `senseisandy.com` and `www.senseisandy.com` to avoid redirect chains.
-- Canonical host QA is deploy-blocking in this repo via `scripts/predeploy.sh` -> `scripts/qa-canonical-host-live.sh`.
 - SSI include payload under `/_includes/` must be deployed intact; `/_includes/analytics-head.html` is required by many pages.
 
 ## Deploy Procedure
 
-1. Confirm local QA:
-   - `npm run qa:all`
-   - `bash scripts/qa-canonical-host-live.sh` (deploy-blocking)
-   - `bash scripts/qa-analytics-include-live.sh` (deploy-blocking for SSI analytics include parity)
-   - if URL rules changed: `npm run redirects:sync`
-   - if URL rules changed: `npm run redirects:check`
-   - if URL rules changed: `npm run qa:redirects`
+1. Optional local checks include `npm run validate:fast` and `npm run redirects:check` for changed URL rules.
 2. Confirm redirects and sitemap changes if URLs changed:
    - review `.htaccess`
    - review `config/url-contract.json` and `config/legacy-redirects.json`
@@ -30,12 +23,12 @@ Document production hosting assumptions and safe deployment process for Apache o
    - review `pages-sitemap.xml`
    - review `video-sitemap.xml`
 3. In cPanel `Domains`, confirm `Force HTTPS Redirect` is `Off` for both `senseisandy.com` and `www.senseisandy.com`.
-4. Upload changed files to server (git pull or file sync, depending on hosting setup).
+4. On Sandy’s word, upload the intended final payload with the [local SFTP helper](../deployment/SFTP_DEPLOYMENT.md).
    - Ensure `_includes/` is not excluded as a hidden/system folder by the deploy method.
    - Confirm `/_includes/analytics-head.html` is present and readable by Apache (`0644` typical).
 5. Confirm file permissions and timestamps on uploaded assets.
 6. Purge/expire caches if host cache is enabled.
-7. Validate production:
+7. Optional production observations:
    - Homepage renders
    - Key conversion pages render
    - `robots.txt` and `sitemap.xml` return 200

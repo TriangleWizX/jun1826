@@ -50,16 +50,13 @@ No server-side framework or CMS (such as Eleventy, WordPress, PHP, or Next.js) i
 
 ## 3. Running Validation Checks
 
-Before committing changes, run non-destructive local checks:
+Choose local checks when they help assess a change:
 
 ```bash
 npm run validate
 ```
 
-Sub-commands available:
-* `npm run validate:html` — Validates HTML doctypes and structure
-* `npm run validate:links` — Checks static internal links for broken paths
-* `npm run qa:schedule` — Verifies schedule consistency across pages
+For a shorter local suite use `npm run validate:fast`. For schedule consistency use `npm run qa:schedule`.
 
 ---
 

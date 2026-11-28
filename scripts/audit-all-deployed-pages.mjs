@@ -1,7 +1,9 @@
 import fs from 'fs';
 import path from 'path';
 
-const REPO_ROOT = '/home/twizss/Documents/ssbjjweb/tmb';
+import { fileURLToPath } from 'node:url';
+
+const REPO_ROOT = fileURLToPath(new URL('../', import.meta.url));
 const SITEMAPS = ['pages-sitemap.xml', 'blog-sitemap.xml'];
 
 function getSitemapUrls() {
@@ -93,6 +95,11 @@ async function auditUrl(url) {
 async function main() {
   console.log('--> Reading sitemaps...');
   const urls = getSitemapUrls();
+  if (!urls.length) {
+    console.error(`No URLs found in ${SITEMAPS.join(', ')}.`);
+    process.exitCode = 1;
+    return;
+  }
   console.log(`--> Found ${urls.length} sitemapped production URLs to audit.\n`);
 
   console.log('--> Starting live audit in batches of 10 requests...');
@@ -121,7 +128,7 @@ async function main() {
       f.issues.forEach(iss => console.log(`  - ${iss}`));
     });
   } else {
-    console.log('\n✅ ALL 265 SITEMAPPED PRODUCTION URLS PASSED ALL AUDIT CHECKS 100%!');
+    console.log(`\nAll ${passed.length} sitemapped production URLs passed.`);
   }
 }
 
