@@ -13,6 +13,22 @@ permalink: "/schedule/"
 <!-- The calendar is the source for current group class days, times, audiences, and formats. -->
 <main class="d-flex flex-column ss-main adult-cro" data-page="schedule" id="schedule">
 <h2 class="visually-hidden">Weekly Practice Schedule</h2>
+<div id="festivus-schedule-banner" class="alert alert-success text-center mb-0 rounded-0 py-2 px-3" role="region" aria-label="12 Days of Festivus" data-festivus-start="{{ winterOffers.festivus.dates | first }}" data-festivus-end="{{ winterOffers.festivus.dates | last }}" hidden>
+  Dec 10 to Dec 23, the adult classes are open mats. Youth 5 PM as usual. See the <a href="/festivus" class="alert-link">12 Days of Festivus</a>.
+</div>
+<script>
+(function () {
+  var el = document.getElementById("festivus-schedule-banner");
+  if (!el) return;
+  var start = el.getAttribute("data-festivus-start");
+  var end = el.getAttribute("data-festivus-end");
+  if (!start || !end) return;
+  var now = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  if (now >= start && now <= end) {
+    el.hidden = false;
+  }
+})();
+</script>
 <!-- 1. Hero + Calendar Section (Editorial Split & Double-Bezel) -->
 <section aria-labelledby="ss-schedule-hero-title" class="ss-hero-editorial-split">
 <div class="ss-editorial-left ss-anim-fade-up">
