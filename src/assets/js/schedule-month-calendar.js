@@ -3,6 +3,18 @@
   if (!root) return;
   let schedule;
   try { schedule = JSON.parse(root.dataset.schedule); } catch { return; }
+  const festivusByIso = {};
+  try {
+    const rawFestivus = root.dataset.festivusDays ? JSON.parse(root.dataset.festivusDays) : [];
+    if (Array.isArray(rawFestivus)) {
+      rawFestivus.forEach((entry) => {
+        const m = String(entry && entry.date || '').match(/^Dec\s+(\d+)$/i);
+        if (m && entry.focus) {
+          festivusByIso[`2026-12-${m[1].padStart(2, '0')}`] = entry.focus;
+        }
+      });
+    }
+  } catch {}
   const days = root.querySelector('[data-calendar-days]');
   const mobileDays = root.querySelector('[data-calendar-mobile-days]');
   const title = root.querySelector('[data-calendar-month]');
@@ -71,7 +83,21 @@
     const special = schedule.specialEvents.filter((item) => item.date === key);
     if (special.length) return special.map((item) => ({ ...item, time: item.time || 'Text Sandy for time' }));
     const regular = key >= schedule.season.effectiveDate ? schedule.groupClasses.filter((item) => item.active && item.dayOrder === date.getUTCDay()) : [];
-    return [...regular, ...schedule.datedClasses.filter((item) => item.date === key)].sort((a, b) => {
+    const festivusFocus = festivusByIso[key];
+    const combined = [...regular, ...schedule.datedClasses.filter((item) => item.date === key)].map((item) => {
+      if (!festivusFocus || item.audience !== 'Adult' || item.format === 'Bootcamp') return item;
+      const isSat = date.getUTCDay() === 6;
+      return {
+        ...item,
+        label: 'Festivus open mat',
+        publicLabel: 'Festivus open mat',
+        programUrl: '/festivus',
+        focus: festivusFocus,
+        time: isSat ? '9:00 AM' : '6:00 PM',
+        endTime: isSat ? '11:30 AM' : '7:30 PM',
+      };
+    });
+    return combined.sort((a, b) => {
       const minutes = (item) => { const match = item.time.match(/(\d+):(\d+)\s*(AM|PM)/); return match ? (+match[1] % 12 + (match[3] === 'PM' ? 12 : 0)) * 60 + +match[2] : 0; };
       return minutes(a) - minutes(b);
     });
