@@ -4,25 +4,37 @@ import path from 'path';
 import { fileURLToPath } from 'node:url';
 
 const REPO_ROOT = fileURLToPath(new URL('../', import.meta.url));
-const SITEMAPS = ['pages-sitemap.xml', 'blog-sitemap.xml'];
+function readLocations(filename, root, entry) {
+  let xml;
+  try {
+    xml = fs.readFileSync(path.join(REPO_ROOT, filename), 'utf8');
+  } catch (error) {
+    throw new Error(`Incomplete coverage: ${filename}: ${error.message}`);
+  }
+  if (!xml.match(new RegExp(`<${root}(?:\\s[^>]*)?>[\\s\\S]*</${root}>`, 'i'))) {
+    throw new Error(`Incomplete coverage: ${filename} has no valid ${root} element.`);
+  }
+  const entries = xml.matchAll(new RegExp(`<${entry}\\b[^>]*>([\\s\\S]*?)</${entry}>`, 'gi'));
+  return Array.from(entries, ([, content]) => {
+    const loc = content.match(/<loc>\s*(https?:\/\/[^<]+?)\s*<\/loc>/i);
+    if (!loc) throw new Error(`Incomplete coverage: ${filename} has an entry without a valid URL.`);
+    return loc[1].replaceAll('&amp;', '&');
+  });
+}
 
 function getSitemapUrls() {
   const urls = new Set();
-  const locRegex = /<loc>(https?:\/\/[^<]+)<\/loc>/gi;
-
-  for (const sm of SITEMAPS) {
-    const smPath = path.join(REPO_ROOT, sm);
-    if (fs.existsSync(smPath)) {
-      const xml = fs.readFileSync(smPath, 'utf8');
-      let match;
-      while ((match = locRegex.exec(xml)) !== null) {
-        if (match[1]) {
-          urls.add(match[1].trim());
-        }
-      }
+  const children = new Set(readLocations('sitemap.xml', 'sitemapindex', 'sitemap'));
+  for (const location of children) {
+    const child = new URL(location);
+    if (child.origin !== 'https://senseisandy.com' || !/^\/[a-zA-Z0-9_.-]+\.xml$/.test(child.pathname)) {
+      throw new Error(`Incomplete coverage: unsupported sitemap.xml child ${location}.`);
     }
+    const filename = child.pathname.slice(1);
+    for (const url of readLocations(filename, 'urlset', 'url')) urls.add(url);
+    console.log(`--> Read ${filename}`);
   }
-  return Array.from(urls).sort();
+  return [...urls].sort();
 }
 
 async function auditUrl(url) {
@@ -96,7 +108,7 @@ async function main() {
   console.log('--> Reading sitemaps...');
   const urls = getSitemapUrls();
   if (!urls.length) {
-    console.error(`No URLs found in ${SITEMAPS.join(', ')}.`);
+    console.error('Incomplete coverage: no URLs found through sitemap.xml.');
     process.exitCode = 1;
     return;
   }
