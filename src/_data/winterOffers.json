@@ -126,5 +126,29 @@
       "perSession": "28.45",
       "perSessionDisplay": "$28.45"
     }
+  },
+  "festivus": {
+    "name": "12 Days of Festivus",
+    "dates": ["2026-12-10", "2026-12-11", "2026-12-12", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19", "2026-12-21", "2026-12-22", "2026-12-23"],
+    "datesDisplay": "Dec 10 to Dec 23, Sundays off",
+    "youthTime": "5 PM as usual",
+    "adultTime": "6 to 7:30 PM",
+    "saturdayTime": "9 to 11:30 AM",
+    "cap": 12,
+    "keyword": "FESTIVUS",
+    "days": [
+      { "day": 1, "date": "Dec 10", "focus": "Attacking from closed guard" },
+      { "day": 2, "date": "Dec 11", "focus": "Opening and passing closed guard" },
+      { "day": 3, "date": "Dec 12", "focus": "Escaping pins" },
+      { "day": 4, "date": "Dec 14", "focus": "Finishing from the back" },
+      { "day": 5, "date": "Dec 15", "focus": "Maintaining mount" },
+      { "day": 6, "date": "Dec 16", "focus": "Maintaining sidemount" },
+      { "day": 7, "date": "Dec 17", "focus": "Attacking and escaping turtle position" },
+      { "day": 8, "date": "Dec 18", "focus": "Attacking and defending half guard" },
+      { "day": 9, "date": "Dec 19", "focus": "Attacking and defending butterfly guard" },
+      { "day": 10, "date": "Dec 21", "focus": "Attacking and defending from open guard" },
+      { "day": 11, "date": "Dec 22", "focus": "Defending and countering takedowns" },
+      { "day": 12, "date": "Dec 23", "focus": "Festivus free roll and a polite airing of grievances" }
+    ]
   }
 }
