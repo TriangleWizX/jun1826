@@ -178,9 +178,22 @@
     selected = civil(month.getUTCFullYear(), month.getUTCMonth(), Math.min(selected.getUTCDate(), civil(month.getUTCFullYear(), month.getUTCMonth() + 1, 0).getUTCDate()));
     render(focus);
   };
+  const MONTH_TITLES = [
+    'Joint-Lock January',
+    'Footlock February',
+    'Mount March',
+    'Arm-Drag April',
+    'Mat-Return May',
+    'Jiu-Jitsu June',
+    'Judo July',
+    'Ankle-Lock August',
+    'Side-Control September',
+    'Open-Guard October',
+    'Kneecut November',
+    'Defense December',
+  ];
   const render = (focus = false) => {
-    const rawTitle = format(month, { month: 'long', year: 'numeric' });
-    title.textContent = month.getUTCMonth() === 11 ? `Defense ${rawTitle}` : rawTitle;
+    title.textContent = `${MONTH_TITLES[month.getUTCMonth()]} ${month.getUTCFullYear()}`;
     const fragment = document.createDocumentFragment();
     const mobileFragment = document.createDocumentFragment();
     let currentRow = null;
