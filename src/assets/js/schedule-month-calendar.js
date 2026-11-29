@@ -179,7 +179,8 @@
     render(focus);
   };
   const render = (focus = false) => {
-    title.textContent = format(month, { month: 'long', year: 'numeric' });
+    const rawTitle = format(month, { month: 'long', year: 'numeric' });
+    title.textContent = month.getUTCMonth() === 11 ? `Defense ${rawTitle}` : rawTitle;
     const fragment = document.createDocumentFragment();
     const mobileFragment = document.createDocumentFragment();
     let currentRow = null;
