@@ -102,8 +102,19 @@ extraCss:
 
         <div class="offer-card p-4 p-md-5 mb-4">
           <h2 class="h3 fw-bold mb-3">Who can come</h2>
-          <p class="fs-5 mb-3">Members free. It is part of your membership. New friends welcome for a free first visit. After that, the Day Pass applies. See <a href="/options-pricing">/options-pricing</a>.</p>
+          <p class="fs-5 mb-3">Members free. It is part of your membership. New friends welcome for a free first visit. After that, the Day Pass or Festivus Pass applies. See <a href="/options-pricing">/options-pricing</a>.</p>
           <p class="fs-5 mb-0">Twelve spots per day. Each open mat runs, capped at {{ winterOffers.festivus.cap }}.</p>
+        </div>
+
+        <div class="offer-card p-4 p-md-5 mb-4">
+          <h2 id="festivus-pass-heading" class="h3 fw-bold mb-3">{{ pricing.visitorAndSupport.festivusPass.name }}: {{ pricing.visitorAndSupport.festivusPass.displayPrice }}</h2>
+          <p class="fs-5 mb-3">Up to {{ pricing.visitorAndSupport.festivusPass.classCount }} adult open mat days from {{ pricing.visitorAndSupport.festivusPass.season }}, Sundays off. Your first visit is free, so a newcomer gets 4 days on the mats for {{ pricing.visitorAndSupport.festivusPass.displayPrice }}.</p>
+          <p class="fs-5 mb-3">Adults only (weekdays {{ winterOffers.festivus.adultTime }} and Saturdays {{ winterOffers.festivus.saturdayTime }}). Youth 5 PM uses regular youth pricing on <a href="/options-pricing">/options-pricing</a>.</p>
+          <p class="fs-5 mb-3">{{ pricing.visitorAndSupport.festivusPass.giTerms }}. Use it or lose it; the pass ends Dec 23. Pay with Venmo, cash, check, Zelle, or a card through Stripe.</p>
+          <a class="btn btn-primary btn-lg" href="sms:+19177368649?body={{ winterOffers.festivus.keyword }}" data-cta-target="text" data-cta-placement="festivus-pass">
+            <i class="bi bi-chat-dots me-1" aria-hidden="true"></i>
+            Text {{ winterOffers.festivus.keyword }} to 917-736-8649 to get the pass.
+          </a>
         </div>
 
         <div class="offer-card p-4 p-md-5 mb-4">
