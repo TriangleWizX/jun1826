@@ -1,0 +1,91 @@
+---
+layout: layouts/base.njk
+title: "12 Days of Festivus | Sensei Sandy BJJ"
+description: "Twelve days of open mats. Dec 10 to Dec 23, Sundays off. Each day starts with a short lesson, then open mat. Tannersville, NY."
+canonicalUrl: "https://senseisandy.com/festivus"
+bodyClass: "page-festivus"
+permalink: "/festivus/index.html"
+extraCss:
+  - "/assets/css/routes/site-18ac9c2704ce.min.css"
+---
+
+<style>
+  .page-festivus { color: var(--ss-ink, #362b24); font-family: var(--font-body, "Lexend", sans-serif); background: var(--ss-bg, #fbfaf8); }
+  .offer-content { max-width: 760px; margin-inline: auto; }
+  .offer-card { background: #fff; border: 1px solid var(--ss-border, rgba(54, 43, 36, 0.14)); border-radius: 16px; box-shadow: 0 8px 24px rgba(54, 43, 36, 0.05); }
+</style>
+
+<main class="ss-main page-festivus" id="main-content" role="main">
+  <section class="py-5" aria-labelledby="festivus-heading">
+    <div class="container ss-container">
+      <div class="offer-content">
+        <h1 id="festivus-heading" class="display-4 fw-bold mb-3">{{ winterOffers.festivus.name }}.</h1>
+        <p class="lead mb-4">Twelve days of open mats. {{ winterOffers.festivus.datesDisplay }}. Each day starts with a short lesson on one focus, then open mat. Youth {{ winterOffers.festivus.youthTime }}. Adults 6 PM. Saturdays 9 AM. Twelve spots per day.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a class="btn btn-primary btn-lg" href="sms:+19177368649?body={{ winterOffers.festivus.keyword }}" data-cta-target="text" data-cta-placement="hero">
+            <i class="bi bi-chat-dots me-1" aria-hidden="true"></i>
+            Text {{ winterOffers.festivus.keyword }} to 917-736-8649 to save your spot.
+          </a>
+        </div>
+        <div class="row g-3 mt-4">
+          <div class="col-12 col-sm-6">
+            <img class="img-fluid rounded-3 w-100" src="/assets/images/20260107_164345_bdfbd19d.jpg" alt="A young student training Brazilian jiu-jitsu on the mats" loading="eager">
+          </div>
+          <div class="col-12 col-sm-6">
+            <img class="img-fluid rounded-3 w-100" src="/assets/images/action1.jpg" alt="Two adult men grappling Brazilian jiu-jitsu" loading="eager">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-4" aria-labelledby="festivus-days-heading">
+    <div class="container ss-container">
+      <div class="offer-content">
+        <div class="offer-card p-4 p-md-5 mb-4">
+          <h2 id="festivus-days-heading" class="h3 fw-bold mb-3">The 12 days</h2>
+          <ul class="fs-5 mb-0 ps-3">
+            {% for item in winterOffers.festivus.days %}
+            <li class="{% if loop.last %}mb-0{% else %}mb-2{% endif %}">Day {{ item.day }} ({{ item.date }}): {{ item.focus }}.</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="offer-card p-4 p-md-5 mb-4">
+          <h2 class="h3 fw-bold mb-3">What an open mat looks like</h2>
+          <p class="fs-5 mb-3">Each day starts with a short lesson on that day's focus, then open mat. Roll, drill, practice freely.</p>
+          <p class="fs-5 mb-3">Youth {{ winterOffers.festivus.youthTime }}. The Youth + Teen class runs as a normal class, not an open mat.</p>
+          <p class="fs-5 mb-0">Adults {{ winterOffers.festivus.adultTime }} weekdays. Saturdays {{ winterOffers.festivus.saturdayTime }}. Wear a gi or athletic clothes. Either works. Sundays off.</p>
+        </div>
+
+        <div class="offer-card p-4 p-md-5 mb-4">
+          <h2 class="h3 fw-bold mb-3">Who can come</h2>
+          <p class="fs-5 mb-3">Members free. It is part of your membership. New friends welcome for a free first visit. After that, the Day Pass applies. See <a href="/options-pricing">/options-pricing</a>.</p>
+          <p class="fs-5 mb-0">Twelve spots per day. Each open mat runs, capped at {{ winterOffers.festivus.cap }}.</p>
+        </div>
+
+        <div class="offer-card p-4 p-md-5 mb-4">
+          <h2 class="h3 fw-bold mb-3">Festivus theme</h2>
+          <p class="fs-5 mb-3">Feats of Strength. One fun daily challenge. An aluminum pole on the wall. A Share a win board. Write one thing that went well on the mats.</p>
+          <p class="fs-5 mb-0">Dec 23 ends with a Festivus free roll and a polite airing of grievances.</p>
+        </div>
+
+        <div class="offer-card p-4 p-md-5 mb-4">
+          <h2 class="h3 fw-bold mb-3">Questions</h2>
+          <p class="fs-5 mb-3"><strong>Do I need to sign up?</strong> Text {{ winterOffers.festivus.keyword }} to 917-736-8649 to save your spot. Twelve spots per day. Each open mat runs, capped at {{ winterOffers.festivus.cap }}.</p>
+          <p class="fs-5 mb-3"><strong>Can I bring a friend?</strong> Yes. A friend joins free for a first visit. Text {{ winterOffers.festivus.keyword }} to save a spot for each of you.</p>
+          <p class="fs-5 mb-0"><strong>What if I miss a day?</strong> Each day stands alone. Come when you can.</p>
+        </div>
+
+        <p class="fs-5 text-center mb-4">While you are here, the Christmas bundle is live Dec 14 to Dec 20. A year on the mats. See <a href="/year-on-the-mats">/year-on-the-mats</a>.</p>
+
+        <div class="text-center py-3">
+          <a class="btn btn-primary btn-lg" href="sms:+19177368649?body={{ winterOffers.festivus.keyword }}" data-cta-target="text" data-cta-placement="closing">
+            <i class="bi bi-chat-dots me-1" aria-hidden="true"></i>
+            Text {{ winterOffers.festivus.keyword }} to 917-736-8649 to save your spot.
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
