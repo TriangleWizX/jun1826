@@ -1,12 +1,7 @@
+{% macro reviewStars() %}
+  {% for star in range(5) %}<svg class="bi bi-star-fill" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.33-.314-.158-.888.283-.95l4.898-.696L7.54.792c.197-.39.73-.39.927 0l2.185 4.327 4.898.696c.441.062.613.636.283.95l-3.523 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187z"/></svg>{% endfor %}
+{% endmacro %}
 <section class="ss-home-conversion" aria-labelledby="home-conversion-title">
-  <!-- Mobile Above-Fold Proof & Availability Cue -->
-  <div class="ss-hero-mobile-cue" role="status" aria-live="polite">
-    <a class="ss-hero-mobile-avail" href="/free-bjj-intro-tannersville-ny#booking-flow" data-availability-strip data-calendar-external aria-label="First visit availability: Check openings and reserve your Free First Visit">
-      <span class="ss-avail-dot" aria-hidden="true"></span>
-      <span data-availability-text>Check available times</span>
-    </a>
-  </div>
-
   <div class="ss-home-conversion__hero">
     <!-- LEFT: Outcome-Oriented Hero Content -->
     <div class="ss-home-conversion__hero-copy ss-hero-has-video">
@@ -48,18 +43,19 @@
           <span>Reserve Your Free First Visit</span>
           <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </a>
-        <a class="btn btn-link" href="sms:+19177368649" data-analytics-event="text_sandy_clicked" data-cta-label="Text Sandy" data-cta-location="hero">Text Sandy</a>
-        <a class="btn btn-link" href="/schedule" data-analytics-event="schedule_clicked" data-cta-label="View Schedule" data-cta-location="hero">View Schedule</a>
       </div>
       </div>
     </div>
 
+  </div>
+
+  <div class="ss-home-conversion__followup">
     <!-- MIDDLE COLUMN: "Who's starting?" Guided Decision System -->
     <div class="ss-home-conversion__builder" id="home-first-visit-builder">
       <div class="ss-home-conversion__card">
         <div class="ss-selector-header">
-          <span class="ss-home-conversion__step-label">Step 1 of 2</span>
-          <h2>Who wants to train?</h2>
+
+          <h2>Who wants to train? Step 1 of 2</h2>
           <p>Pick a class path. Sandy helps plan the first step.</p>
         </div>
 
@@ -92,7 +88,7 @@
       <!-- Dynamic Dream Outcome Panel (Reacts to Audience Selection) -->
       <div class="ss-dynamic-outcome" id="hero-dynamic-outcome" role="region" aria-label="Program fit and outcome details">
         <div class="ss-dynamic-outcome__head">
-          <span class="ss-dynamic-outcome__badge" data-outcome-badge>Kids · Teens · Adults</span>
+          <span class="ss-dynamic-outcome__badge" data-outcome-badge>Kids, Teens, Adults</span>
           <span class="small text-muted">Your first visit</span>
         </div>
         <h2 class="ss-dynamic-outcome__title" data-outcome-title>See the room. Plan your first class.</h2>
@@ -113,10 +109,6 @@
         <!-- Studio Preview -->
         <figure class="ss-home-conversion__media">
           <img loading="lazy" decoding="async" src="/assets/images/Screenshot_20260810_071208_YouTube-1600.webp" srcset="/assets/images/Screenshot_20260810_071208_YouTube-768.webp 768w, /assets/images/Screenshot_20260810_071208_YouTube-1600.webp 1600w" sizes="(min-width: 992px) 420px, calc(100vw - 76px)" width="1600" height="720" alt="Students practicing a coached jiu-jitsu partner drill at Sensei Sandy BJJ">
-          <figcaption>
-            <span>See the class room in Tannersville</span>
-            <span>{{ business.address.street }}</span>
-          </figcaption>
         </figure>
 
 
@@ -135,10 +127,34 @@
       </div>
     </div>
 
+    <div class="ss-home-conversion__builder-support">
+      <div class="ss-home-conversion__actions">
+        <a class="btn btn-link" href="sms:+19177368649" data-analytics-event="text_sandy_clicked" data-cta-label="Text Sandy" data-cta-location="hero">Text Sandy</a>
+        <a class="btn btn-link" href="/schedule" data-analytics-event="schedule_clicked" data-cta-label="View Schedule" data-cta-location="hero">View Schedule</a>
+      </div>
+      <div class="prog-guarantee-seal" aria-label="30-Day Training Fit Guarantee">
+        <div class="prog-guarantee-seal__badge">
+          <svg class="prog-guarantee-seal__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          <div class="prog-guarantee-seal__text">
+
+            <span class="prog-guarantee-seal__title">30-Day Training Fit Guarantee, Safe and Coached</span>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile visit availability -->
+      <div class="ss-hero-mobile-cue" role="status" aria-live="polite">
+        <a class="ss-hero-mobile-avail" href="/free-bjj-intro-tannersville-ny#booking-flow" data-availability-strip data-calendar-external aria-label="First visit availability: Check openings and reserve your Free First Visit">
+          <span class="ss-avail-dot" aria-hidden="true"></span>
+          <span data-availability-text>Check available times</span>
+        </a>
+      </div>
+
+    </div>
+
     <!-- RIGHT COLUMN: Student Experience Reviews & Validation -->
     <div class="ss-home-conversion__hero-proof">
       <div class="ss-home-conversion__hero-proof-social">
-      <p class="small text-muted mb-3" data-hero-google-proof><span class="text-warning" aria-hidden="true"><i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i></span> 5.0 · 70 Google reviews</p>
+      <p class="small text-muted mb-3" data-hero-google-proof><span class="text-warning" aria-hidden="true">{{ reviewStars() }}</span> Rated 5.0 by our families</p>
 
       <!-- Risk Reversal Statements -->
       <div class="ss-hero-reassurances">
@@ -159,14 +175,14 @@
           <span class="ss-stat-label">Weeks in a first term</span>
         </div>
         <div class="ss-stat-item">
-          <span class="ss-stat-value">{{ programs.kids.ageRange }} · {{ programs.teens.ageRange }} · {{ programs.adults.ageRange }}</span>
-          <span class="ss-stat-label">Kids · Teens · Adults</span>
+          <span class="ss-stat-value">{{ programs.kids.ageRange }}, {{ programs.teens.ageRange }}, {{ programs.adults.ageRange }}</span>
+          <span class="ss-stat-label">Kids, Teens, Adults</span>
         </div>
       </div>
 
 
       <div class="ss-hero-reassurances">
-        <span><i class="bi bi-shield-lock-fill" aria-hidden="true"></i> <strong>30-Day Training Fit Guarantee</strong> <span class="text-muted">(with 4+ attended classes · <a href="/guarantee-terms">terms</a>)</span></span>
+        <span><i class="bi bi-shield-lock-fill" aria-hidden="true"></i> <strong>30-Day Training Fit Guarantee</strong> <span class="text-muted">(with 4+ attended classes, <a href="/guarantee-terms">terms</a>)</span></span>
       </div>
       </div>
     </div>
@@ -174,19 +190,19 @@
     <div class="ss-home-conversion__reviews" id="home-student-reviews" aria-labelledby="home-reviews-heading">
       <div class="ss-home-reviews-card">
         <div class="ss-reviews-header">
-          <p class="ss-home-conversion__eyebrow">Student stories</p>
-          <h2 id="home-reviews-heading">Hear from students and parents</h2>
+
+          <h2 id="home-reviews-heading">Stories from students and parents</h2>
         </div>
 
         <div class="ss-home-reviews-list" data-reviews-list>
           <article class="ss-review-item">
-            <p class="ss-stars" aria-hidden="true">★★★★★</p>
+            <p class="ss-stars" aria-hidden="true">{{ reviewStars() }}</p>
             <blockquote class="ss-review-quote">“My 8yr old loves the classes. His focus at home and school has improved since starting.”</blockquote>
             <cite class="ss-review-author">Caroline Cosgrove <span class="text-muted">(Parent)</span></cite>
           </article>
 
           <article class="ss-review-item">
-            <p class="ss-stars" aria-hidden="true">★★★★★</p>
+            <p class="ss-stars" aria-hidden="true">{{ reviewStars() }}</p>
             <blockquote class="ss-review-quote">“I have 2 kids in the class twice a week. They entered the class with no experience and now look forward to going after school.”</blockquote>
             <cite class="ss-review-author">Jared Goodrich <span class="text-muted">(Parent)</span></cite>
           </article>
@@ -194,7 +210,7 @@
 
         <div class="ss-reviews-actions">
           <a class="btn btn-outline-primary ss-btn ss-btn--secondary w-100" href="https://www.google.com/maps/place/Sensei+Sandy+BJJ/@42.1954787,-74.13495,17z/data=!4m8!3m7!1s0x89ddad923f824fc1:0x7b2f25b6317b39f3!8m2!3d42.1954787!4d-74.1323751!9m1!1b1!16s%2Fg%2F11x7v2n404?entry=ttu" target="_blank" rel="noopener" data-analytics-event="google_reviews_clicked" data-cta-label="Read all Google reviews" data-cta-location="reviews_column">
-            <span>Read all Google reviews →</span>
+            <span>Read all Google reviews</span>
           </a>
           <a class="btn btn-primary ss-btn w-100" data-hero-primary-cta href="#home-first-visit-builder" data-analytics-event="first_visit_cta_clicked" data-cta-label="Reserve Your Free First Visit" data-cta-location="reviews_column">
             <span>Reserve Your Free First Visit</span>
@@ -394,7 +410,7 @@
     if (reviewsList && audienceReviews) {
       reviewsList.innerHTML = audienceReviews.map((r) => `
         <article class="ss-review-item">
-          <p class="ss-stars" aria-hidden="true">★★★★★</p>
+          <p class="ss-stars" aria-hidden="true">{{ reviewStars() }}</p>
           <blockquote class="ss-review-quote">“${r.quote}”</blockquote>
           <cite class="ss-review-author">${r.author} <span class="text-muted">(${r.role})</span></cite>
         </article>

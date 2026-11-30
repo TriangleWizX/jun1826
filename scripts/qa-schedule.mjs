@@ -100,18 +100,18 @@ function checkCanonicalSchedule() {
   if (fs.existsSync(renderedSchedulePath)) {
     const rendered = fs.readFileSync(renderedSchedulePath, 'utf8');
     const renderedRows = [
-      ['Monday', '5:00–6:00 PM', 'Small-Group Class · Ages 5–17 No-Gi', '6:00–7:00 PM', 'Adult Small-Group Class · Ages 18+ · Gi'],
-      ['Tuesday', '5:00–6:00 PM', 'Small-Group Class · Ages 5–17 Gi', '6:00–7:00 PM', 'Adult Small-Group Class · Ages 18+ · Gi'],
-      ['Wednesday', '5:00–6:00 PM', 'Small-Group Class · Ages 5–17 No-Gi', '6:00–7:00 PM', 'Adult Small-Group Class · Ages 18+ · Gi'],
-      ['Thursday', '5:00–6:00 PM', 'Small-Group Class · Ages 5–17 Gi', '6:00–7:00 PM', 'Adult Small-Group Class · Ages 18+ · Gi'],
-      ['Friday', '5:00–6:00 PM', 'Small-Group Class · Ages 5–17 Gi', '6:00–7:00 PM', 'Adult Small-Group Class · Ages 18+ · Gi'],
-      ['Saturday', '10:30–11:30 AM', 'Adult No-Gi', null, null]
+      ['Monday', '5:00–6:00 PM', 'Small-Group Class', 'Ages 5–17 No-Gi', '6:00–7:00 PM', 'Adult Small-Group Class, Ages 18+, Gi'],
+      ['Tuesday', '5:00–6:00 PM', 'Small-Group Class', 'Ages 5–17 Gi', '6:00–7:00 PM', 'Adult Small-Group Class, Ages 18+, Gi'],
+      ['Wednesday', '5:00–6:00 PM', 'Small-Group Class', 'Ages 5–17 No-Gi', '6:00–7:00 PM', 'Adult Small-Group Class, Ages 18+, Gi'],
+      ['Thursday', '5:00–6:00 PM', 'Small-Group Class', 'Ages 5–17 Gi', '6:00–7:00 PM', 'Adult Small-Group Class, Ages 18+, Gi'],
+      ['Friday', '5:00–6:00 PM', 'Small-Group Class', 'Ages 5–17 Gi', '6:00–7:00 PM', 'Adult Small-Group Class, Ages 18+, Gi'],
+      ['Saturday', '10:30–11:30 AM', 'Adult No-Gi', null, null, null]
     ];
     const youthLinksAfterTime = (time) => rendered.includes(
       `${time} <a href="/bjj-classes/kids-tannersville-ny">Kids</a> + <a href="/bjj-classes/teens-tannersville-ny">Teens</a>`
     );
-    for (const [day, youthTime, youthOrAdult, adultTime, adult] of renderedRows) {
-      if (!rendered.includes(day) || !rendered.includes(youthOrAdult) || !rendered.includes(youthTime) || (adult && (!rendered.includes(adult) || !rendered.includes(adultTime)))) {
+    for (const [day, youthTime, youthClass, youthMeta, adultTime, adultClass] of renderedRows) {
+      if (!rendered.includes(day) || !rendered.includes(youthClass) || !rendered.includes(youthMeta) || !rendered.includes(youthTime) || (adultClass && (!rendered.includes(adultClass) || !rendered.includes(adultTime)))) {
         return [`Rendered schedule row is incomplete or contradictory: ${day}`];
       }
       if (day !== 'Saturday' && !youthLinksAfterTime(youthTime)) {
