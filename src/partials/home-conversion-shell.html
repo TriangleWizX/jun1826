@@ -9,8 +9,28 @@
 
   <div class="ss-home-conversion__hero">
     <!-- LEFT: Outcome-Oriented Hero Content -->
-    <div class="ss-home-conversion__hero-copy">
-      <h1 id="home-conversion-title">Start calm. Train smart.</h1>
+    <div class="ss-home-conversion__hero-copy ss-hero-has-video">
+      <div class="ss-hero-video-bg" aria-hidden="true">
+        <video
+          class="ss-hero-video-bg__media"
+          id="ss-hero-bg-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="/assets/images/hero-bg-poster.jpg"
+          data-mobile-src="/assets/videos/hero-bg-mobile.mp4"
+          data-desktop-src="/assets/videos/hero-bg-desktop.mp4"
+        ></video>
+        <div class="ss-hero-video-bg__scrim"></div>
+      </div>
+      <div class="ss-hero-copy-inner">
+        <div class="ss-hero-brand-lockup">
+          <img src="/assets/images/sensei-sandy-logo-badge.png" alt="Sensei Sandy BJJ" width="48" height="48" class="ss-hero-brand-lockup__logo" decoding="async" />
+          <span class="ss-hero-brand-lockup__label">Sensei Sandy BJJ · Tannersville, NY</span>
+        </div>
+        <h1 id="home-conversion-title">Start calm. Train smart.</h1>
       <div class="prog-guarantee-seal" aria-label="30-Day Training Fit Guarantee">
         <div class="prog-guarantee-seal__badge">
           <svg class="prog-guarantee-seal__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
@@ -30,6 +50,7 @@
         </a>
         <a class="btn btn-link" href="sms:+19177368649" data-analytics-event="text_sandy_clicked" data-cta-label="Text Sandy" data-cta-location="hero">Text Sandy</a>
         <a class="btn btn-link" href="/schedule" data-analytics-event="schedule_clicked" data-cta-label="View Schedule" data-cta-location="hero">View Schedule</a>
+      </div>
       </div>
     </div>
 
@@ -524,5 +545,20 @@
   } else {
     initHero();
   }
+
+  (function initHeroBgVideo() {
+    const video = document.getElementById('ss-hero-bg-video');
+    if (!video) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.removeAttribute('autoplay');
+      return;
+    }
+    const isMobile = window.matchMedia && window.matchMedia('(max-width: 991.98px)').matches;
+    const src = isMobile ? video.dataset.mobileSrc : video.dataset.desktopSrc;
+    if (src && video.getAttribute('src') !== src) {
+      video.src = src;
+      video.play().catch(() => {});
+    }
+  })();
 })();
 </script>

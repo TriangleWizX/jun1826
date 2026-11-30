@@ -1264,3 +1264,111 @@ html:has(body.page-home), body.page-home {
   background-image: url("/assets/images/alley-bootcamp-hero-960.webp");
   background-position: 78% center;
 }
+
+/* Homepage Hero Background Video & High-Contrast Scrim */
+.ss-home-conversion__hero-copy.ss-hero-has-video {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--home-radius, 1.5rem);
+  padding: clamp(1.35rem, 2.8vw, 2.25rem);
+  background: #18120e;
+  color: #ffffff;
+  justify-content: center;
+}
+
+.ss-hero-video-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ss-hero-video-bg__media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.ss-hero-video-bg__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    145deg,
+    rgba(24, 18, 14, 0.86) 0%,
+    rgba(24, 18, 14, 0.74) 55%,
+    rgba(17, 106, 66, 0.65) 100%
+  );
+}
+
+.ss-hero-copy-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ss-hero-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.15rem;
+}
+
+.ss-hero-brand-lockup__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+
+.ss-hero-brand-lockup__label {
+  font-family: var(--font-body, "Lexend", sans-serif);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ss-hero-has-video h1,
+.ss-hero-has-video .ss-home-conversion__subhead {
+  color: #ffffff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.ss-hero-has-video .ss-home-conversion__subhead {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.ss-hero-has-video .prog-guarantee-seal__badge {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.ss-hero-has-video .prog-guarantee-seal__kicker,
+.ss-hero-has-video .prog-guarantee-seal__title {
+  color: #ffffff;
+}
+
+.ss-hero-has-video .ss-home-conversion__actions .btn-link {
+  color: #ffffff;
+  text-decoration-color: rgba(255, 255, 255, 0.65);
+}
+
+.ss-hero-has-video .ss-home-conversion__actions .btn-link:hover,
+.ss-hero-has-video .ss-home-conversion__actions .btn-link:focus-visible {
+  color: #00DDE0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-hero-video-bg__media {
+    opacity: 0.35;
+  }
+}
