@@ -215,8 +215,8 @@ bodyExtra: |
         <div class="mb-3"><label for="visit-request-note">Anything Sandy should know (optional)</label><input class="form-control" id="visit-request-note" name="note" type="text" maxlength="240"></div>
         <button class="btn btn-primary" type="submit">Send visit request</button>
       </form>
-      <p data-visit-request-success role="status" aria-live="polite" hidden style="display: none;"><strong>Sandy will reach out!</strong> Sandy replies by text to the number you gave.</p>
-      <p data-visit-request-error role="alert" hidden style="display: none;">We could not send your note. <a data-booking-sms href="{{ contact.smsHref }}">Text Sandy instead</a>.</p>
+      <p data-visit-request-success role="status" aria-live="polite" tabindex="-1" hidden><strong>Sandy will reach out!</strong> Sandy replies by text to the number you gave.</p>
+      <p data-visit-request-error role="alert" hidden>We could not send your note. <a data-booking-sms href="{{ contact.smsHref }}">Text Sandy instead</a>.</p>
     </section>
 <!-- One proof surface, after the choice in mobile reading order. -->
 <section class="ss-visit-proof" aria-labelledby="visit-includes-title">
