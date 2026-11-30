@@ -272,6 +272,9 @@
       const previous = state.profile;
       state.profile = profile; state.inline = false; state.url = calendarUrl(); syncFields();
       syncBookingSms(profile);
+      const requestProfile = profile === 'leo' ? 'adult-beginner' : profile;
+      const requestOption = visitRequestForm?.querySelector(`[data-request-profile="${requestProfile}"]`);
+      if (requestOption) requestOption.selected = true;
       document.querySelectorAll('[data-profile]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.profile === profile)));
       setChoiceStatus(''); updateCalendarCopy(); updateConfirmation();
       track('lane_resolved', { selection_method: method });
