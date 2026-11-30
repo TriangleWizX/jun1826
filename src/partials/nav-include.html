@@ -128,6 +128,41 @@
 <script>
   (function markFirstVisitFunnel() {
     const route = window.location.pathname.replace(/\/index\.html?$/i, '').replace(/\.html?$/i, '').replace(/\/+$/, '') || '/';
+    if (['/', '/schedule', '/options-pricing'].includes(route)) {
+      const nav = document.querySelector('#ssMainNav > .navbar-nav');
+      const findLink = href => [...nav.querySelectorAll('a[href]')]
+        .find(link => link.getAttribute('href') === href);
+      const topLevel = href => {
+        const item = findLink(href).closest('li');
+        item.classList.remove('ss-mobile-only-link', 'ss-desktop-pricing-link');
+        return item;
+      };
+      const freeIntro = topLevel('/free-bjj-intro-tannersville-ny');
+      const schedule = topLevel('/schedule');
+      const pricing = topLevel('/options-pricing');
+      const programsToggle = document.getElementById('programsDropdownToggle');
+      const visitToggle = document.getElementById('experienceDropdownToggle');
+      const programs = programsToggle.closest('li');
+      const visit = visitToggle.closest('li');
+      programsToggle.textContent = 'Programs';
+      programs.querySelector('.ss-mobile-menu-heading').textContent = 'Programs';
+      visitToggle.textContent = 'Visit';
+      visit.querySelector('.ss-mobile-menu-heading').textContent = 'Visit';
+
+      const visitMenu = visit.querySelector('.dropdown-menu');
+      for (const href of ['/', '/visit', '/live', '/programs', '/parent-resources']) {
+        const link = findLink(href);
+        const item = link.closest('li');
+        item.classList.remove('nav-item', 'ss-mobile-only-link');
+        link.classList.replace('nav-link', 'dropdown-item');
+        visitMenu.append(item);
+      }
+      nav.replaceChildren(freeIntro, schedule, pricing, programs, visit);
+      const stars = document.querySelector('.ss-nav-trust__stars');
+      if (stars) stars.innerHTML = `<svg class="bi bi-star-fill" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0l2.47 5.01L16 5.81l-4 3.9.94 5.5L8 12.61l-4.94 2.6L4 9.71l-4-3.9 5.53-.8L8 0z"/></svg>`.repeat(5);
+      const reviews = document.querySelector('.ss-nav-trust__author a');
+      if (reviews) reviews.textContent = reviews.textContent.replace('→', '').replace('·', ',').trim();
+    }
     const funnelRoutes = new Set(['/', '/visit', '/free-bjj-intro-tannersville-ny', '/options-pricing', '/programs']);
     if (funnelRoutes.has(route)) document.body.setAttribute('data-ws29-funnel', '');
   })();

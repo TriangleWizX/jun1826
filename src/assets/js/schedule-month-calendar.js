@@ -79,7 +79,7 @@
   const classes = (date) => {
     const key = iso(date);
     const closed = schedule.closures.find((item) => item.date === key);
-    if (closed) return [{ ...closed, label: `${closed.label} · Closed`, time: '' }];
+    if (closed) return [{ ...closed, label: `${closed.label}, Closed`, time: '' }];
     const special = schedule.specialEvents.filter((item) => item.date === key);
     if (special.length) return special.map((item) => ({ ...item, time: item.time || 'Text Sandy for time' }));
     const regular = key >= schedule.season.effectiveDate ? schedule.groupClasses.filter((item) => item.active && item.dayOrder === date.getUTCDay()) : [];
@@ -117,7 +117,7 @@
     day.dateTime = iso(date);
     nextClassDetails.append(day, make('strong', 'ss-next-class-time', slot.endTime ? `${slot.time}–${slot.endTime}` : slot.time), className(slot, 'ss-next-class-name ss-calendar-class-link'));
     const href = bookingHref(slot, date);
-    if (href) { const link = make('a', 'ss-class-booking-link', 'Plan a free visit for this class'); link.href = href; nextClassDetails.append(link); }
+    if (href) { const link = make('a', 'ss-class-booking-link', 'Reserve Free First Visit'); link.href = href; nextClassDetails.append(link); }
   };
   const onDateKeydown = (event, date) => {
     if (event.key === 'Enter' || event.key === ' ') {
@@ -157,12 +157,16 @@
       const item = make('div', `ss-month-mobile-class is-${kind(slot)}`);
       item.append(make('strong', '', slot.endTime ? `${slot.time}–${slot.endTime}` : slot.time), className(slot));
       if (slot.focus) item.append(make('small', '', slot.focus));
-      if (slot.ages) item.append(make('small', '', `Ages ${slot.ages} · ${slot.format}`));
+      if (slot.ages) item.append(make('small', '', `Ages ${slot.ages}, ${slot.format}`));
       if (slot.note) item.append(make('small', '', slot.note));
       const href = bookingHref(slot, date);
-      if (href) { const link = make('a', 'ss-class-booking-link', 'Plan a free visit for this class'); link.href = href; item.append(link); }
+      if (href) { const link = make('a', 'ss-class-booking-link', 'Reserve Free First Visit'); link.href = href; item.append(link); }
       entries.append(item);
     }
+    const reserve = make('a', 'ss-btn ss-btn-primary', 'Reserve Free First Visit');
+    reserve.href = '/free-bjj-intro-tannersville-ny#booking-flow';
+    reserve.dataset.ctaTarget = 'intro';
+    entries.append(reserve);
     card.append(entries);
     return card;
   };
@@ -176,15 +180,15 @@
     root.querySelector('[data-calendar-selected-title]').textContent = format(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
     const slots = classes(date);
     const cardFragment = document.createDocumentFragment();
-    if (!slots.length) cardFragment.append(make('p', '', 'Rest day. Pick a class date above.'));
+    if (!slots.length) cardFragment.append(make('p', '', 'Rest day.'));
     for (const slot of slots) {
       const card = make('article', `ss-selected-class is-${kind(slot)}`);
       card.append(make('strong', '', slot.endTime ? `${slot.time}–${slot.endTime}` : slot.time), className(slot));
       if (slot.focus) card.append(make('small', '', slot.focus));
-      if (slot.ages) card.append(make('small', '', `Ages ${slot.ages} · ${slot.format}`));
+      if (slot.ages) card.append(make('small', '', `Ages ${slot.ages}, ${slot.format}`));
       if (slot.note) card.append(make('small', '', slot.note));
       const href = bookingHref(slot, date);
-      if (href) { const link = make('a', 'ss-class-booking-link', 'Plan a free visit for this class'); link.href = href; card.append(link); }
+      if (href) { const link = make('a', 'ss-class-booking-link', 'Reserve Free First Visit'); link.href = href; card.append(link); }
       cardFragment.append(card);
     }
     list.replaceChildren(cardFragment);
@@ -249,9 +253,9 @@
         item.append(make('strong', '', slot.endTime ? `${slot.time}–${slot.endTime}` : slot.time), className(slot));
         const href = bookingHref(slot, date);
         if (href) {
-          const link = make('a', 'ss-class-booking-link', 'Plan a free visit');
+          const link = make('a', 'ss-class-booking-link', 'Reserve Free First Visit');
           link.href = href;
-          link.title = `Plan a free visit for ${name(slot)} on ${format(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}`;
+          link.title = `Reserve Free First Visit for ${name(slot)} on ${format(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}`;
           item.append(link);
         }
         content.append(item);
