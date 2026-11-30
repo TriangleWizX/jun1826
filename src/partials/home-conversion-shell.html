@@ -35,7 +35,7 @@
           </div>
         </div>
       </div>
-      <p class="ss-home-conversion__subhead" data-free-intro-copy>Your first visit is free, in a class capped at {{ business.classCap }}.</p>
+      <p class="ss-home-conversion__subhead" data-free-intro-copy>Meet Sandy for a free {{ freeIntro.goalMappingDurationMinutes }}-minute visit. See the room and plan your first class.</p>
 
       <!-- Hero Actions -->
       <div class="ss-home-conversion__actions">
@@ -452,19 +452,9 @@
     try {
       const params = new URLSearchParams(window.location.search || '');
       const requested = params.get('lane');
-      if (requested && outcomes[requested]) {
-        selectAudience(requested, false);
-      } else if (requested === 'kids' || requested === 'child') {
-        selectAudience('child', false);
-      } else if (requested === 'teens' || requested === 'teen') {
-        selectAudience('teen', false);
-      } else if (requested === 'adults' || requested === 'adult') {
-        selectAudience('adult', false);
-      } else if (requested === 'family') {
-        selectAudience('family', false);
-      } else if (requested) {
-        selectAudience('adult', false);
-      }
+      const aliases = { kids: 'child', teens: 'teen', adults: 'adult', 'adult-beginner': 'adult' };
+      const audience = Object.hasOwn(aliases, requested) ? aliases[requested] : requested;
+      if (Object.hasOwn(outcomes, audience)) selectAudience(audience, false);
     } catch (_) {}
 
     // A/B Experiment: hero_cta_copy_v1
