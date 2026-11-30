@@ -210,13 +210,13 @@ bodyExtra: |
         <input type="hidden" name="source" value="free-intro-form">
         <div class="mb-3"><label for="visit-request-name">Your name (parent or guardian for a child or teen)</label><input class="form-control" id="visit-request-name" name="name" autocomplete="name" required></div>
         <div class="mb-3"><label for="visit-request-mobile">Mobile for Sandy's reply text</label><input class="form-control" id="visit-request-mobile" name="mobile" type="tel" autocomplete="tel" required></div>
-        <div class="mb-3"><label for="visit-request-lane">Who is starting?</label><select class="form-select" id="visit-request-lane" name="who_is_starting" required><option value="">Choose one</option><option>Adult 18+</option><option>Child 5-9</option><option>Teen 10-17</option><option>Family</option><option>Help me choose</option></select></div>
+        <div class="mb-3"><label for="visit-request-lane">Who is starting?</label><select class="form-select" id="visit-request-lane" name="who_is_starting" required><option value="">Choose one</option><option data-request-profile="adult-beginner">Adult 18+</option><option data-request-profile="child">Child 5-9</option><option data-request-profile="teen">Teen 10-17</option><option data-request-profile="family">Family</option><option data-request-profile="not-sure">Help me choose</option></select></div>
         <div class="mb-3"><label for="visit-request-day">A day that fits (optional)</label><input class="form-control" id="visit-request-day" name="day_that_fits" type="text"></div>
         <div class="mb-3"><label for="visit-request-note">Anything Sandy should know (optional)</label><input class="form-control" id="visit-request-note" name="note" type="text" maxlength="240"></div>
         <button class="btn btn-primary" type="submit">Send visit request</button>
       </form>
-      <p data-visit-request-success role="status" aria-live="polite" hidden aria-hidden="true" style="display: none;"><strong>Sandy will reach out!</strong> Sandy replies by text to the number you gave.</p>
-      <p data-visit-request-error role="alert" hidden aria-hidden="true" style="display: none;">We could not send your note. <a data-booking-sms href="{{ contact.smsHref }}">Text Sandy instead</a>.</p>
+      <p data-visit-request-success role="status" aria-live="polite" hidden style="display: none;"><strong>Sandy will reach out!</strong> Sandy replies by text to the number you gave.</p>
+      <p data-visit-request-error role="alert" hidden style="display: none;">We could not send your note. <a data-booking-sms href="{{ contact.smsHref }}">Text Sandy instead</a>.</p>
     </section>
 <!-- One proof surface, after the choice in mobile reading order. -->
 <section class="ss-visit-proof" aria-labelledby="visit-includes-title">
