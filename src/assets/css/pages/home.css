@@ -1387,3 +1387,49 @@ html:has(body.page-home), body.page-home {
     opacity: 0.35;
   }
 }
+
+/* WS-47 Mobile Layout Fixes (390px) */
+@media (max-width: 767.98px) {
+  /* 1. Timeline cards (Day 1 / Day 7 / Day 14): 3 across filling content width */
+  .page-home [aria-labelledby="home-timeline-title"] .row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-inline: 0;
+  }
+  .page-home [aria-labelledby="home-timeline-title"] .col-md-4 {
+    width: 100%;
+    padding-inline: 0;
+  }
+  .page-home [aria-labelledby="home-timeline-title"] .prog-timeline-card {
+    padding: 0.75rem 0.6rem !important;
+  }
+
+  /* 2. Bootcamp card matches sibling class cards' width */
+  .page-home .ss-home-lane-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .page-home .ss-home-lane-bento-card,
+  .page-home .ss-home-lane-bento-card--bootcamp {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  /* 3. Choose-your-next-step cards + Find us in Tannersville centered */
+  .page-home [aria-labelledby="ss-home-pricing-title"] .row,
+  .page-home section:has(#ss-home-pricing-title) .row {
+    justify-content: center;
+    margin-inline: auto;
+  }
+  .page-home [aria-labelledby="ss-home-pricing-title"] .col-md-6,
+  .page-home [aria-labelledby="ss-home-pricing-title"] .col-lg-3,
+  .page-home [aria-labelledby="ss-home-pricing-title"] article,
+  .page-home section:has(> .container > .row > .col-md-6) .col-md-6 {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+}
