@@ -58,19 +58,19 @@ permalink: "/schedule/"
 <noscript><style>.ss-month-calendar{display:none!important}</style></noscript>
 <div class="ss-month-calendar" data-month-calendar data-schedule="{{ schedule | dump | escape }}" data-festivus-days="{{ winterOffers.festivus.days | dump | escape }}">
 <div class="ss-month-controls" aria-label="Calendar controls"><div><p class="ss-calendar-help">Your month on the mat</p><h2 id="calendar-month" data-calendar-month aria-live="polite">Class calendar</h2></div><div class="ss-month-nav"><button type="button" data-calendar-prev aria-label="Previous month"><i class="bi bi-chevron-left" aria-hidden="true"></i> <span>Previous</span></button><button type="button" data-calendar-today>This month</button><button type="button" data-calendar-next aria-label="Next month"><span>Next</span> <i class="bi bi-chevron-right" aria-hidden="true"></i></button></div></div>
-<p class="ss-calendar-help">All times are New York time. Pick a date for class details.</p>
+<p class="ss-calendar-help">All times are New York time.</p>
 <section class="ss-next-class" aria-labelledby="ss-next-class-title" data-calendar-next-class><h3 id="ss-next-class-title">Next class</h3><div data-calendar-next-class-details></div></section>
 <table class="ss-month-grid" aria-labelledby="calendar-month"><thead><tr><th scope="col">Sun</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th></tr></thead><tbody data-calendar-days></tbody></table>
 <div class="ss-month-mobile-days" data-calendar-mobile-days role="list" aria-labelledby="calendar-month"></div>
 <p class="ss-month-legend"><span><i class="ss-legend-youth"></i> Kids and teens</span><span><i class="ss-legend-adult"></i> Adult class</span><span><i class="ss-legend-foundations"></i> White Belt Foundations</span><span><i class="ss-legend-women"></i> Women's Foundations</span></p>
-<section class="ss-selected-day" aria-live="polite" aria-label="Classes on selected date" data-calendar-selected><h3 data-calendar-selected-title>Pick a day to see its classes</h3><div data-calendar-selected-list><p>Each week: kids and teens at 5 PM. Adults at 6 PM. Tuesday and Thursday at 6 PM are White Belt Foundations. Saturday adult No-Gi starts at 10:30 AM.</p></div>
+<section class="ss-selected-day" aria-live="polite" aria-label="Classes on selected date" data-calendar-selected><h3 data-calendar-selected-title>Pick a day to see its classes</h3><div data-calendar-selected-list><p>Kids and teens 5 PM. Adults 6 PM. Tue/Thu 6 PM is White Belt Foundations. Sat adult No-Gi 10:30 AM.</p></div>
 <a class="ss-btn ss-btn-primary mt-3" data-cta-target="intro" href="/free-bjj-intro-tannersville-ny#booking-flow">Reserve Free First Visit</a>
 </section>
 <div class="ss-month-static" aria-label="Women's Foundations class dates"><strong>Women's Foundations, 9 AM, No-Gi, Ages 18+</strong><div class="ss-month-static-dates">
 {% for class in schedule.datedClasses %}
 {% if class.audience == "Women" %}<button type="button" data-calendar-jump="{{ class.date }}">{{ class.date }}</button>{% endif %}
 {% endfor %}
-</div><small>Women only. Pick a date to see the class in the calendar.</small></div>
+</div><small>Women only.</small></div>
 </div>
 {% for closure in schedule.closures %}
 {% if closure.note %}
@@ -258,36 +258,23 @@ permalink: "/schedule/"
 
       <h2 id="find-class-fit-title" class="h3 fw-bold" style="font-family: var(--font-display); font-size: clamp(1.6rem, 2.5vw, 2.2rem); margin-bottom: 0.75rem;">Find a class that fits your next step</h2>
 <img class="img-fluid rounded-3 mb-3" src="/assets/images/home-hero-training.webp" width="950" height="402" loading="lazy" decoding="async" alt="Pairs practice jiu-jitsu drills on the studio mats">
-      <p class="text-muted" style="max-width: 44rem; margin-inline: auto; font-size: 1.05rem; line-height: 1.6;">Pick the class for you or your child in the calendar above. Ask Sandy if you are unsure which class to try.</p>
+      <p class="text-muted" style="max-width: 44rem; margin-inline: auto; font-size: 1.05rem; line-height: 1.6;">Pick the class for you or your child in the calendar above.</p>
     </div>
 
     <div class="row g-4 mb-4">
-      <div class="col-md-4"><div class="p-4 rounded-4 border bg-white h-100 shadow-sm" style="border-color: var(--ss-border) !important;">
+      <div class="col-md-6"><div class="p-4 rounded-4 border bg-white h-100 shadow-sm" style="border-color: var(--ss-border) !important;">
         <h3 class="h5 fw-bold">Kids and teens</h3>
-        <p class="small text-muted">See what class may fit your child. Sandy can help you plan a first visit.</p>
+        <p class="small text-muted">See what class may fit your child.</p>
         <a href="/bjj-classes/kids-tannersville-ny">Kids classes</a>, <a href="/bjj-classes/teens-tannersville-ny">Teen classes</a>
       </div></div>
-      <div class="col-md-4"><div class="p-4 rounded-4 border bg-white h-100 shadow-sm" style="border-color: var(--ss-border) !important;">
+      <div class="col-md-6"><div class="p-4 rounded-4 border bg-white h-100 shadow-sm" style="border-color: var(--ss-border) !important;">
         <h3 class="h5 fw-bold">Adults</h3>
         <p class="small text-muted">New or returning to training? Start with a free visit and talk through your goals.</p>
         <a href="/bjj-classes/adults-tannersville-ny">Adult classes</a>
       </div></div>
-      <div class="col-md-4"><div class="p-4 rounded-4 border bg-white h-100 shadow-sm" style="border-color: var(--ss-border) !important;">
-        <h3 class="h5 fw-bold">Plan your visit</h3>
-        <p class="small text-muted">Ask a question, check for a schedule change, or plan a first visit.</p>
-        <a class="ss-schedule-target" href="/holiday-schedule">Special schedule updates</a><br>
-        <a class="ss-schedule-target" href="/bjj-tannersville-ny-directions">Directions and parking</a>
-      </div></div>
     </div>
 
-    <div class="p-4 p-md-5 rounded-4 border text-center shadow-sm" style="background: var(--ss-surface); border-color: var(--ss-green) !important; border-width: 2px !important;">
-      <h3 class="h4 fw-bold mb-3" style="font-family: var(--font-display);">Want help choosing?</h3>
-      <p class="text-muted" style="max-width: 42rem; margin-inline: auto; font-size: 1rem; line-height: 1.6;">Tell Sandy who wants to train and what days may work. He can help you plan the next step.</p>
-      <div class="d-flex flex-wrap justify-content-center gap-3">
-        <a class="btn btn-primary ss-btn ss-btn-primary fw-bold" data-cta-target="intro" href="/free-bjj-intro-tannersville-ny#booking-flow"><span>Reserve Free First Visit</span><div class="ss-btn-premium-icon"><i aria-hidden="true" class="bi bi-arrow-right"></i></div></a>
-        <a class="btn btn-outline-secondary ss-btn" href="sms:+19177368649">Text Sandy</a>
-      </div>
-    </div>
+    <p class="text-center text-muted mb-0">Not sure which class fits? <a href="sms:+19177368649">Text Sandy</a>.</p>
   </div>
 </section>
 
@@ -309,6 +296,7 @@ permalink: "/schedule/"
 <ul class="ss-check-list">
 <li>Tannersville, in the Catskills</li>
 <li><a class="ss-schedule-target" href="/bjj-tannersville-ny-directions">Get directions and parking details</a></li>
+<li><a class="ss-schedule-target" href="/holiday-schedule">Special schedule updates</a></li>
 <li data-free-intro-copy>Read what to expect at your first visit.</li>
 </ul>
 <div class="ss-hero-actions">
