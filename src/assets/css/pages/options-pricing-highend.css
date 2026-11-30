@@ -582,6 +582,16 @@ body.page-options-pricing .op-program-grid > article.op-shell > .op-card {
   min-height: 0;
 }
 
+body.page-options-pricing #core-culture .op-program-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 991.98px) {
+  body.page-options-pricing #core-culture .op-program-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 body.page-options-pricing .op-program--youth {
   grid-column: span 6;
 }
