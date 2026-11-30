@@ -1292,6 +1292,26 @@ body.page-options-pricing .op-other-grid {
   align-items: start;
 }
 
+body.page-options-pricing #laundry-support .row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+  margin-inline: 0;
+}
+
+body.page-options-pricing #laundry-support .row > [class*="col-"] {
+  width: 100%;
+  max-width: 100%;
+  padding-inline: 0;
+}
+
+@media (max-width: 991.98px) {
+  body.page-options-pricing #laundry-support .row {
+    grid-template-columns: 1fr;
+  }
+}
+
 body.page-options-pricing .op-other-grid > article.op-shell {
   display: flex;
   flex-direction: column;
