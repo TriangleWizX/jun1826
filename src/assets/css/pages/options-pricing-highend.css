@@ -1289,6 +1289,7 @@ body.page-options-pricing .op-other-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 1.25rem;
+  align-items: start;
 }
 
 body.page-options-pricing .op-other-grid > article.op-shell {
