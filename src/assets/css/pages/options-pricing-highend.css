@@ -32,7 +32,10 @@ body.page-options-pricing .op-main {
 /* Keep Bootstrap's horizontal gutters inside the page-width container. */
 body.page-options-pricing .op-main .container-xxl {
   box-sizing: border-box;
+  width: 100%;
+  max-width: min(1320px, 100%);
   margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2rem);
 }
 
 body.page-options-pricing .op-main a:focus-visible,
@@ -569,6 +572,16 @@ body.page-options-pricing .op-program-grid {
   gap: 1.3rem;
 }
 
+body.page-options-pricing .op-program-grid > article.op-shell {
+  display: flex;
+  flex-direction: column;
+}
+
+body.page-options-pricing .op-program-grid > article.op-shell > .op-card {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
 body.page-options-pricing .op-program--youth {
   grid-column: span 6;
 }
@@ -840,6 +853,7 @@ body.page-options-pricing .op-household-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 1.25rem;
+  align-items: start;
 }
 
 body.page-options-pricing .op-household-card {
