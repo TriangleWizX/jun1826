@@ -211,17 +211,19 @@ html:has(body.page-home), body.page-home {
 .page-home .ss-home-section-head { display: grid; gap: 1rem; align-items: end; justify-items: center; margin-bottom: 2.5rem; text-align: center; }
 .page-home .ss-home-section-head h2 { margin: 0; font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: var(--leading-tight); letter-spacing: var(--tracking-display); }
 .page-home .ss-home-section-head p { max-width: 32rem; margin: 0 auto; font: .95rem/1.7 var(--home-sans); }
+.page-home .ss-home-section > .container,
+.page-home .ss-home-section > .container-xxl { margin-inline: auto; }
 .page-home .ss-home-section > .container.text-center > h2,
 .page-home .ss-home-section > .container.text-center > .ss-home-kicker,
-.page-home .ss-home-section > .container > h2,
-.page-home .ss-home-section > .container > p,
-.page-home .ss-home-section > .container > img,
-.page-home .ss-home-section > .container > picture,
+.page-home .ss-home-section > :is(.container, .container-xxl) > h2,
+.page-home .ss-home-section > :is(.container, .container-xxl) > p,
+.page-home .ss-home-section > :is(.container, .container-xxl) > img,
+.page-home .ss-home-section > :is(.container, .container-xxl) > picture,
 .page-home .ss-home-section-head,
 .page-home .ss-home-section-head > img,
 .page-home .ss-home-section-head > picture { margin-inline: auto; text-align: center; }
-.page-home .ss-home-section > .container > img,
-.page-home .ss-home-section > .container > picture,
+.page-home .ss-home-section > :is(.container, .container-xxl) > img,
+.page-home .ss-home-section > :is(.container, .container-xxl) > picture,
 .page-home .ss-home-section-head > img,
 .page-home .ss-home-section-head > picture { display: block; }
 .page-home .ss-main section > .container > p { margin-inline: auto; }
