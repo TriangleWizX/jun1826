@@ -1,0 +1,141 @@
+---
+layout: layouts/pricing.njk
+title: "BJJ Plan Details & Terms in Tannersville, NY | Sensei Sandy"
+description: "The fine print behind the plans on the pricing page. Read Core Culture, year plan, and visitor pass details."
+canonicalUrl: "https://senseisandy.com/plan-details"
+bodyClass: "lane-mixed page-options-pricing ss-page ss-page-pricing"
+extraCss:
+  - "/assets/css/routes/site-18ac9c2704ce.min.css"
+  - "/assets/css/pages/options-pricing-highend.css"
+permalink: "/plan-details/index.html"
+---
+<main class="op-main" id="main" role="main" tabindex="-1">
+
+<section aria-labelledby="plan-details-hero-title" class="op-hero">
+  <div class="container-xxl">
+    <div class="op-hero__copy">
+      <h1 id="plan-details-hero-title">Plan details</h1>
+      <p class="op-hero__lede">The fine print behind the plans on the pricing page.</p>
+      <div class="op-hero__actions">
+        <a class="op-text-link" href="/options-pricing"><i aria-hidden="true" class="bi bi-arrow-left"></i> Back to pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="core-culture" aria-labelledby="core-culture-details-title" class="op-section op-section--sand">
+  <div class="container-xxl">
+    <div class="op-section-heading">
+      <div>
+        <h2 id="core-culture-details-title">Core Culture details</h2>
+      </div>
+    </div>
+    <div class="op-program-grid">
+      <article class="op-shell op-program">
+        <div class="op-card">
+          <h3>Youth Core Culture</h3>
+          <ul class="op-check-list">
+            <li>Plan 1, 2, or 3 classes each week. Sandy confirms class times, space, and partner fit</li>
+            <li>Parent-friendly open-seat rescheduling by text when space is open</li>
+            <li>Eligible first-term Youth offers include the 30-Day Training Fit Guarantee. Take at least 4 classes in the first 30 days. <a href="/guarantee-terms">Read the terms</a>.</li>
+          </ul>
+          <p class="op-card__note">For other home setups, text Sandy for a quote. Read the <a href="/parent-resources">Parent Guide</a>.</p>
+        </div>
+      </article>
+
+      <article class="op-shell op-program">
+        <div class="op-card">
+          <h3>Adult Core Culture</h3>
+          <ul class="op-check-list">
+            <li>Plan 1, 2, or 3 classes each week. Sandy confirms class times, space, and partner fit</li>
+            <li>Direct text rescheduling with Sandy when work or travel changes your week</li>
+            <li>Eligible first-term Adult offers include the 30-Day Training Fit Guarantee. Take at least 4 classes in the first 30 days. <a href="/guarantee-terms">Read the terms</a>.</li>
+          </ul>
+          <p class="op-card__note">You do not need to get in shape before starting. Changing facilities and gear storage available at the studio. Need help? Text Sandy. Ask what fits.</p>
+        </div>
+      </article>
+
+      <article class="op-shell op-program">
+        <div class="op-card">
+          <h3>Community-Service Adult</h3>
+          <p class="op-card__note">That is ${{ (pricing.coreCulture.communityServiceAdult.price / (pricing.coreCulture.termWeeks / 4)) | round(2) }} per 4 weeks. If you attend all {{ pricing.coreCulture.scheduledClassesPerTerm }} classes, each is about ${{ (pricing.coreCulture.communityServiceAdult.price / pricing.coreCulture.scheduledClassesPerTerm) | round(2) }}. Your rate depends on attendance.</p>
+          <ul class="op-community-card__benefits">
+            <li>Train up to {{ pricing.coreCulture.plannedClassesPerWeek }} times each week with regular class times reserved</li>
+            <li>First qualifying uniform and belt included</li>
+            <li>Up to {{ pricing.coreCulture.scheduledClassesPerTerm }} scheduled classes over {{ pricing.coreCulture.termWeeks }} weeks</li>
+            <li>Beginner Mat Vocabulary &amp; Safety Blueprint (<a href="/bjj-glossary">Glossary</a>) included</li>
+            <li>Train alongside fellow community members keeping the Catskills running</li>
+            <li>Community-service rate is outside the 30-Day Training Fit Guarantee (<a href="/guarantee-terms">terms</a>)</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="year-plans" aria-labelledby="year-plan-details-title" class="op-section op-section--paper">
+  <div class="container-xxl">
+    <div class="op-section-heading">
+      <div>
+        <h2 id="year-plan-details-title">Year plan details</h2>
+      </div>
+    </div>
+    <p class="op-section-note">The last payment may differ by a few cents. All 12 payments add up to the year price.</p>
+    <div class="op-household-note">
+      <p><strong>Annual Family Track: {{ pricing.householdBundles.annualFamily.displayPrice }}.</strong> One adult and two youth can train 3× each week.</p>
+      <ul>
+        <li>The same plans cost {{ (pricing.coreCulture.frequencyLadder.adult[3].annual + pricing.coreCulture.frequencyLadder.youth[3].annual * 2) | usdGrouped }} on their own. Save {{ pricing.householdBundles.annualFamily.savingsAmount | usdGrouped }} ({{ pricing.householdBundles.annualFamily.savingsPercent }}%).</li>
+        <li>Four 12-week family terms cost {{ pricing.householdBundles.annualFamily.annualizedFirstTermFamilyTotal | usdGrouped }}. Save {{ pricing.householdBundles.annualFamily.savingsVsAnnualizedFirstTermFamily | usdGrouped }} ({{ pricing.householdBundles.annualFamily.savingsVsAnnualizedFirstTermFamilyPercent }}%).</li>
+        <li>There are {{ pricing.householdBundles.annualFamily.scheduledClassesTotal }} class spots. If all are used, each costs {{ pricing.householdBundles.annualFamily.averagePricePerScheduledClass | usdGrouped }}.</li>
+      </ul>
+      <p class="small text-muted mb-0">This is a continuation plan. Your first term covers the uniform and the 30-Day Training Fit Guarantee. Class times depend on space and partner fit.</p>
+    </div>
+    <div class="op-household-note" id="accepted-payments">
+      <h3>How payments work</h3>
+      <p>{{ pricing.productPolicy.acceptedPayments.publicCopy }}</p>
+      <p>{{ pricing.productPolicy.creditCardSurcharge.publicCopy }}</p>
+      <p>{{ pricing.productPolicy.acceptedPayments.cardOnFileCopy }}</p>
+      <p>{{ pricing.productPolicy.acceptedPayments.cardTypesCopy }}</p>
+      <p>{{ pricing.productPolicy.acceptedPayments.networkCopy }}</p>
+      <p>{{ pricing.productPolicy.acceptedPayments.regionalCopy }}</p>
+      <p>{{ pricing.productPolicy.acceptedPayments.availabilityCopy }} <a href="{{ pricing.productPolicy.acceptedPayments.docsUrl }}">Stripe card support details</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="visitor" aria-labelledby="visitor-details-title" class="op-section op-section--sand">
+  <div class="container-xxl">
+    <div class="op-section-heading">
+      <div>
+        <h2 id="visitor-details-title">Visitor and flexible details</h2>
+      </div>
+    </div>
+    <div class="op-card">
+      <p class="op-card__note"><strong>{{ pricing.visitorAndSupport.skiSeasonVisitorPass.name }} ({{ pricing.visitorAndSupport.skiSeasonVisitorPass.season }}):</strong> {{ pricing.visitorAndSupport.skiSeasonVisitorPass.displayPrice }} for up to {{ pricing.visitorAndSupport.skiSeasonVisitorPass.maximumClasses }} classes within {{ pricing.visitorAndSupport.skiSeasonVisitorPass.validity }}. Includes a loaner gi reserved in your name when you book (deposit ${{ pricing.optionalAddOns.loanerGi.depositAmount }}, held until return) and a welcome text from Sandy when you book. {{ pricing.visitorAndSupport.skiSeasonVisitorPass.bookingRule }}.</p>
+      <p class="op-card__note"><strong>{{ pricing.visitorAndSupport.festivusPass.name }} ({{ pricing.visitorAndSupport.festivusPass.season }}):</strong> {{ pricing.visitorAndSupport.festivusPass.displayPrice }} for up to {{ pricing.visitorAndSupport.festivusPass.maximumClasses }} adult open mat days within {{ pricing.visitorAndSupport.festivusPass.validity }}. Adults only. Includes a loaner gi reserved in your name when you book and a welcome text from Sandy when you book. {{ pricing.visitorAndSupport.festivusPass.bookingRule }}.</p>
+      <p class="op-card__note"><strong>Vacation Week vs. Ski Season Pass:</strong> Both are {{ pricing.visitorAndSupport.vacationWeek.displayPrice }} for up to {{ pricing.visitorAndSupport.vacationWeek.maximumClasses }} classes within {{ pricing.visitorAndSupport.skiSeasonVisitorPass.validity }} from first use. The Ski Season Pass includes a reserved loaner gi and a welcome text from Sandy (passes sold Nov 21, 2026 to March 2027).</p>
+      <p class="op-card__note"><strong>Adult packs: ages {{ pricing.visitorAndSupport.tenPack.ageMin }} and up.</strong> Ask Sandy to book first. He checks space and partner fit. The 10-pack lasts {{ pricing.visitorAndSupport.tenPack.validity }}. The 20-pack lasts {{ pricing.visitorAndSupport.twentyPack.validity }}. Bring your gi. Kids and teens can pick a youth plan.</p>
+      <p class="op-card__note">Train each week? Pick a Core plan. Visit on changing dates? Pick a pass or adult pack. Core plans set a weekly path. Packs pay for class visits.</p>
+      <p class="op-card__note"><strong>Annual Track continuation:</strong> For students who finish Core Culture. Review the plan each 12-week cycle. Your first term covers the uniform and the 30-Day Training Fit Guarantee.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="plan-details-final-title" class="op-section op-section--paper op-section--final">
+  <div class="container-xxl">
+    <div class="op-final-card">
+      <div class="op-final-card__copy">
+        <h2 id="plan-details-final-title">Start with a Free First Visit</h2>
+        <p>Meet Sandy, see the room, and pick the plan that fits your week.</p>
+        <div class="op-final-card__actions">
+          <a class="op-button op-button--primary" data-cta-lane="mixed" data-cta-placement="final_cta" data-cta-src="plan-details-final" data-cta-target="intro" href="/free-bjj-intro-tannersville-ny#booking-flow">
+            <span>Reserve Free First Visit</span>
+            <i aria-hidden="true" class="op-button__icon bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
