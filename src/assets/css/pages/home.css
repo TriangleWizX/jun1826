@@ -249,6 +249,69 @@ body.page-home .ss-home-section { width: 100%; margin-inline: auto; text-align: 
     grid-template-columns: 1fr;
   }
 }
+
+/* Retooled lower homepage sections: clean centered grids & cards */
+.page-home :is(
+  [aria-labelledby="ss-home-double-win-title"],
+  [aria-labelledby="ss-home-pricing-title"],
+  [aria-label="Arrival and studio care photos"],
+  [aria-labelledby="drop-in-title"],
+  [aria-labelledby="home-faq-title"]
+) .row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-inline: 0;
+  align-items: stretch;
+}
+
+.page-home [aria-labelledby="ss-home-double-win-title"] [aria-labelledby="ss-home-community-title"] .row {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.page-home :is(
+  [aria-labelledby="ss-home-double-win-title"],
+  [aria-labelledby="ss-home-pricing-title"],
+  [aria-label="Arrival and studio care photos"],
+  [aria-labelledby="drop-in-title"],
+  [aria-labelledby="home-faq-title"]
+) .row > [class*="col-"] {
+  width: 100%;
+  max-width: 100%;
+  padding-inline: 0;
+}
+
+.page-home [aria-label="Arrival and studio care photos"] img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+.page-home [aria-labelledby="home-faq-title"] .accordion {
+  max-width: 52rem;
+  margin-inline: auto;
+  text-align: left;
+}
+
+@media (max-width: 991.98px) {
+  .page-home [aria-labelledby="ss-home-double-win-title"] [aria-labelledby="ss-home-community-title"] .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .page-home :is(
+    [aria-labelledby="ss-home-double-win-title"],
+    [aria-labelledby="ss-home-pricing-title"],
+    [aria-label="Arrival and studio care photos"],
+    [aria-labelledby="drop-in-title"],
+    [aria-labelledby="home-faq-title"]
+  ) .row,
+  .page-home [aria-labelledby="ss-home-double-win-title"] [aria-labelledby="ss-home-community-title"] .row {
+    grid-template-columns: 1fr;
+  }
+}
 .page-home .ss-home-flow-card > .ss-home-kicker, .page-home .ss-home-flow-card > h2, .page-home .ss-home-flow-card > .lead { margin-inline: auto; text-align: center; }
 .ss-home-lane-grid { display: grid; gap: 1rem; }
 .page-home .ss-home-lane-bento-card { display: flex; min-height: 15rem; color: inherit; text-decoration: none; }
