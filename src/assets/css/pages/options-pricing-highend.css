@@ -1277,6 +1277,16 @@ body.page-options-pricing .op-other-grid {
   gap: 1.25rem;
 }
 
+body.page-options-pricing .op-other-grid > article.op-shell {
+  display: flex;
+  flex-direction: column;
+}
+
+body.page-options-pricing .op-other-grid > article.op-shell > .op-card {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
 body.page-options-pricing .op-other-card--visitor {
   grid-column: span 8;
 }
