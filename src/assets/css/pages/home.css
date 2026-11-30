@@ -214,7 +214,7 @@ html:has(body.page-home), body.page-home {
 body.page-home .ss-main,
 body.page-home .ss-home-section { width: 100%; margin-inline: auto; }
 .page-home .ss-home-section > .container,
-.page-home .ss-home-section > .container-xxl { margin-inline: auto; }
+.page-home .ss-home-section > .container-xxl { margin-inline: auto !important; }
 .page-home .ss-home-section > .container.text-center > h2,
 .page-home .ss-home-section > .container.text-center > .ss-home-kicker,
 .page-home .ss-home-section > :is(.container, .container-xxl) > h2,
