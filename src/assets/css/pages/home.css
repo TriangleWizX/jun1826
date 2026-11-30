@@ -506,7 +506,8 @@ body.page-home .ss-home-section { width: 100%; margin-inline: auto; text-align: 
 
 @media (min-width: 992px) {
   .ss-home-conversion__hero {
-    min-height: calc(100svh - 4.5rem);
+    min-height: 0;
+    padding-block: clamp(1.25rem, 2.5vw, 2rem);
     max-width: none;
     width: 100%;
     display: grid;
