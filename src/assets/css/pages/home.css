@@ -217,6 +217,23 @@ html:has(body.page-home), body.page-home {
 .page-home .ss-home-lanes-panel > .ss-home-kicker { display: block; text-align: center; }
 .page-home .ss-home-lanes-panel, .page-home .ss-home-flow-card, .page-home .ss-home-links-card { text-align: center; }
 .page-home .ss-home-lane-bento-body p, .page-home .ss-home-step p { margin-inline: auto; text-align: center; }
+.page-home .ss-home-lane-bento-card--bootcamp { grid-column: 1 / -1; }
+.page-home [aria-labelledby="home-timeline-title"] .row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-inline: 0;
+}
+.page-home [aria-labelledby="home-timeline-title"] .row > [class*="col-"] {
+  width: 100%;
+  max-width: 100%;
+  padding-inline: 0;
+}
+@media (max-width: 767.98px) {
+  .page-home [aria-labelledby="home-timeline-title"] .row {
+    grid-template-columns: 1fr;
+  }
+}
 .page-home .ss-home-flow-card > .ss-home-kicker, .page-home .ss-home-flow-card > h2, .page-home .ss-home-flow-card > .lead { margin-inline: auto; text-align: center; }
 .ss-home-lane-grid { display: grid; gap: 1rem; }
 .page-home .ss-home-lane-bento-card { display: flex; min-height: 15rem; color: inherit; text-decoration: none; }
