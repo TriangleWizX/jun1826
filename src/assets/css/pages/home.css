@@ -159,7 +159,8 @@ html:has(body.page-home), body.page-home {
   }
 }
 .page-home .ss-home-section { padding-block: clamp(4.5rem, 9vw, 8.5rem); }
-.page-home .container { width: min(calc(100% - var(--space-lg) - var(--space-lg)), 74rem); margin-inline: auto; }
+.page-home .container,
+.page-home .container-xxl { width: min(calc(100% - var(--space-lg) - var(--space-lg)), 74rem); margin-inline: auto; }
 .page-home h1, .page-home h2, .page-home h3 { font-family: var(--home-serif); font-style: normal; font-weight: 400; color: var(--home-ink); }
 .page-home p { color: var(--home-muted); }
 .page-home a { text-underline-offset: .2em; }
@@ -460,6 +461,7 @@ html:has(body.page-home), body.page-home {
   /* Keep the first visit action above the builder on desktop. */
 .ss-home-conversion__hero,
 .ss-home-conversion__followup {
+  width: 100%;
   max-width: 1380px;
   margin-inline: auto;
   padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1rem, 2.2vw, 1.5rem) 1.5rem;
