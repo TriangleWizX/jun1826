@@ -189,19 +189,16 @@
       return calApiPromise;
     };
     const failure = () => {
-      if (!mount) return;
+      if (!mount || mount.querySelector('[data-retry-calendar]')) return;
+      window.clearTimeout(state.timer);
       message('Try the visit times again. Or open them in a new tab. Text Sandy for help.', true);
-      if (!mount.querySelector('[data-retry-calendar]')) {
-        const retry = document.createElement('button');
-        retry.type = 'button'; retry.className = 'btn btn-outline-secondary';
-        retry.dataset.retryCalendar = ''; retry.textContent = 'Try again.';
-        retry.addEventListener('click', () => { state.inline = false; renderCalendar(); });
-        mount.appendChild(retry);
-      }
+      const retry = document.createElement('button');
+      retry.type = 'button'; retry.className = 'btn btn-outline-secondary';
+      retry.dataset.retryCalendar = ''; retry.textContent = 'Try again.';
+      retry.addEventListener('click', () => { state.inline = false; renderCalendar(); });
+      mount.appendChild(retry);
       const fallback = document.querySelector('[data-calendar-fallback]');
       if (fallback) fallback.hidden = false;
-      const fallbackExternal = document.querySelector('[data-calendar-fallback-external]');
-      if (fallbackExternal && state.url) fallbackExternal.href = state.url.toString();
       track('calendar_load_failed');
     };
     const renderCalendar = () => {
@@ -209,8 +206,8 @@
       cancelPending();
       const generation = state.generation;
       state.url = calendarUrl();
-      const fallback = document.querySelector('[data-calendar-external]');
-      if (fallback) { fallback.href = state.url.toString(); fallback.hidden = false; }
+      const external = document.querySelector('[data-calendar-fallback-external]');
+      if (external) external.href = state.url.toString();
       mount.replaceChildren(); mount.classList.remove('is-ready'); message('');
       message('Please wait. We are loading your visit times.');
       state.timer = window.setTimeout(() => {
@@ -359,10 +356,11 @@
   }
     visitRequestForm?.addEventListener('submit', async (event) => {
       event.preventDefault();
+      const submit = visitRequestForm.querySelector('[type="submit"]');
+      if (visitRequestForm.hidden || submit?.disabled) return;
       const success = document.querySelector('[data-visit-request-success]');
       const error = document.querySelector('[data-visit-request-error]');
       if (error) error.hidden = true;
-      const submit = visitRequestForm.querySelector('[type="submit"]');
       if (submit) submit.disabled = true;
       try {
         const response = await fetch(visitRequestForm.action, {
@@ -371,12 +369,18 @@
           headers: { Accept: 'application/json' }
         });
         if (!response.ok) throw new Error('Visit request was not accepted');
-        visitRequestForm.hidden = true;
-        if (success) success.hidden = false;
       } catch (_) {
         if (error) error.hidden = false;
         if (submit) submit.disabled = false;
+        return;
       }
+      visitRequestForm.hidden = true;
+      if (success) {
+        success.hidden = false;
+        success.focus();
+      }
+      const lane = visitRequestForm.querySelector('select option:checked')?.dataset.requestProfile;
+      track('generate_lead', { form_id: 'visit-request', lane: lane || 'unknown' });
     });
     const stickyBar = document.querySelector('.ss-mobile-sticky-cta');
     let flowIntersecting = true;

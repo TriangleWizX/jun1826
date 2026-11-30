@@ -38,11 +38,11 @@ document.addEventListener("DOMContentLoaded", function () {
   let details = null;
   try {
     const stored = JSON.parse(sessionStorage.getItem("ss_first_visit_details") || "null");
-    const isRecent = Number.isFinite(stored?.submittedAt) && Date.now() - stored.submittedAt < 86400000;
-    if (isRecent && typeof stored?.profile === "string" && typeof stored?.selectedClass === "string") details = stored;
+    const isRecent = Number.isFinite(stored?.submittedAt) && stored.submittedAt <= Date.now() && Date.now() - stored.submittedAt < 86400000;
+    if (isRecent && typeof stored?.profile === "string") details = stored;
   } catch (_) { /* The generic confirmation remains usable without storage. */ }
 
-  if (details?.selectedClass) {
+  if (typeof details?.selectedClass === "string" && details.selectedClass) {
     const panel = document.querySelector("#first-visit-details");
     const copy = document.querySelector("[data-confirmation-details]");
     if (copy) copy.textContent = details.selectedClass;
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   try {
-    if (!sessionStorage.getItem("ss_lead_fired")) {
+    if (details && !sessionStorage.getItem("ss_lead_fired")) {
       sessionStorage.setItem("ss_lead_fired", "true");
       window.SS_TRACK_EVENT?.("generate_lead", {
         form_id: "ss-free-intro-form",
