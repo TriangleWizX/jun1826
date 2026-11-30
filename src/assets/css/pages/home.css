@@ -212,7 +212,7 @@ html:has(body.page-home), body.page-home {
 .page-home .ss-home-section-head h2 { margin: 0; font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: var(--leading-tight); letter-spacing: var(--tracking-display); }
 .page-home .ss-home-section-head p { max-width: 32rem; margin: 0 auto; font: .95rem/1.7 var(--home-sans); }
 body.page-home .ss-main,
-body.page-home .ss-home-section { width: 100%; margin-inline: auto; }
+body.page-home .ss-home-section { width: 100%; margin-inline: auto; text-align: center; }
 .page-home .ss-home-section > .container,
 .page-home .ss-home-section > .container-xxl { margin-inline: auto !important; }
 .page-home .ss-home-section > .container.text-center > h2,
