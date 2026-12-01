@@ -15,7 +15,7 @@
 .ss-month-grid td{border:1px solid var(--ss-border);padding:0;vertical-align:top;background:var(--ss-bg)}
 .ss-month-grid .ss-month-empty{background:var(--ss-surface2)}
 .ss-month-day{display:flex;flex-direction:column;gap:.3rem;min-height:190px;padding:.45rem}
-.ss-month-date{display:grid;place-items:center;width:28px;height:28px;min-height:28px;padding:0;border:0;border-radius:50%;background:transparent;text-align:center;color:var(--ss-text);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+.ss-month-date{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:transparent;text-align:center;color:var(--ss-text);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
 .ss-month-date[aria-pressed=true]{background:#e7efea;color:var(--ss-ink);box-shadow:0 0 0 2px var(--ss-green)}
 .ss-month-date[aria-current=date]{background:var(--ss-green);color:#fff;border-radius:50%}
 .ss-month-date[aria-current=date][aria-pressed=true]{background:var(--ss-green);color:#fff;box-shadow:inset 0 0 0 2px #fff, 0 0 0 2px var(--ss-green)}

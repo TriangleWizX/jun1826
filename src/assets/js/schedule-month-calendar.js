@@ -94,10 +94,6 @@
     if (href) { const link = make('a', 'ss-class-booking-link', 'Plan a free visit for this class'); link.href = href; nextClassDetails.append(link); }
   };
   const onDateKeydown = (event, date) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      if (!event.currentTarget.classList.contains('ss-month-mobile-date')) select(date);
-      return;
-    }
     if (event.key === 'PageUp' || event.key === 'PageDown') { event.preventDefault(); shiftMonth(event.key === 'PageUp' ? -1 : 1, true); return; }
     const moves = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -date.getUTCDay(), End: 6 - date.getUTCDay() };
     if (!(event.key in moves)) return;
