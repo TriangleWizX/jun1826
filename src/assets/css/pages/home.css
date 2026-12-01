@@ -567,6 +567,7 @@ body.page-home .ss-home-section { width: 100%; margin-inline: auto; text-align: 
 }
 
 .ss-home-conversion__followup {
+  max-width: 64rem;
   display: grid;
   gap: clamp(1.15rem, 1.8vw, 1.85rem);
 }
@@ -591,13 +592,33 @@ body.page-home .ss-home-section { width: 100%; margin-inline: auto; text-align: 
     grid-template-columns: minmax(0, 1fr) minmax(285px, 0.7fr);
   }
 
-  .ss-home-conversion__builder-support {
+  .ss-home-conversion__builder {
+    grid-column: 1 / -1;
+  }
+
+  .ss-home-conversion__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: clamp(1rem, 3vw, 2rem);
+    align-items: start;
+  }
+
+  .ss-selector-header { grid-column: 1 / -1; }
+  .ss-home-conversion__choices { grid-column: 1; grid-row: 2 / span 2; }
+  .ss-dynamic-outcome { grid-column: 2; grid-row: 2; }
+  #builder-continue-btn { grid-column: 2; grid-row: 3; }
+  .ss-home-conversion__media { grid-column: 1 / -1; width: min(100%, 32rem); margin-inline: auto; justify-self: center; }
+
+  .ss-home-conversion__builder-support { grid-column: 1; }
+  .ss-home-conversion__followup > .ss-home-conversion__hero-proof {
     grid-column: 1;
+    grid-row: 3;
+    padding-inline: 0;
   }
 
   .ss-home-conversion__reviews {
     grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-row: 2 / span 2;
   }
 }
 
