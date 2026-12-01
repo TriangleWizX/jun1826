@@ -18,24 +18,19 @@ permalink: "/options-pricing/index.html"
     <div class="op-hero__grid">
       <div class="op-hero__copy is-visible">
 
-        <h1 id="pricing-hero-title">Pick your class plan.</h1>
-        <p class="op-hero__lede">Meet Sandy, see the room, and pick your place to start.</p>
-        <p>Start with a Free First Visit.</p>
-        <p>Options and pricing in Tannersville, NY</p>
-        <div class="op-actions">
+        <h1 id="pricing-hero-title">BJJ class plans and prices</h1>
+          <p class="op-hero__lede">Compare class prices for kids, teens, and adults in Tannersville. Start with a free visit to see the room and plan your first class with Sandy.</p>
+          <div class="op-actions">
           <a class="op-button op-button--primary" data-cta-lane="mixed" data-cta-placement="hero" data-cta-src="options-pricing-hero" data-cta-target="intro" data-cta-tier="primary" data-goal-mapping="" href="/free-bjj-intro-tannersville-ny#booking-flow">
             <span>Reserve Your Free First Visit</span>
             <i aria-hidden="true" class="op-button__icon bi bi-arrow-right"></i>
           </a>
-          <a class="op-button op-button--quiet" data-cta-lane="mixed" data-cta-placement="hero" data-cta-src="options-pricing-hero" data-cta-target="schedule" data-cta-tier="secondary" href="/schedule">
-            <span>View Schedule</span>
+          <a class="op-button op-button--quiet" data-cta-lane="mixed" data-cta-placement="hero" data-cta-src="options-pricing-hero" data-cta-target="pricing" data-cta-tier="secondary" href="#start">
+            <span>Compare class prices</span>
             <i aria-hidden="true" class="op-button__icon bi bi-arrow-up-right"></i>
           </a>
         </div>
-        <p class="op-hero__lede" data-free-intro-copy>Meet Sandy. See the room. Learn the rules. Share your goals. Plan your first class. Then choose if you want a paid plan. Six-month and year plans are for current students.</p>
-        <p class="small text-muted mt-3 mb-0">
-          <a href="#start">Compare first-term options</a>, <a href="/schedule">View the schedule</a>, <a href="{{ business.contact.smsHref }}">Ask Sandy a pricing question</a>.
-        </p>
+        <p class="small text-muted mt-3 mb-0"><a href="/schedule">See class times</a> or <a href="{{ business.contact.smsHref }}">text Sandy about pricing</a>.</p>
       </div>
 
       <div class="op-shell op-hero__shell is-visible">
@@ -53,14 +48,13 @@ permalink: "/options-pricing/index.html"
 
 <section class="op-price-anchors" aria-label="Price context">
   <div class="container-xxl">
-    <h2 class="h4">Monthly and year plans</h2>
-    <div class="op-price-anchors__grid">
-      <p><strong>Free First Visit</strong><span>Meet Sandy, see the room, and ask questions.</span></p>
-      <p><strong>Youth, 3 classes each week:&nbsp;{{ pricing.coreCulture.frequencyLadder.youth[3].monthly | usdGrouped }}</strong><span>Paid each month.</span></p>
-      <p><strong>Adult, 3 classes each week:&nbsp;{{ pricing.coreCulture.frequencyLadder.adult[3].monthly | usdGrouped }}</strong><span>Paid each month.</span></p>
-      <p><strong>Youth year plan: {{ pricing.coreCulture.frequencyLadder.youth[3].annual | usdGrouped }}</strong><span>About {{ pricing.annualTrack.monthlyEquivalents.youth[2] | usdGrouped }} each month. After a Core Culture term.</span></p>
-      <p><strong>Adult year plan: {{ pricing.coreCulture.frequencyLadder.adult[3].annual | usdGrouped }}</strong><span>About {{ pricing.annualTrack.monthlyEquivalents.adult[2] | usdGrouped }} each month. After a Core Culture term.</span></p>
-    </div>
+    <h2 class="h4">What does it cost to start?</h2>
+        <div class="op-price-anchors__grid">
+          <p><strong>Free First Visit</strong><span>Meet Sandy before you choose a paid plan.</span></p>
+          {% for lane, label in [["youth", "Kids and teens"], ["adult", "Adults"]] %}
+          <p><strong>{{ label }}: {{ pricing.coreCulture.frequencyLadder[lane][1].monthly | usdGrouped }}–{{ pricing.coreCulture.frequencyLadder[lane][3].monthly | usdGrouped }} per month</strong><span>One to three classes a week. The first term lasts {{ pricing.coreCulture.termWeeks }} weeks.</span></p>
+          {% endfor %}
+        </div>
   </div>
 </section>
 
