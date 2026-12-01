@@ -567,6 +567,7 @@ body.page-home .ss-home-section { width: 100%; margin-inline: auto; text-align: 
 }
 
 .ss-home-conversion__followup {
+  box-sizing: border-box;
   max-width: 64rem;
   display: grid;
   gap: clamp(1.15rem, 1.8vw, 1.85rem);
