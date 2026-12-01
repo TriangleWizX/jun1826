@@ -392,7 +392,7 @@ body.page-options-pricing .op-price-anchors .op-eyebrow {
 
 body.page-options-pricing .op-price-anchors__grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   overflow: hidden;
   border: 1px solid var(--op-line);
   border-radius: var(--op-radius-lg);
@@ -1092,22 +1092,17 @@ body.page-options-pricing .op-annual-high-anchor__note {
 
 @media (max-width: 40rem) {
   body.page-options-pricing .op-price-anchors__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
 
   body.page-options-pricing .op-price-anchors__grid p {
-    min-height: 6rem;
+    min-height: auto;
     padding: 0.85rem;
-    border-top: 1px solid var(--op-line);
-    border-left: 1px solid var(--op-line);
-  }
-
-  body.page-options-pricing .op-price-anchors__grid p:nth-child(odd) {
     border-left: 0;
   }
 
-  body.page-options-pricing .op-price-anchors__grid p:nth-child(-n + 2) {
-    border-top: 0;
+  body.page-options-pricing .op-price-anchors__grid p + p {
+    border-top: 1px solid var(--op-line);
   }
 
   body.page-options-pricing .op-table-label {
@@ -1117,21 +1112,6 @@ body.page-options-pricing .op-annual-high-anchor__note {
 
   body.page-options-pricing .op-annual-high-anchor__rates {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (min-width: 40.01rem) and (max-width: 62rem) {
-  body.page-options-pricing .op-price-anchors__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  body.page-options-pricing .op-price-anchors__grid p:nth-child(4) {
-    border-left: 0;
-    border-top: 1px solid var(--op-line);
-  }
-
-  body.page-options-pricing .op-price-anchors__grid p:nth-child(5) {
-    border-top: 1px solid var(--op-line);
   }
 }
 
