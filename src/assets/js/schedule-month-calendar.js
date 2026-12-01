@@ -8,6 +8,11 @@
     const parsedIntro = JSON.parse(root.dataset.introDays || '[]');
     if (Array.isArray(parsedIntro)) parsedIntro.forEach((entry) => { if (entry && entry.date && entry.focus) introDays.set(entry.date, entry.focus); });
   } catch {}
+  const littleMatsDays = new Map();
+  try {
+    const parsedLittleMats = JSON.parse(root.dataset.littleMatsDays || '[]');
+    if (Array.isArray(parsedLittleMats)) parsedLittleMats.forEach((entry) => { if (entry && entry.date && entry.focus) littleMatsDays.set(entry.date, entry.focus); });
+  } catch {}
   const days = root.querySelector('[data-calendar-days]');
   const mobileDays = root.querySelector('[data-calendar-mobile-days]');
   const title = root.querySelector('[data-calendar-month]');
@@ -80,11 +85,19 @@
       const minutes = (item) => { const match = item.time.match(/(\d+):(\d+)\s*(AM|PM)/); return match ? (+match[1] % 12 + (match[3] === 'PM' ? 12 : 0)) * 60 + +match[2] : 0; };
       return minutes(a) - minutes(b);
     });
-    const introFocus = key.startsWith('2027-01-') ? introDays.get(format(date, { month: 'short', day: 'numeric' })) : undefined;
-    if (!introFocus) return slots;
-    return slots.map((slot) => (slot.audience === 'Adult' && slot.format !== 'Bootcamp'
-      ? { ...slot, focus: introFocus, publicLabel: 'Intro to BJJ', programUrl: '/white-belt-foundations/#intro-january-title', time: '6:00 PM', endTime: '7:00 PM' }
-      : slot));
+    const janDate = key.startsWith('2027-01-') ? format(date, { month: 'short', day: 'numeric' }) : undefined;
+    const introFocus = janDate ? introDays.get(janDate) : undefined;
+    const littleMatsFocus = janDate ? littleMatsDays.get(janDate) : undefined;
+    if (!introFocus && !littleMatsFocus) return slots;
+    return slots.map((slot) => {
+      if (introFocus && slot.audience === 'Adult' && slot.format !== 'Bootcamp') {
+        return { ...slot, focus: introFocus, publicLabel: 'Intro to BJJ', programUrl: '/white-belt-foundations/#intro-january-title', time: '6:00 PM', endTime: '7:00 PM' };
+      }
+      if (littleMatsFocus && slot.audience === 'Youth/Teen') {
+        return { ...slot, focus: littleMatsFocus, programUrl: '/bjj-classes/kids-tannersville-ny/#little-mats-title' };
+      }
+      return slot;
+    });
   };
   const nextClass = () => {
     for (let offset = 0; offset < 45; offset++) {
