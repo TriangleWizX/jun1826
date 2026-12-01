@@ -1523,7 +1523,7 @@ body.page-home .ss-home-section { width: 100%; margin-inline: auto; text-align: 
   /* 1. Timeline cards (Day 1 / Day 7 / Day 14): 3 across filling content width */
   .page-home [aria-labelledby="home-timeline-title"] .row {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
     gap: 0.5rem;
     margin-inline: 0;
   }
@@ -1561,5 +1561,27 @@ body.page-home .ss-home-section { width: 100%; margin-inline: auto; text-align: 
     width: 100%;
     max-width: 100%;
     margin-inline: auto;
+  }
+}
+
+.page-home .ss-home-conversion__hero,
+.page-home .ss-home-conversion__hero-proof {
+  box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+  .page-home .ss-lane-bento-header,
+  .page-home .ss-lane-bento-footer,
+  .page-home [aria-labelledby="ss-home-pricing-title"] .d-flex {
+    flex-wrap: wrap;
+  }
+  .page-home .ss-lane-bento-badge,
+  .page-home .ss-lane-bento-footer span,
+  .page-home .goal-mapping-cta__button,
+  .page-home [aria-labelledby="ss-home-pricing-title"] .ss-btn {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+    max-width: 100%;
   }
 }
