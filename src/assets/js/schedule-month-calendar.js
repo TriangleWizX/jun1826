@@ -3,6 +3,11 @@
   if (!root) return;
   let schedule;
   try { schedule = JSON.parse(root.dataset.schedule); } catch { return; }
+  const introDays = new Map();
+  try {
+    const parsedIntro = JSON.parse(root.dataset.introDays || '[]');
+    if (Array.isArray(parsedIntro)) parsedIntro.forEach((entry) => { if (entry && entry.date && entry.focus) introDays.set(entry.date, entry.focus); });
+  } catch {}
   const days = root.querySelector('[data-calendar-days]');
   const mobileDays = root.querySelector('[data-calendar-mobile-days]');
   const title = root.querySelector('[data-calendar-month]');
@@ -71,10 +76,15 @@
     const special = schedule.specialEvents.filter((item) => item.date === key);
     if (special.length) return special.map((item) => ({ ...item, time: item.time || 'Text Sandy for time' }));
     const regular = key >= schedule.season.effectiveDate ? schedule.groupClasses.filter((item) => item.active && item.dayOrder === date.getUTCDay()) : [];
-    return [...regular, ...schedule.datedClasses.filter((item) => item.date === key)].sort((a, b) => {
+    const slots = [...regular, ...schedule.datedClasses.filter((item) => item.date === key)].sort((a, b) => {
       const minutes = (item) => { const match = item.time.match(/(\d+):(\d+)\s*(AM|PM)/); return match ? (+match[1] % 12 + (match[3] === 'PM' ? 12 : 0)) * 60 + +match[2] : 0; };
       return minutes(a) - minutes(b);
     });
+    const introFocus = key.startsWith('2027-01-') ? introDays.get(format(date, { month: 'short', day: 'numeric' })) : undefined;
+    if (!introFocus) return slots;
+    return slots.map((slot) => (slot.audience === 'Adult' && slot.format !== 'Bootcamp'
+      ? { ...slot, focus: introFocus, publicLabel: 'Intro to BJJ', programUrl: '/white-belt-foundations/#intro-january-title', time: '6:00 PM', endTime: '7:00 PM' }
+      : slot));
   };
   const nextClass = () => {
     for (let offset = 0; offset < 45; offset++) {
