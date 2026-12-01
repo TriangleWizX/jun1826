@@ -1585,3 +1585,19 @@ body.page-home .ss-home-section { width: 100%; margin-inline: auto; text-align: 
     max-width: 100%;
   }
 }
+
+/* Keep padded cards inside their grid tracks, including at browser zoom. */
+.page-home [aria-labelledby="ss-home-double-win-title"] article.h-100,
+.page-home .ss-home-option-card,
+.page-home .ss-home-arrival-grid figure {
+  box-sizing: border-box;
+}
+
+.page-home .ss-home-arrival .ss-home-location__copy {
+  margin-inline: auto;
+  text-align: center;
+}
+.page-home .ss-home-arrival .ss-home-location__copy :is(h2, p) {
+  margin-inline: auto;
+  text-align: center;
+}
