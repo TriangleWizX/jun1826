@@ -328,7 +328,7 @@ body.page-home .ss-home-section { width: 100%; margin-inline: auto; text-align: 
 .page-home .ss-home-lane-bento-card--teens .ss-double-bezel-inner { background: #e0eeee; }
 .page-home .ss-home-lane-bento-card--adults .ss-double-bezel-inner { background: #e5eadf; }
 .page-home .ss-home-lane-bento-card .ss-lane-bento-body p { color: var(--home-ink); }
-.page-home .ss-home-lane-bento-card .ss-double-bezel-inner { position: relative; isolation: isolate; overflow: hidden; }
+.page-home .ss-home-lane-bento-card .ss-double-bezel-inner { display: flex; flex-direction: column; box-sizing: border-box; position: relative; isolation: isolate; overflow: hidden; }
 .page-home .ss-lane-bento-photo {
   display: block;
   width: 100%;
@@ -338,7 +338,7 @@ body.page-home .ss-home-section { width: 100%; margin-inline: auto; text-align: 
   border-radius: var(--radius-inner);
   margin-block-end: 1rem;
 }
-.page-home .ss-lane-bento-content { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; }
+.page-home .ss-lane-bento-content { position: relative; z-index: 1; flex: 1 0 auto; display: flex; flex-direction: column; }
 .page-home .ss-double-bezel { padding: var(--space-2xs); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-outer); background: var(--color-paper-2); box-shadow: var(--shadow-card); transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
 .page-home .ss-double-bezel-inner { height: 100%; padding: var(--space-lg); border: var(--rule-hair) solid var(--bezel-inner-border); border-radius: var(--radius-inner); box-shadow: var(--bezel-inner-highlight); }
 .ss-lane-bento-header, .ss-lane-bento-footer { display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
