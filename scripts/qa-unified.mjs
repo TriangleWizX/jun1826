@@ -104,6 +104,18 @@ describe('Link & Route Suite', () => {
     assert.ok(pageCache.has('free-bjj-intro-tannersville-ny/index.html'), 'dist/free-bjj-intro-tannersville-ny/index.html must exist');
   });
 
+  it('static nav has 5 top-level items and nav/reviews partials have zero star glyphs', async () => {
+    for (const rel of ['src/partials/nav-include.html', 'src/partials/reviews-village.html']) {
+      const content = await fs.readFile(path.join(ROOT, rel), 'utf8');
+      assert.ok(!content.includes('\u2605'), `${rel} must not contain U+2605 star glyphs`);
+    }
+    const navHtml = await fs.readFile(path.join(ROOT, 'dist/nav-include.html'), 'utf8');
+    const navMatch = navHtml.match(/<div[^>]*id="ssMainNav"[^>]*>([\s\S]*?)<\/nav>/);
+    assert.ok(navMatch, 'dist/index.html must contain #ssMainNav > .navbar-nav');
+    const topLevelItems = navMatch[1].match(/<li class="nav-item/g) || [];
+    assert.strictEqual(topLevelItems.length, 5, `Expected 5 top-level nav items in #ssMainNav, found ${topLevelItems.length}`);
+  });
+
   it('internal links resolve to valid routes or files', () => {
     const unresolved = [];
     const checkedHrefs = new Set();
