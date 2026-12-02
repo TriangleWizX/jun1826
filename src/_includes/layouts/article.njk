@@ -5,6 +5,8 @@ extraCss:
   - "/assets/css/routes/site-18ac9c2704ce.min.css"
 ---
 <article class="ss-article-container container py-5">
+  {% if 'aria-label="Breadcrumb"' not in content and 'aria-label="breadcrumb"' not in content %}
   {% include "components/breadcrumbs.njk" %}
+  {% endif %}
   {{ content | safe }}
 </article>

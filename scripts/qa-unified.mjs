@@ -236,7 +236,7 @@ describe('Contract & Governance Suite', () => {
   it('FAQ pages emit FAQPage schema and non-home public pages emit BreadcrumbList schema (WS-58)', () => {
     const faqFailures = [];
     const breadcrumbFailures = [];
-    const FAQ_MARKER_RE = /class="[^"]*(?:ss-faq-section|ss-faq-item|\bfaq-item\b)[^"]*"/;
+    const FAQ_MARKER_RE = /class="[^"]*(?:ss-faq-section|ss-faq-item|\bfaq-item\b)[^"]*"|id="near-questions-title"|aria-labelledby="near-questions-title"/;
     const FAQ_SCHEMA_RE = /"@type"\s*:\s*"FAQPage"/;
     const BREADCRUMB_SCHEMA_RE = /"@type"\s*:\s*"BreadcrumbList"/;
 
