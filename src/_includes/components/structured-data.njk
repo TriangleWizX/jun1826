@@ -33,23 +33,38 @@
       "image": "https://senseisandy.com/assets/images/hero.89f093.webp",
       "logo": "https://senseisandy.com/assets/img/brand/sensei-sandy-bjj-logo-512.png",
       "openingHoursSpecification": [
+        {% set weekdayDays = [] %}
+        {% set satOpens = "" %}
+        {% set satCloses = "" %}
+        {% set wdOpens = "" %}
+        {% set wdCloses = "" %}
+        {% for slot in schedule.groupClasses | sort(false, false, "dayOrder") %}
+          {% if slot.active and slot.format != "Bootcamp" %}
+            {% set h = slot.time24.split(":")[0] | int %}
+            {% set m = slot.time24.split(":")[1] %}
+            {% set endH = h + 1 %}
+            {% set endTime24 = ("0" ~ endH if endH < 10 else endH) ~ ":" ~ m %}
+            {% if slot.day == "Saturday" %}
+              {% if not satOpens or slot.time24 < satOpens %}{% set satOpens = slot.time24 %}{% endif %}
+              {% if not satCloses or endTime24 > satCloses %}{% set satCloses = endTime24 %}{% endif %}
+            {% else %}
+              {% if slot.day not in weekdayDays %}{% set weekdayDays = (weekdayDays.push(slot.day), weekdayDays) %}{% endif %}
+              {% if not wdOpens or slot.time24 < wdOpens %}{% set wdOpens = slot.time24 %}{% endif %}
+              {% if not wdCloses or endTime24 > wdCloses %}{% set wdCloses = endTime24 %}{% endif %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday"
-          ],
-          "opens": "17:00",
-          "closes": "19:00"
+          "dayOfWeek": {{ weekdayDays | json | safe }},
+          "opens": {{ wdOpens | json | safe }},
+          "closes": {{ wdCloses | json | safe }}
         },
         {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": "Saturday",
-          "opens": "10:30",
-          "closes": "11:30"
+          "opens": {{ satOpens | json | safe }},
+          "closes": {{ satCloses | json | safe }}
         }
       ],
       "sameAs": [
