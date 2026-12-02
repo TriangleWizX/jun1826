@@ -237,6 +237,8 @@ describe('Contract & Governance Suite', () => {
     const faqFailures = [];
     const breadcrumbFailures = [];
     const FAQ_MARKER_RE = /class="[^"]*(?:ss-faq-section|ss-faq-item|\bfaq-item\b)[^"]*"|id="near-questions-title"|aria-labelledby="near-questions-title"/;
+    const TOWN_FAQ_MARKER_RE = /id="[^"]*-faq-title"|aria-labelledby="[^"]*-faq-title"/;
+    const SEMANTIC_FAQ_RE = /<h2[^>]*>[^<]*Questions and Answers[^<]*<\/h2>[\s\S]{0,2500}?(?:<details[\s\S]{0,500}?<summary|<h3[^>]*>[^<]*\?<\/h3>[\s\S]{0,800}?<h3[^>]*>[^<]*\?<\/h3>)/i;
     const FAQ_SCHEMA_RE = /"@type"\s*:\s*"FAQPage"/;
     const BREADCRUMB_SCHEMA_RE = /"@type"\s*:\s*"BreadcrumbList"/;
 
@@ -257,7 +259,8 @@ describe('Contract & Governance Suite', () => {
         continue;
       }
 
-      if (FAQ_MARKER_RE.test(page.content) && !FAQ_SCHEMA_RE.test(page.content)) {
+      const hasTownFaq = relPath.startsWith('bjj-classes/') && TOWN_FAQ_MARKER_RE.test(page.content);
+      if ((FAQ_MARKER_RE.test(page.content) || hasTownFaq || SEMANTIC_FAQ_RE.test(page.content)) && !FAQ_SCHEMA_RE.test(page.content)) {
         faqFailures.push(`${relPath}: has FAQ section marker without "@type": "FAQPage"`);
       }
 
