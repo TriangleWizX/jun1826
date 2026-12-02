@@ -204,51 +204,17 @@ extraCss:
       <div class="visit-content">
         <h2 id="faq-heading" class="h2 fw-bold mb-4">Questions (FAQ)</h2>
         <div class="d-flex flex-column gap-3">
-          <details class="faq-item" data-ss-accordion-category="visit" open>
+          {% for item in faqItems %}
+          <details class="faq-item" data-ss-accordion-category="visit"{% if item.open %} open{% endif %}>
             <summary>
               <span class="faq-icon-toggle" aria-hidden="true"></span>
-              <span class="faq-question-text">I train in the city. Can I drop in?</span>
+              <span class="faq-question-text">{{ item.question }}</span>
             </summary>
             <div class="faq-answer-content">
-              <p class="mb-0">Yes. You are welcome here. <a href="sms:+19177368649?body=Hi%20Sandy%2C%20I%27d%20like%20to%20book%20a%20visit%21">Text us</a> before you come. We match you with a good partner.</p>
+              <p class="mb-0">{% if item.answerHtml %}{{ item.answerHtml | safe }}{% else %}{{ item.answer }}{% endif %}</p>
             </div>
           </details>
-          <details class="faq-item" data-ss-accordion-category="visit">
-            <summary>
-              <span class="faq-icon-toggle" aria-hidden="true"></span>
-              <span class="faq-question-text">New to BJJ? Can I come?</span>
-            </summary>
-            <div class="faq-answer-content">
-              <p class="mb-0">Yes. Your first visit is free. A coach guides you. You train with a calm partner. You move at your pace.</p>
-            </div>
-          </details>
-          <details class="faq-item" data-ss-accordion-category="visit">
-            <summary>
-              <span class="faq-icon-toggle" aria-hidden="true"></span>
-              <span class="faq-question-text">Can I come just once?</span>
-            </summary>
-            <div class="faq-answer-content">
-              <p class="mb-0">Yes. Book one class. Come back any time.</p>
-            </div>
-          </details>
-          <details class="faq-item" data-ss-accordion-category="visit">
-            <summary>
-              <span class="faq-icon-toggle" aria-hidden="true"></span>
-              <span class="faq-question-text">Do you have a gi I can borrow?</span>
-            </summary>
-            <div class="faq-answer-content">
-              <p class="mb-0">Yes. Borrow a gi for your visit at no charge. We hold a deposit until it is returned. We wash every gi after use. Ask us about sizes when you text to book.</p>
-            </div>
-          </details>
-          <details class="faq-item" data-ss-accordion-category="visit">
-            <summary>
-              <span class="faq-icon-toggle" aria-hidden="true"></span>
-              <span class="faq-question-text">What is the Ski Season Visitor Pass?</span>
-            </summary>
-            <div class="faq-answer-content">
-              <p class="mb-0">The Ski Season Visitor Pass gives you {{ pricing.visitorAndSupport.skiSeasonVisitorPass.classesIncluded | replace("Up to", "up to") }} in {{ pricing.visitorAndSupport.skiSeasonVisitorPass.validity }} for {{ pricing.visitorAndSupport.skiSeasonVisitorPass.displayPrice }}. It runs {{ pricing.visitorAndSupport.skiSeasonVisitorPass.season }}. It includes a reserved loaner gi and a welcome text from Sandy when you book.</p>
-            </div>
-          </details>
+          {% endfor %}
         </div>
         <div class="mt-4 text-center">
           <p class="fs-6 text-muted mb-0">Have questions about beginner safety, kids ages, or what to wear? <a href="/bjj-faqs">Browse all Brazilian Jiu-Jitsu FAQs &rarr;</a></p>
