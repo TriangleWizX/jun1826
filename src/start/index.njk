@@ -1,0 +1,235 @@
+---
+permalink: "/start/index.html"
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start Calm. Train Smart. | Sensei Sandy BJJ</title>
+  <meta name="description" content="Your Free First Visit: meet Sandy, see the room, and plan your first class. Classes capped at 12.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://senseisandy.com/start">
+  <style>
+    :root {
+      --ss-green: #116A42;
+      --ss-teal: #289FA1;
+      --ss-ink: #362B24;
+      --ss-bg: #FBFAF8;
+      --ss-surface: #FFFFFF;
+      --ss-muted: #4F433C;
+      --ss-border: rgba(54, 43, 36, 0.14);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--ss-bg); color: var(--ss-ink); font-family: system-ui, -apple-system, sans-serif; line-height: 1.5; }
+    a { color: var(--ss-green); }
+    .start-shell { max-width: 34rem; margin: 0 auto; padding: 1.5rem 1rem 2.5rem; }
+    .start-brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ss-ink); font-weight: 700; }
+    .start-card { background: var(--ss-surface); border: 1px solid var(--ss-border); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 2px 10px rgba(54,43,36,0.04); }
+    .lane-btn { width: 100%; text-align: left; padding: 0.9rem 1rem; border-radius: 0.75rem; border: 1.5px solid var(--ss-border); background: var(--ss-surface); color: var(--ss-ink); font-weight: 600; font-size: 1rem; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+    .lane-btn:hover, .lane-btn.is-selected { border-color: var(--ss-green); background: rgba(17, 106, 66, 0.06); }
+    .btn { display: inline-block; text-align: center; text-decoration: none; cursor: pointer; font-size: 1rem; border-radius: 0.75rem; padding: 0.75rem 1.1rem; border: 1.5px solid var(--ss-border); }
+    .btn-ss-primary { background: var(--ss-green); border-color: var(--ss-green); color: #fff; font-weight: 700; padding: 0.85rem 1.25rem; }
+    .btn-ss-primary:hover { background: #0e5836; border-color: #0e5836; color: #fff; }
+    .btn-outline-dark { background: var(--ss-surface); color: var(--ss-ink); border-color: var(--ss-ink); font-weight: 600; }
+    .btn-outline-secondary { background: var(--ss-surface); color: var(--ss-muted); border-color: var(--ss-border); font-weight: 600; }
+    .form-label { display: block; margin-bottom: 0.35rem; }
+    .form-control { display: block; width: 100%; padding: 0.65rem 0.85rem; font-size: 1rem; border: 1px solid rgba(54,43,36,0.22); border-radius: 0.65rem; background: #fff; color: var(--ss-ink); }
+    .start-review { background: var(--ss-surface); border: 1px solid var(--ss-border); border-radius: 0.85rem; padding: 1rem 1.15rem; margin: 0; }
+    .d-grid { display: grid; }
+    .d-flex { display: flex; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-fill { flex: 1 1 0; }
+    .gap-2 { gap: 0.6rem; }
+    .w-100 { width: 100%; }
+    .small { font-size: 0.875rem; }
+    .fw-bold { font-weight: 700; }
+    .fw-semibold { font-weight: 600; }
+    .fw-normal { font-weight: 400; }
+    .text-uppercase { text-transform: uppercase; letter-spacing: 0.04em; }
+    .text-muted { color: var(--ss-muted); }
+    .text-danger { color: #b42318; }
+    .h2 { font-size: 1.75rem; margin-top: 0; }
+    .h5 { font-size: 1.15rem; margin-top: 0; }
+    .mb-0 { margin-bottom: 0; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 1rem; }
+    .mb-4 { margin-bottom: 1.5rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-4 { margin-top: 1.5rem; }
+    .pb-0 { padding-bottom: 0; }
+    .pt-0 { padding-top: 0; }
+    .pt-3 { padding-top: 1rem; }
+    .ps-3 { padding-left: 1.25rem; }
+    .border-top { border-top: 1px solid var(--ss-border); }
+  </style>
+</head>
+<body>
+  <header class="start-shell pb-0">
+    <a class="start-brand" href="/">
+      <img src="/assets/img/brand/sensei-sandy-bjj-logo-512.png" alt="Sensei Sandy BJJ" width="40" height="40">
+      <span>Sensei Sandy BJJ</span>
+    </a>
+  </header>
+
+  <main class="start-shell" id="main-content">
+    <h1 class="h2 fw-bold mb-2">Start calm. Train smart.</h1>
+    <p class="mb-4" style="color: var(--ss-muted);">Your Free First Visit: meet Sandy, see the room, and plan your first class. Classes capped at 12.</p>
+
+    <section class="start-card mb-4" aria-labelledby="start-form-title">
+      <form id="start-visit-form" action="{{ contact.formspreeEndpoint }}" method="POST" novalidate>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+        <input type="hidden" name="_subject" value="New Free First Visit Request (/start)">
+        <input type="hidden" name="source" id="start-source" value="start-page">
+        <input type="hidden" name="ref" id="start-ref" value="">
+        <input type="hidden" name="student_lane" id="start-lane-value" value="">
+        <input type="hidden" name="first_utm_source" id="attr-first-utm-source" value="">
+        <input type="hidden" name="first_utm_medium" id="attr-first-utm-medium" value="">
+        <input type="hidden" name="first_utm_campaign" id="attr-first-utm-campaign" value="">
+        <input type="hidden" name="last_utm_source" id="attr-last-utm-source" value="">
+        <input type="hidden" name="last_utm_medium" id="attr-last-utm-medium" value="">
+        <input type="hidden" name="last_utm_campaign" id="attr-last-utm-campaign" value="">
+        <input type="hidden" name="landing_page" id="attr-landing-page" value="">
+        <input type="hidden" name="referring_page" id="attr-referring-page" value="">
+
+        <div id="start-step-1">
+          <p class="small text-uppercase fw-bold mb-1" style="color: var(--ss-teal);">Step 1 of 2</p>
+          <h2 id="start-form-title" class="h5 fw-bold mb-3">Who wants to train?</h2>
+          <div class="d-grid gap-2">
+            <button type="button" class="lane-btn" data-start-lane="kids" data-analytics-event="start_lane_select">Kids 4–17</button>
+            <button type="button" class="lane-btn" data-start-lane="adults" data-analytics-event="start_lane_select">Adults</button>
+            <button type="button" class="lane-btn" data-start-lane="visitors" data-analytics-event="start_lane_select">Visiting the Catskills</button>
+          </div>
+        </div>
+
+        <div id="start-step-2" class="mt-4 pt-3 border-top" hidden>
+          <p class="small text-uppercase fw-bold mb-1" style="color: var(--ss-teal);">Step 2 of 2</p>
+          <p class="small mb-3" style="color: var(--ss-muted);">Selected: <strong id="start-lane-summary"></strong></p>
+          <div class="mb-3">
+            <label for="start-name" class="form-label fw-semibold small">Your name *</label>
+            <input type="text" class="form-control" id="start-name" name="name" autocomplete="name" required placeholder="First and last name">
+          </div>
+          <div class="mb-3">
+            <label for="start-phone" class="form-label fw-semibold small">Mobile phone *</label>
+            <input type="tel" class="form-control" id="start-phone" name="phone" autocomplete="tel" inputmode="tel" required placeholder="(917) 000-0000">
+          </div>
+          <div class="mb-3">
+            <label for="start-email" class="form-label fw-semibold small">Email <span class="fw-normal text-muted">(optional)</span></label>
+            <input type="email" class="form-control" id="start-email" name="email" autocomplete="email" placeholder="you@example.com">
+          </div>
+          <button type="submit" class="btn btn-ss-primary w-100" id="start-submit-btn" data-analytics-event="start_submit">Reserve Free First Visit</button>
+          {% include "components/form-trust-lines.njk" %}
+        </div>
+      </form>
+
+      <div id="start-success" role="status" aria-live="polite" tabindex="-1" hidden>
+        <p class="fw-bold mb-2" style="color: var(--ss-green);">Sandy will reach out! Sandy replies by text to the number you gave.</p>
+        <ol class="ps-3 mb-0 small" style="color: var(--ss-muted);">
+          <li class="mb-1">Sandy texts you to pick your class.</li>
+          <li class="mb-1"><a href="/waiver">Read the waiver before you come.</a></li>
+          <li>Arrive 10 to 15 minutes early.</li>
+        </ol>
+      </div>
+      <p id="start-error" class="small text-danger mt-2 mb-0" role="alert" hidden>Could not send your request. <a href="{{ contact.smsHref }}">Text Sandy directly</a>.</p>
+    </section>
+
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <a class="btn btn-outline-dark flex-fill" href="{{ contact.smsHref }}">Text Sandy</a>
+      <a class="btn btn-outline-secondary flex-fill" href="tel:{{ contact.phoneHref }}">{{ contact.phoneDisplay }}</a>
+    </div>
+
+    <section aria-label="Student reviews" class="mb-4">
+      <p class="small fw-semibold mb-2" style="color: var(--ss-muted);">Rated 5.0 by our families.</p>
+      <div class="d-grid gap-2">
+        <blockquote class="start-review mb-0">
+          <p class="small mb-1">&ldquo;I started my BJJ career late in life at 43, but what I have learned from him has not only helped my body but my mind.&rdquo;</p>
+          <footer class="small text-muted">Richard Scarponi</footer>
+        </blockquote>
+        <blockquote class="start-review mb-0">
+          <p class="small mb-1">&ldquo;As a smaller grappler, I felt safe and welcomed.&rdquo;</p>
+          <footer class="small text-muted">Kelly Chan</footer>
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <footer class="start-shell pt-0 border-top">
+    <p class="small text-muted mb-1 pt-3">Sensei Sandy BJJ · 6045 Main Street, 2nd Floor, Tannersville, NY 12485</p>
+    <p class="small mb-0"><a href="/privacy-policy" class="text-muted">Privacy</a></p>
+  </footer>
+
+  <script src="/assets/js/attribution.js" defer></script>
+  <script>
+    (function initStartPage() {
+      const params = new URLSearchParams(window.location.search);
+      const ref = params.get("ref") || "";
+      const refInput = document.getElementById("start-ref");
+      const sourceInput = document.getElementById("start-source");
+      if (ref) {
+        if (refInput) refInput.value = ref;
+        if (sourceInput) sourceInput.value = "start-ref:" + ref;
+      }
+
+      const laneLabels = {
+        kids: "Kids 4–17",
+        adults: "Adults",
+        visitors: "Visiting the Catskills"
+      };
+      const laneInput = document.getElementById("start-lane-value");
+      const laneSummary = document.getElementById("start-lane-summary");
+      const step2 = document.getElementById("start-step-2");
+      const buttons = document.querySelectorAll("[data-start-lane]");
+
+      function selectLane(lane) {
+        if (!laneLabels[lane]) return;
+        laneInput.value = laneLabels[lane];
+        laneSummary.textContent = laneLabels[lane];
+        buttons.forEach((btn) => btn.classList.toggle("is-selected", btn.dataset.startLane === lane));
+        step2.hidden = false;
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectLane(btn.dataset.startLane);
+          window.SS_TRACK_EVENT?.("start_lane_select", { lane: btn.dataset.startLane, ref });
+        });
+      });
+
+      const initialLane = (params.get("lane") || "").toLowerCase();
+      if (laneLabels[initialLane]) selectLane(initialLane);
+
+      const form = document.getElementById("start-visit-form");
+      const successEl = document.getElementById("start-success");
+      const errorEl = document.getElementById("start-error");
+      const submitBtn = document.getElementById("start-submit-btn");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errorEl.hidden = true;
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        submitBtn.disabled = true;
+        try {
+          const resp = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: { Accept: "application/json" }
+          });
+          if (!resp.ok) throw new Error("Submit failed");
+          window.SS_TRACK_EVENT?.("start_submit", { lane: laneInput.value, ref });
+          form.hidden = true;
+          successEl.hidden = false;
+          successEl.focus();
+        } catch (_) {
+          submitBtn.disabled = false;
+          errorEl.hidden = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
