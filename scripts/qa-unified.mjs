@@ -441,3 +441,20 @@ describe('Performance & Media Suite', () => {
     );
   });
 });
+
+describe('Review data', () => {
+  it('covers each homepage keyword and checks count freshness', async () => {
+    const file = 'src/_data/reviews.json';
+    const { reviews, countChecked } = JSON.parse(await fs.readFile(path.join(ROOT, file), 'utf8'));
+    const checkedAt = Date.parse(countChecked);
+    assert.ok(Number.isFinite(checkedAt), `${file}: invalid countChecked`);
+    if (Date.now() - checkedAt > 90 * 24 * 60 * 60 * 1000) {
+      console.warn(`${file}: countChecked is more than 90 days old`);
+    }
+
+    for (const keyword of ['Calm', 'Safe', 'Welcoming', 'Family', 'Beginner-friendly']) {
+      assert.ok(reviews.filter(review => review.keyword === keyword).length >= 2,
+        `${file}: ${keyword} needs at least two reviews`);
+    }
+  });
+});

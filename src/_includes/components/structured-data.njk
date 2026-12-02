@@ -1,3 +1,4 @@
+{% from "components/review-card.njk" import schema %}
 {# One canonical business graph is emitted on every public page. Page-specific
    entities below reference it instead of redefining the business. #}
 {% set schemaUrl = canonicalUrl or ('https://senseisandy.com' ~ page.url) %}
@@ -73,50 +74,17 @@
         "https://www.youtube.com/@SenseiSandyBJJ"
       ],
       "review": [
-        {
-          "@type": "Review",
-          "author": {
-            "@type": "Person",
-            "name": "Richard Scarponi"
-          },
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": "5",
-            "bestRating": "5"
-          },
-          "reviewBody": "I started my BJJ career late in life at 43, but what I have learned from him has not only helped my body but my mind."
-        },
-        {
-          "@type": "Review",
-          "author": {
-            "@type": "Person",
-            "name": "Kelly Chan"
-          },
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": "5",
-            "bestRating": "5"
-          },
-          "reviewBody": "As a smaller grappler, I felt safe and welcomed."
-        },
-        {
-          "@type": "Review",
-          "author": {
-            "@type": "Person",
-            "name": "Jessie Moriarty"
-          },
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": "5",
-            "bestRating": "5"
-          },
-          "reviewBody": "Class at Sensei Sandy BJJ has become such a large part of my family's routine."
-        }
+        {% for author in ["Richard Scarponi", "Kelly Chan", "Jessie Moriarty"] %}
+          {% for review in reviews.reviews %}
+            {% if review.author == author %}{{ schema(review, "https://senseisandy.com/#business") }}{% endif %}
+          {% endfor %}
+          {% if not loop.last %},{% endif %}
+        {% endfor %}
       ],
       "aggregateRating": {
         "@type": "AggregateRating",
-        "ratingValue": "5.0",
-        "reviewCount": "70",
+        "ratingValue": {{ reviews.rating | json | safe }},
+        "reviewCount": {{ reviews.reviewCount | json | safe }},
         "bestRating": "5"
       },
       "founder": {

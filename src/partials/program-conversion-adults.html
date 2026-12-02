@@ -210,6 +210,21 @@
     </div>
   </section>
 
+  {% from "components/review-card.njk" import card %}
+  <section class="program-overview-section py-5" aria-labelledby="adult-reviews-title">
+    <div class="container">
+      <h2 id="adult-reviews-title">What adult students say</h2>
+      <div class="row row-cols-1 row-cols-md-2 g-3 mb-3">
+        {% for review in reviews.reviews %}
+          {% if review.segment == "adults" and review.author in ["Kelly Chan", "Roberto Noel-Berman"] %}
+            <div class="col">{{ card(review) }}</div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <a href="/reviews">Read all reviews</a>
+    </div>
+  </section>
+
   <section class="program-overview-section py-5 bg-light text-center" aria-labelledby="adult-final-cta-title">
     <div class="container">
       <h2 id="adult-final-cta-title">Start with a calm, coached first visit.</h2>
