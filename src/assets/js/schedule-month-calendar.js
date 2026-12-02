@@ -8,10 +8,10 @@
     const parsedIntro = JSON.parse(root.dataset.introDays || '[]');
     if (Array.isArray(parsedIntro)) parsedIntro.forEach((entry) => { if (entry && entry.date && entry.focus) introDays.set(entry.date, entry.focus); });
   } catch {}
-  const littleMatsDays = new Map();
+  const warriorCubsDays = new Map();
   try {
-    const parsedLittleMats = JSON.parse(root.dataset.littleMatsDays || '[]');
-    if (Array.isArray(parsedLittleMats)) parsedLittleMats.forEach((entry) => { if (entry && entry.date && entry.focus) littleMatsDays.set(entry.date, entry.focus); });
+    const parsedWarriorCubs = JSON.parse(root.dataset.warriorCubsDays || '[]');
+    if (Array.isArray(parsedWarriorCubs)) parsedWarriorCubs.forEach((entry) => { if (entry && entry.date && entry.focus) warriorCubsDays.set(entry.date, entry.focus); });
   } catch {}
   const days = root.querySelector('[data-calendar-days]');
   const mobileDays = root.querySelector('[data-calendar-mobile-days]');
@@ -37,7 +37,7 @@
     if (text !== undefined) element.textContent = text;
     return element;
   };
-  const name = (item) => item.label || item.publicLabel || (item.format === 'Bootcamp' ? 'Alley Bootcamp' : `${item.audience === 'Youth/Teen' ? 'Kids and teens' : item.audience} ${item.format}`);
+  const name = (item) => item.label || item.publicLabel || (item.format === 'Bootcamp' ? 'Alley Bootcamp' : `${item.audience === 'Youth/Teen' ? 'Warrior Wildcats' : item.audience} ${item.format}`);
   const kind = (item) => item.format === 'Bootcamp' ? 'bootcamp' : item.audience === 'Women' ? 'women' : item.publicLabel === 'White Belt Foundations' ? 'foundations' : item.audience === 'Youth/Teen' ? 'youth' : item.audience ? 'adult' : 'special';
   const classHref = (item) => item.programUrl || (item.format === 'Bootcamp' ? '/alley-bootcamp/' : item.audience === 'Women' ? '/womens-jiu-jitsu-tannersville.html' : item.audience === 'Youth/Teen' ? '' : item.audience === 'Adult' ? '/bjj-classes/adults-tannersville-ny/' : '');
   const className = (item, className = 'ss-calendar-class-link') => {
@@ -87,14 +87,14 @@
     });
     const janDate = key.startsWith('2027-01-') ? format(date, { month: 'short', day: 'numeric' }) : undefined;
     const introFocus = janDate ? introDays.get(janDate) : undefined;
-    const littleMatsFocus = janDate ? littleMatsDays.get(janDate) : undefined;
-    if (!introFocus && !littleMatsFocus) return slots;
+    const warriorCubsFocus = janDate ? warriorCubsDays.get(janDate) : undefined;
+    if (!introFocus && !warriorCubsFocus) return slots;
     return slots.map((slot) => {
       if (introFocus && slot.audience === 'Adult' && slot.format !== 'Bootcamp') {
         return { ...slot, focus: introFocus, publicLabel: 'Intro to BJJ', programUrl: '/white-belt-foundations/#intro-january-title', time: '6:00 PM', endTime: '7:00 PM' };
       }
-      if (littleMatsFocus && slot.audience === 'Youth/Teen') {
-        return { ...slot, focus: littleMatsFocus, programUrl: '/bjj-classes/kids-tannersville-ny/#little-mats-title' };
+      if (warriorCubsFocus && slot.audience === 'Youth/Teen') {
+        return { ...slot, focus: warriorCubsFocus, programUrl: '/bjj-classes/kids-tannersville-ny/#warrior-cubs-title' };
       }
       return slot;
     });
