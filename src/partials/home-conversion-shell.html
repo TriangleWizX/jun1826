@@ -189,36 +189,7 @@
     </div>
 
     <div class="ss-home-conversion__reviews" id="home-student-reviews" aria-labelledby="home-reviews-heading">
-      <div class="ss-home-reviews-card">
-        <div class="ss-reviews-header">
-
-          <h2 id="home-reviews-heading">Stories from students and parents</h2>
-        </div>
-
-        <div class="ss-home-reviews-list" data-reviews-list>
-          <article class="ss-review-item">
-            <p class="ss-stars" aria-hidden="true">{{ reviewStars() }}</p>
-            <blockquote class="ss-review-quote">“My 8yr old loves the classes. His focus at home and school has improved since starting.”</blockquote>
-            <cite class="ss-review-author">Caroline Cosgrove <span class="text-muted">(Parent)</span></cite>
-          </article>
-
-          <article class="ss-review-item">
-            <p class="ss-stars" aria-hidden="true">{{ reviewStars() }}</p>
-            <blockquote class="ss-review-quote">“I have 2 kids in the class twice a week. They entered the class with no experience and now look forward to going after school.”</blockquote>
-            <cite class="ss-review-author">Jared Goodrich <span class="text-muted">(Parent)</span></cite>
-          </article>
-        </div>
-
-        <div class="ss-reviews-actions">
-          <a class="btn btn-outline-primary ss-btn ss-btn--secondary w-100" href="https://www.google.com/maps/place/Sensei+Sandy+BJJ/@42.1954787,-74.13495,17z/data=!4m8!3m7!1s0x89ddad923f824fc1:0x7b2f25b6317b39f3!8m2!3d42.1954787!4d-74.1323751!9m1!1b1!16s%2Fg%2F11x7v2n404?entry=ttu" target="_blank" rel="noopener" data-analytics-event="google_reviews_clicked" data-cta-label="Read all Google reviews" data-cta-location="reviews_column">
-            <span>Read all Google reviews</span>
-          </a>
-          <a class="btn btn-primary ss-btn w-100" data-hero-primary-cta href="#home-first-visit-builder" data-analytics-event="first_visit_cta_clicked" data-cta-label="Reserve Your Free First Visit" data-cta-location="reviews_column">
-            <span>Reserve Your Free First Visit</span>
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </a>
-        </div>
-      </div>
+      {% include "components/reviews-village.html" %}
     </div>
   </div>
 
@@ -317,67 +288,6 @@
     }
   };
 
-  const reviewsByAudience = {
-    child: [
-      {
-        quote: "My 8yr old loves the classes. His focus at home and school has improved since starting.",
-        author: "Caroline Cosgrove",
-        role: "Parent"
-      },
-      {
-        quote: "I have 2 kids in the class twice a week. They entered the class with no experience and now look forward to going after school.",
-        author: "Jared Goodrich",
-        role: "Parent"
-      }
-    ],
-    teen: [
-      {
-        quote: "I have 2 kids in the class twice a week. They entered the class with no experience and now look forward to going after school.",
-        author: "Jared Goodrich",
-        role: "Parent"
-      },
-      {
-        quote: "I've rarely encountered an instructor as caring, chill, beginner-friendly, optimistic, and skilled at explaining fundamentals as Sensei Sandy.",
-        author: "Douglas Hopson",
-        role: "Adult Student"
-      },
-      {
-        quote: "A welcoming community with no big egos. That's rare in any martial art.",
-        author: "Adam Mastropaolo",
-        role: "Adult Member"
-      }
-    ],
-    adult: [
-      {
-        quote: "I started my BJJ career late in life at 43, but what I have learned from him has not only helped my body but my mind.",
-        author: "Richard Scarponi",
-        role: "Adult Member"
-      },
-      {
-        quote: "As a smaller grappler, I felt safe and welcomed from day one.",
-        author: "Kelly Chan",
-        role: "Adult Student"
-      },
-      {
-        quote: "I have been doing BJJ since the 1990s and can't think of a safer, more ethical, or more skilled academy.",
-        author: "Phillip Johansen",
-        role: "Veteran Practitioner"
-      }
-    ],
-    family: [
-      {
-        quote: "I have 2 kids in the class twice a week. They entered the class with no experience and now look forward to going after school.",
-        author: "Jared Goodrich",
-        role: "Parent"
-      },
-      {
-        quote: "My 8yr old loves the classes. His focus at home and school has improved since starting.",
-        author: "Caroline Cosgrove",
-        role: "Parent"
-      }
-    ]
-  };
-
   // Match the homepage handoff to the exact Free First Visit Step 2 radio values.
   // This keeps the destination preselection independent of legacy aliases.
   outcomes.child.laneParam = 'child';
@@ -404,18 +314,6 @@
     if (reversalEl) reversalEl.textContent = data.reversal;
     if (proofEl) {
       proofEl.innerHTML = data.proof.map((p) => `<li><i class="bi bi-shield-check" aria-hidden="true"></i> <span>${p}</span></li>`).join('');
-    }
-
-    const reviewsList = document.querySelector('[data-reviews-list]');
-    const audienceReviews = reviewsByAudience[audience];
-    if (reviewsList && audienceReviews) {
-      reviewsList.innerHTML = audienceReviews.map((r) => `
-        <article class="ss-review-item">
-          <p class="ss-stars" aria-hidden="true">{{ reviewStars() }}</p>
-          <blockquote class="ss-review-quote">“${r.quote}”</blockquote>
-          <cite class="ss-review-author">${r.author} <span class="text-muted">(${r.role})</span></cite>
-        </article>
-      `).join('');
     }
 
     const bookingHref = `/free-bjj-intro-tannersville-ny?lane=${data.laneParam}#booking-flow`;

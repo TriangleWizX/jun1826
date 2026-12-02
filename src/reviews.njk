@@ -1,0 +1,59 @@
+---
+layout: layouts/base.njk
+title: "Reviews of Sensei Sandy BJJ in Tannersville, NY"
+description: "Read Google reviews from parents, students, and guests at Sensei Sandy BJJ in Tannersville, NY."
+canonicalUrl: "https://senseisandy.com/reviews"
+bodyClass: "ss-page"
+extraCss:
+  - "/assets/css/routes/site-18ac9c2704ce.min.css"
+permalink: "/reviews.html"
+---
+{% from "components/review-card.njk" import card, stars, schema %}
+{% set segments = [
+  { id: "parents", link: "Parents", heading: "What parents say" },
+  { id: "adults", link: "Adult students", heading: "What adult students say" },
+  { id: "visitors", link: "Visitors", heading: "What visitors say" }
+] %}
+<main id="main-content" class="ss-main">
+  <div class="container py-5">
+    <header class="mb-5">
+      <h1>{{ title }}</h1>
+      <p class="d-flex align-items-center flex-wrap gap-2 mb-2">
+        {{ stars() }}
+        <strong>{{ reviews.rating }} on Google from {{ reviews.reviewCount }} reviews</strong>
+      </p>
+      <p><a href="{{ reviews.googleReviewsUrl | escape }}" target="_blank" rel="noopener">Read them on Google</a></p>
+      <nav class="d-flex flex-wrap gap-2" aria-label="Review sections">
+        {% for segment in segments %}
+        <a class="btn btn-outline-primary" href="#{{ segment.id }}">{{ segment.link }}</a>
+        {% endfor %}
+      </nav>
+    </header>
+    {% for segment in segments %}
+    <section class="mb-5" aria-labelledby="{{ segment.id }}">
+      <h2 id="{{ segment.id }}">{{ segment.heading }}</h2>
+      <div class="row row-cols-1 row-cols-md-2 g-3">
+        {% for review in reviews.reviews %}
+          {% if review.segment == segment.id %}
+          <div class="col">{{ card(review) }}</div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      <a class="btn btn-primary" href="/free-bjj-intro-tannersville-ny#booking-flow">Reserve Free Intro</a>
+      <a href="{{ reviews.writeReviewUrl | escape }}">Trained with us? Leave a review</a>
+    </div>
+  </div>
+</main>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {% for review in reviews.reviews %}
+      {{ schema(review, "https://senseisandy.com/#business") }}{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>

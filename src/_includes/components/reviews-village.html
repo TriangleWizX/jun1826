@@ -1,0 +1,20 @@
+{% from "components/review-card.njk" import card %}
+<div class="ss-home-reviews-card">
+  <div class="ss-reviews-header">
+    <h2 id="home-reviews-heading">What people notice about the room</h2>
+    <p class="small text-muted mb-0">5.0 Google Rating, 60+ Reviews</p>
+  </div>
+  <div class="ss-home-reviews-list">
+    {% for author in ["Adam Duthie", "Kelly Chan", "Adam Mastropaolo", "Jessie Moriarty", "Roberto Noel-Berman"] %}
+      {% for review in reviews.reviews %}
+        {% if review.author == author %}{{ card(review) }}{% endif %}
+      {% endfor %}
+    {% endfor %}
+  </div>
+  <div class="ss-reviews-actions">
+    <a class="btn btn-outline-primary ss-btn ss-btn--secondary w-100" href="{{ reviews.googleReviewsUrl | escape }}" target="_blank" rel="noopener" data-analytics-event="google_reviews_clicked" data-cta-label="Read all Google reviews" data-cta-location="reviews_column">Read all Google reviews</a>
+    <a class="btn btn-outline-primary ss-btn ss-btn--secondary w-100" href="/reviews">Read all reviews</a>
+    <a class="btn btn-primary ss-btn w-100" data-hero-primary-cta href="#home-first-visit-builder" data-analytics-event="first_visit_cta_clicked" data-cta-label="Reserve Your Free First Visit" data-cta-location="reviews_column">Reserve Your Free First Visit</a>
+    <a href="{{ reviews.writeReviewUrl | escape }}">Leave a review</a>
+  </div>
+</div>
