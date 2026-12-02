@@ -163,20 +163,42 @@
   ]
 }
 </script>
-{% if schemaUrl == "https://senseisandy.com/bjj-faqs" or schemaUrl == "https://senseisandy.com/bjj-faqs.html" %}
+{% set resolvedFaqs = faqItems or (faqs if useGlobalFaqs) %}
+{% if resolvedFaqs and resolvedFaqs.length %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {% for item in faqs %}
+    {% for item in resolvedFaqs %}
     {
       "@type": "Question",
       "name": {{ item.question | json | safe }},
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": {{ (item.summary ~ " " ~ item.answer) | json | safe }}
+        "text": {{ ((item.summary ~ " " ~ item.answer) if item.summary else (item.schemaAnswer or item.answer)) | json | safe }}
       }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}
+{% if howTo and howTo.steps and howTo.steps.length %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": {{ howTo.name | json | safe }},
+  "description": {{ howTo.description | json | safe }},
+  "totalTime": {{ howTo.totalTime | json | safe }},
+  "step": [
+    {% for step in howTo.steps %}
+    {
+      "@type": "HowToStep",
+      "position": {{ loop.index }},
+      "name": {{ step.name | json | safe }},
+      "text": {{ step.text | json | safe }}
     }{% if not loop.last %},{% endif %}
     {% endfor %}
   ]
@@ -193,7 +215,33 @@
 {"@context":"https://schema.org","@type":"BlogPosting","headline":"Catskills Gym Alternative: Beginner Jiu-Jitsu | Tannersville","mainEntityOfPage":"https://senseisandy.com/blog/catskills-gym-alternative-jiu-jitsu","image":["https://senseisandy.com/assets/images/hero.fa67a7.jpg"],"datePublished":"2025-12-01T00:00:00-05:00","dateModified":"2025-12-01T00:00:00-05:00","publisher":{"@id":"https://senseisandy.com/#business"}}
 </script>
 {% endif %}
-{% if schemaUrl == "https://senseisandy.com/free-beginner-jiu-jitsu-intro-kids-teens-tannersville-ny" %}
+{% set pagePath = page.url or "/" %}
+{% if pagePath != "/" and pagePath != "/index.html" %}
+  {% set bcLabel = breadcrumbTitle or (title | replace(" | Sensei Sandy BJJ", "") if title else "Sensei Sandy BJJ") %}
+  {% set bcMidName = "" %}
+  {% set bcMidUrl = "" %}
+  {% if pagePath.startsWith("/bjj-classes/") and pagePath != "/bjj-classes/" %}
+    {% set bcMidName = "Programs" %}
+    {% set bcMidUrl = "https://senseisandy.com/programs" %}
+  {% elif pagePath.startsWith("/near/") and pagePath != "/near/" %}
+    {% set bcMidName = "Nearby Towns" %}
+    {% set bcMidUrl = "https://senseisandy.com/nearby-towns" %}
+  {% elif pagePath.startsWith("/blog/") and pagePath != "/blog/" %}
+    {% set bcMidName = "Blog" %}
+    {% set bcMidUrl = "https://senseisandy.com/blog/" %}
+  {% elif pagePath.startsWith("/bjj-glossary/") and pagePath != "/bjj-glossary/" %}
+    {% set bcMidName = "BJJ Glossary" %}
+    {% set bcMidUrl = "https://senseisandy.com/bjj-glossary/" %}
+  {% elif pagePath.startsWith("/sources/") and pagePath != "/sources/" %}
+    {% set bcMidName = "Sources" %}
+    {% set bcMidUrl = "https://senseisandy.com/sources/" %}
+  {% elif (pagePath.startsWith("/visit/") and pagePath != "/visit/") or (pagePath.startsWith("/free-bjj-intro-tannersville-ny/") and pagePath != "/free-bjj-intro-tannersville-ny/") %}
+    {% set bcMidName = "Visit" %}
+    {% set bcMidUrl = "https://senseisandy.com/visit/" %}
+  {% endif %}
+  {% if schemaUrl == "https://senseisandy.com/free-beginner-jiu-jitsu-intro-kids-teens-tannersville-ny" %}
+    {% set bcLabel = "Free Beginner Jiu-Jitsu Intro Kids & Teens" %}
+  {% endif %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -204,13 +252,25 @@
       "position": 1,
       "name": "Home",
       "item": "https://senseisandy.com/"
-    },
+    }{% if bcMidName %},
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Free Beginner Jiu-Jitsu Intro Kids & Teens",
-      "item": "https://senseisandy.com/free-beginner-jiu-jitsu-intro-kids-teens-tannersville-ny"
-    }
+      "name": {{ bcMidName | json | safe }},
+      "item": {{ bcMidUrl | json | safe }}
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": {{ bcLabel | json | safe }},
+      "item": {{ schemaUrl | json | safe }}
+    }{% else %},
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": {{ bcLabel | json | safe }},
+      "item": {{ schemaUrl | json | safe }}
+    }{% endif %}
   ]
 }
 </script>

@@ -291,30 +291,14 @@ bodyExtra: |
             First visit questions
           </h2>
 <div class="ss-faq-accordion">
-<details class="ss-faq-item" open="">
-<summary>What happens at the visit?</summary>
+{% for item in faqItems %}
+<details class="ss-faq-item"{% if item.open %} open=""{% endif %}>
+<summary>{{ item.question }}</summary>
 <div class="ss-faq-content">
-                {{ freeIntro.publicCopy.visitFaqAnswer }}
+                {{ item.answer }}
               </div>
 </details>
-<details class="ss-faq-item">
-<summary>What do I wear?</summary>
-<div class="ss-faq-content">
-                {{ freeIntro.publicCopy.clothing }}
-              </div>
-</details>
-<details class="ss-faq-item">
-<summary>Do I need to be in shape?</summary>
-<div class="ss-faq-content">
-                Start at your own pace. Tell Sandy if you need a break.
-              </div>
-</details>
-<details class="ss-faq-item">
-<summary>Need to change your visit?</summary>
-<div class="ss-faq-content">
-                Text Sandy to ask about another time.
-              </div>
-</details>
+{% endfor %}
 </div>
 <div class="text-center mt-3">
   <p class="small text-muted mb-0">Have more questions about beginner safety, kids ages, or what to wear? <a href="/bjj-faqs">Browse all Brazilian Jiu-Jitsu FAQs &rarr;</a></p>

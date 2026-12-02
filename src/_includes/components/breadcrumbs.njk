@@ -1,0 +1,23 @@
+{% set bcPath = page.url or "/" %}
+{% set bcPageLabel = breadcrumbTitle or (title | replace(" | Sensei Sandy BJJ", "") if title else "") %}
+{% set bcSectionName = "" %}
+{% set bcSectionUrl = "" %}
+{% if bcPath.startsWith("/bjj-classes/") and bcPath != "/bjj-classes/" %}
+  {% set bcSectionName = "Programs" %}
+  {% set bcSectionUrl = "/programs" %}
+{% elif bcPath.startsWith("/near/") and bcPath != "/near/" %}
+  {% set bcSectionName = "Nearby Towns" %}
+  {% set bcSectionUrl = "/nearby-towns" %}
+{% elif bcPath.startsWith("/blog/") and bcPath != "/blog/" %}
+  {% set bcSectionName = "Blog" %}
+  {% set bcSectionUrl = "/blog/" %}
+{% endif %}
+{% if bcPageLabel and bcSectionName %}
+<nav class="container pt-3 pb-1 small text-muted ss-visible-breadcrumbs" aria-label="Breadcrumb">
+  <ol class="breadcrumb mb-0">
+    <li class="breadcrumb-item"><a href="/">Home</a></li>
+    <li class="breadcrumb-item"><a href="{{ bcSectionUrl }}">{{ bcSectionName }}</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ bcPageLabel }}</li>
+  </ol>
+</nav>
+{% endif %}

@@ -233,6 +233,43 @@ describe('Link & Route Suite', () => {
 // 3. Contract & Governance Suite
 // ==========================================
 describe('Contract & Governance Suite', () => {
+  it('FAQ pages emit FAQPage schema and non-home public pages emit BreadcrumbList schema (WS-58)', () => {
+    const faqFailures = [];
+    const breadcrumbFailures = [];
+    const FAQ_MARKER_RE = /class="[^"]*(?:ss-faq-section|ss-faq-item|\bfaq-item\b)[^"]*"/;
+    const FAQ_SCHEMA_RE = /"@type"\s*:\s*"FAQPage"/;
+    const BREADCRUMB_SCHEMA_RE = /"@type"\s*:\s*"BreadcrumbList"/;
+
+    for (const [relPath, page] of pageCache.entries()) {
+      if (!page.isFullDoc) continue;
+      if (
+        relPath === '404.html' ||
+        (relPath === 'schedule.html' && pageCache.has('schedule/index.html')) ||
+        relPath.startsWith('_archive/') ||
+        relPath.startsWith('_drafts/') ||
+        relPath.startsWith('_includes/') ||
+        relPath.startsWith('partials/') ||
+        relPath.startsWith('assets/') ||
+        relPath.startsWith('snippets/') ||
+        relPath.startsWith('413/') ||
+        /http-equiv=["']refresh["']/i.test(page.content)
+      ) {
+        continue;
+      }
+
+      if (FAQ_MARKER_RE.test(page.content) && !FAQ_SCHEMA_RE.test(page.content)) {
+        faqFailures.push(`${relPath}: has FAQ section marker without "@type": "FAQPage"`);
+      }
+
+      if (relPath !== 'index.html' && page.content.includes('https://senseisandy.com/#business') && !BREADCRUMB_SCHEMA_RE.test(page.content)) {
+        breadcrumbFailures.push(`${relPath}: missing "@type": "BreadcrumbList"`);
+      }
+    }
+
+    assert.equal(faqFailures.length, 0, `FAQPage schema gaps:\n${faqFailures.join('\n')}`);
+    assert.equal(breadcrumbFailures.length, 0, `BreadcrumbList schema gaps:\n${breadcrumbFailures.join('\n')}`);
+  });
+
   it('canonical schedule defines 11 BJJ classes and validates approved bootcamp entries', async () => {
     const scheduleData = JSON.parse(await fs.readFile(path.join(ROOT, 'src/_data/schedule.json'), 'utf8'));
     const active = scheduleData.groupClasses.filter((item) => item.active);
