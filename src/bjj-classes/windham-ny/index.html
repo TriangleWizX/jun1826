@@ -156,25 +156,12 @@ permalink: "/bjj-classes/windham-ny/index.html"
       <span class="ss-eyebrow">Common Questions · Windham &amp; Tannersville</span>
       <h2 id="windham-faq-title">Questions and Answers Near Windham</h2>
       <div class="row g-4 mt-2">
+        {% for item in faqItems %}
         <article class="col-md-6">
-          <h3 class="h5">Where is the studio from Windham?</h3>
-          <p class="text-muted">The studio is located at 6045 Main Street in Tannersville, NY. Take Route 296 south to Route 23A. The 11-mile drive takes 14 minutes. <a href="/bjj-tannersville-ny-directions">See route and parking details.</a></p>
+          <h3 class="h5">{{ item.question }}</h3>
+          <p class="text-muted">{% if item.answerHtml %}{{ item.answerHtml | safe }}{% else %}{{ item.answer }}{% endif %}</p>
         </article>
-        <article class="col-md-6">
-          <h3 class="h5">Can weekend visitors drop in from Windham Mountain Club?</h3>
-          <p class="text-muted">Yes. Second-home owners and weekend skiers visiting Windham can maintain their training routine. We welcome visiting practitioners for cooperative, coached sessions. <a href="/schedule">Check the schedule</a> or text Sandy before you visit.</p>
-        </article>
-        <article class="col-md-6">
-          <h3 class="h5">Which class is best for new students from Windham?</h3>
-          <p class="text-muted">Adults can begin in the Beginner Lane, featuring slow partner drills and guided safety. Families with kids and teens can explore dedicated youth programs. <a href="/bjj-classes/beginner-lane">Explore the Beginner Lane.</a></p>
-        </article>
-        <article class="col-md-6">
-          <h3 class="h5">How do family classes work for Windham residents?</h3>
-          <p class="text-muted">Parents and youth can train under one roof. Kids build body control and balance while parents improve core strength. <a href="/bjj-classes/family-martial-arts-catskills">Read about family martial arts.</a></p>
-        </article>
-      </div>
-      <div class="mt-4 text-center">
-        <a class="btn-link-pill" href="/bjj-faqs">Explore All Questions &amp; Answers &rarr;</a>
+        {% endfor %}
       </div>
     </div>
   </section>

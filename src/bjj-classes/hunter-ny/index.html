@@ -156,25 +156,12 @@ permalink: "/bjj-classes/hunter-ny/index.html"
       <span class="ss-eyebrow">Common Questions · Hunter &amp; Tannersville</span>
       <h2 id="hunter-faq-title">Questions and Answers Near Hunter</h2>
       <div class="row g-4 mt-2">
+        {% for item in faqItems %}
         <article class="col-md-6">
-          <h3 class="h5">Where can I take Brazilian Jiu-Jitsu classes near Hunter?</h3>
-          <p class="text-muted">You can train at Sensei Sandy BJJ at 6045 Main Street in Tannersville, NY. The studio is two miles east of Hunter Mountain, a four-minute drive on Route 23A, with convenient parking. <a href="/bjj-tannersville-ny-directions">See route and parking details.</a></p>
+          <h3 class="h5">{{ item.question }}</h3>
+          <p class="text-muted">{% if item.answerHtml %}{{ item.answerHtml | safe }}{% else %}{{ item.answer }}{% endif %}</p>
         </article>
-        <article class="col-md-6">
-          <h3 class="h5">How does BJJ help skiers and snowboarders?</h3>
-          <p class="text-muted">BJJ builds rotational balance, leg endurance, and safe breakfalls. Snow athletes learn how to roll with impact and protect their joints on steep Catskills trails. <a href="/bjj-classes/beginner-lane">Explore the Beginner Lane.</a></p>
-        </article>
-        <article class="col-md-6">
-          <h3 class="h5">How do youth classes fit the Hunter-Tannersville school day?</h3>
-          <p class="text-muted">Our youth class times align with dismissal across the Hunter-Tannersville Central School District. Parents enjoy a direct four-minute trip from school pickup to the mats. <a href="/bjj-classes/family-martial-arts-catskills">See family class options.</a></p>
-        </article>
-        <article class="col-md-6">
-          <h3 class="h5">How do beginners start training?</h3>
-          <p class="text-muted">Every new student begins with a studio tour and safety walkthrough. All drills feature cooperative, coached movement with attentive partners, so you set your own pace from day one. <a href="/free-bjj-intro-tannersville-ny">Read what happens at your visit.</a></p>
-        </article>
-      </div>
-      <div class="mt-4 text-center">
-        <a class="btn-link-pill" href="/bjj-faqs">Explore All Questions &amp; Answers &rarr;</a>
+        {% endfor %}
       </div>
     </div>
   </section>
