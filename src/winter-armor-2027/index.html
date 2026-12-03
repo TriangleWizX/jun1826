@@ -1,55 +1,63 @@
 ---
 layout: layouts/base.njk
 title: "Winter Armor 2027 | Sensei Sandy BJJ"
-description: "Winter Armor 2027 academy gear in Tannersville. See the kits, sizes, colors, order dates, and studio pickup plan."
+description: "Winter Armor 2027 academy gear in Tannersville. See Cyber Monday prices, gear sizes, and ways to pick up or ship your order."
 canonicalUrl: "https://senseisandy.com/winter-armor-2027"
 bodyClass: "page-winter-armor"
 extraCss:
   - "/assets/css/pages/winter-armor-2027.css"
 permalink: "/winter-armor-2027/index.html"
-headExtra: |
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Winter Armor 2027 Academy Gear",
-    "description": "Winter Armor 2027 academy gear in Tannersville, NY. Ranked rashguards, shorts, and kits for youth and adults.",
-    "url": "https://senseisandy.com/winter-armor-2027",
-    "brand": {
-      "@type": "Brand",
-      "name": "Sensei Sandy BJJ"
-    },
-    "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "USD",
-      "lowPrice": "22",
-      "highPrice": "90",
-      "offerCount": "6",
-      "availability": "https://schema.org/InStock",
-      "url": "https://senseisandy.com/winter-armor-2027"
+eleventyComputed:
+  headExtra: |
+    {% set products = winterArmor.items.concat(winterArmor.kits) | sort(attribute="price") %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Winter Armor 2027 Academy Gear",
+      "description": "Winter Armor 2027 academy gear in Tannersville, NY. Ranked rashguards, shorts, and kits for youth and adults.",
+      "url": "https://senseisandy.com/winter-armor-2027",
+      "brand": {
+        "@type": "Brand",
+        "name": "Sensei Sandy BJJ"
+      },
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "USD",
+        "lowPrice": {{ (products | first).price }},
+        "highPrice": {{ (products | last).price }},
+        "offerCount": {{ products.length }},
+        "url": "https://senseisandy.com/winter-armor-2027"
+      }
     }
-  }
-  </script>
+    </script>
 ---
-<main id="main-content" class="wa-page" data-open="{{ winterArmor.openDate }}" data-closed="{{ winterArmor.closedDate }}">
-  <div class="wa-banner" role="status">Winter Armor 2027. Order window closes Monday, November 23.</div>
+{% set sale = winterArmor.cyberMonday %}
+{% set tannersville = sale.tiers[0] %}
+{% set kingston = sale.tiers[1] %}
+{% set guest = sale.tiers[2] %}
+{% set heroPhoto = winterArmor.kits[0].image %}
+<main id="main-content" class="wa-page" data-open="{{ sale.openDate }}" data-close="{{ sale.closeDate }}">
+  <div class="wa-banner" role="status" data-live hidden>Cyber Monday. Winter Armor 2027 is open again. Closes Sunday, December 6.</div>
   <section class="wa-hero" aria-labelledby="wa-title">
     <div class="wa-hero-copy">
-    <p class="wa-kicker">Sensei Sandy BJJ · Tannersville, NY</p>
-    <h1 id="wa-title">Winter Armor 2027.</h1>
-    <p class="wa-lead">Built for the mats. Warm for the mountain.</p>
-    <p>Academy gear printed in Kingston, NY. Pick up at the studio in December.</p>
-    <p class="wa-state" data-before>Orders open Monday, November 16.</p>
-    <p class="wa-state" data-live hidden>Order by Monday, November 23.</p>
-    <p class="wa-state" data-after hidden>This drop has closed. Join the next drop list.</p>
-    <a class="wa-button" href="#wa-order" data-order-link hidden>Build My Pre-Order</a>
-    <a class="wa-button" href="#wa-list" data-list-link hidden>Join Next Drop List</a>
+      <p class="wa-kicker">Sensei Sandy BJJ · Tannersville, NY</p>
+      <h1 id="wa-title">Winter Armor 2027.</h1>
+      <p class="wa-lead">Built for the mats. Warm for the mountain.</p>
+      <p data-live hidden>Cyber Monday week. Open through December 6, then the vault closes.</p>
+      <p>Our print shop is in Kingston, NY.</p>
+      <p class="wa-state" data-before hidden>Orders open Friday, November 27.</p>
+      <p class="wa-state" data-live hidden>Printing starts Dec 7. Sandy texts you when your gear is ready.</p>
+      <p class="wa-state" data-after hidden>This drop has closed. Join the next drop list.</p>
+      <a class="wa-button" href="#wa-order" data-order-link hidden>Build My Pre-Order</a>
+      <a class="wa-button" href="#wa-list" data-list-link hidden>Join Next Drop List</a>
     </div>
     <figure class="wa-hero-media">
-      <picture>
-        <source type="image/webp" srcset="/assets/images/winter-armor-2027-poster-final.webp">
-        <img src="/assets/images/winter-armor-2027-poster-final.png" alt="Winter Armor 2027 poster showing rank-color no-gi sets and front and back views of the Stay Spicy hoodie and academy tee." width="498" height="664" decoding="async" fetchpriority="high">
+      <picture data-live hidden>
+        <source type="image/webp" srcset="/assets/images/winter-armor-2027-poster-final.webp?v={{ sale.openDate }}">
+        <img src="/assets/images/winter-armor-2027-poster-final.png" alt="Winter Armor Cyber Monday poster with the white academy rashguard and shorts." width="1080" height="1350" loading="lazy" decoding="async">
       </picture>
+      <img src="{{ heroPhoto.src }}" alt="{{ heroPhoto.alt }}" width="{{ heroPhoto.width }}" height="{{ heroPhoto.height }}" decoding="async" fetchpriority="high">
     </figure>
   </section>
 
@@ -63,21 +71,55 @@ headExtra: |
   <section class="wa-section wa-section--items" aria-labelledby="wa-items">
     <div class="wa-section-head"><p class="wa-eyebrow">Make it yours</p><h2 id="wa-items">Shop each piece</h2><p>Pick one piece or build a full set.</p></div>
     <div class="wa-grid wa-grid--items">{% for item in winterArmor.items %}<article class="wa-card wa-card--item">
-      {% if item.images %}<div class="wa-card-media {% if item.images.length > 1 %}wa-card-media--pair{% else %}wa-card-media--single{% endif %}">{% for photo in item.images %}<figure class="wa-product-photo"><img src="{{ photo.src }}" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy" decoding="async"><figcaption>{{ photo.label }}</figcaption></figure>{% endfor %}</div>{% endif %}
+      {% if item.images %}<div class="wa-card-media {% if item.images.length > 1 %}wa-card-media--pair{% else %}wa-card-media--single{% endif %}">{% for photo in item.images %}<figure class="wa-product-photo"><img src="{{ photo.src }}" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy" decoding="async">{% if photo.label %}<figcaption>{{ photo.label }}</figcaption>{% endif %}</figure>{% endfor %}</div>{% endif %}
       <div class="wa-card-copy"><div class="wa-item-heading"><h3>{{ item.name }}</h3><p class="wa-price">${{ item.price }}</p></div><p>{{ item.colors }} · {{ winterArmor.youthSizes }} · {{ winterArmor.adultSizes }}</p>
+      <p data-live hidden>Tannersville students <strong>{{ (item.price * (1 - tannersville.discount)) | usd }}</strong><br>
+        Ascension Kingston students <strong>{{ (item.price * (1 - kingston.discount)) | usd }}</strong></p>
       {% if item.backPrint %}<p class="wa-choice">Back print: {{ winterArmor.backPrintChoices | join(' or ') }}.</p>{% endif %}</div>
     </article>{% endfor %}</div>
     <div class="wa-help-grid"><div><h3>Pick your rank color</h3><p>Youth: {{ winterArmor.youthColors | join(', ') }}.</p><p>Adults: {{ winterArmor.adultColors | join(', ') }}.</p><p>Pink is an extra color choice apart from rank.</p></div><div><h3>Get the fit right</h3><p>Both the hoodie and tee share the same front and back style. Pick STAY SPICY or a plain back.</p><p>Need help with size? <a href="sms:+19177368649?body=Hi%20Sandy%2C%20can%20you%20help%20me%20pick%20a%20Winter%20Armor%20size%3F">Text Sandy before you order.</a></p></div></div>
   </section>
-  <section class="wa-section wa-section--steps" aria-labelledby="wa-steps"><div class="wa-section-head"><p class="wa-eyebrow">Your next step</p><h2 id="wa-steps">How to order</h2><p>A short text starts your order.</p></div>
-    <ol class="wa-steps"><li>Pick your item or kit.</li><li>Pick a size, color, amount, and back print for a hoodie or tee.</li><li>Text Sandy your list and prepay by November 23.</li><li>Paid orders go to print. Your sizes lock when you pay.</li><li>Pick up at the studio December 7–21, 2026.</li></ol>
-    <p>We print only paid orders. Pickup is about two to four weeks after the drop closes.</p>
+  <section class="wa-section" aria-labelledby="wa-tiers" data-live hidden>
+    <div class="wa-section-head"><h2 id="wa-tiers">Who gets what</h2></div>
+    <div class="wa-help-grid">
+      <div>
+        <h3>Sensei Sandy BJJ students</h3>
+        <p>Train with us in Tannersville? Get {{ (tannersville.discount * 100) }}% off each single item. Pick up at the studio.</p>
+      </div>
+      <div>
+        <h3>Ascension BJJ Kingston students</h3>
+        <p>Train at Ascension? Get {{ (kingston.discount * 100) }}% off each single item. <a href="sms:+19177368649">Text Sandy</a> to claim it.</p>
+        <p>Plan to get your gear from Sandy at a 7:30 AM class. Set up pickup by text.</p>
+      </div>
+      <div>
+        <h3>All other shoppers</h3>
+        <p>Pay list price. Get free delivery on orders of {{ guest.freeDeliveryThreshold | usd }} or more. You can pick up at the studio, too.</p>
+      </div>
+    </div>
+    <p>Kits stay at {{ winterArmor.kits[0].price | usd }} and {{ winterArmor.kits[1].price | usd }}. Pick one tier per order.</p>
+    <h3>Get a free mini private</h3>
+    <p>Buy all four singles in one order. Pick a hoodie, tee, rashguard, and shorts. Get a free 30-minute mini private with Sandy.</p>
+    <p>Book your session within 30 days of your order. Sandy will invite you to join a term at the end.</p>
   </section>
-  <section class="wa-section wa-section--order wa-order" id="wa-order" aria-labelledby="wa-order-title" hidden><h2 id="wa-order-title">Build My Pre-Order</h2>
-    <p>Text Sandy your item, size, color, amount, and back print choice for a hoodie or tee. Sandy will help you finish your order.</p>
-    <a class="wa-button" href="sms:+19177368649?body=Hi%20Sandy%2C%20my%20Winter%20Armor%20pre-order%3A%0AItem%3A%20%0ASize%3A%20%0AColor%3A%20%0AQuantity%3A%20%0ABack%20print%20(STAY%20SPICY%20or%20plain)%3A%20" data-order-link hidden>Text My Pre-Order</a>
-    <p>Order window closes Monday, November 23. Pick up at the studio December 7–21.</p>
+
+  <section class="wa-section wa-section--steps" aria-labelledby="wa-steps" data-live hidden>
+    <div class="wa-section-head"><h2 id="wa-steps">How to order</h2><p>A short text starts your order.</p></div>
+    <ol class="wa-steps">
+      <li>Pick your gear. Add the size, color, and count. For a tee or hoodie, pick the back print.</li>
+      <li>Tell Sandy where you train or say you shop as a guest.</li>
+      <li>Pay by Sunday, December 6. Your sizes lock when you pay.</li>
+      <li>We print each paid order.</li>
+      <li>Set up pickup or shipping by text. Pick up at the studio or at Ascension if you train there. Guest orders of {{ guest.freeDeliveryThreshold | usd }} or more ship free.</li>
+    </ol>
   </section>
+
+  <section class="wa-section wa-section--order wa-order" id="wa-order" aria-labelledby="wa-order-title" hidden>
+    <h2 id="wa-order-title">Build My Pre-Order</h2>
+    <p>Tap to start a text. Fill in your picks and send it to Sandy.</p>
+    <a class="wa-button" href="sms:+19177368649?body=Hi%20Sandy%2C%20my%20Winter%20Armor%20order%3A%0AI%20train%20at%3A%20%5BSensei%20Sandy%20BJJ%20%2F%20Ascension%20Kingston%20%2F%20not%20a%20student%5D%0AItem%3A%20%0ASize%3A%20%0AColor%3A%20%0AQuantity%3A%20%0ABack%20print%20%28STAY%20SPICY%20or%20plain%29%3A%20%0AShip%20to%3A%20%5Baddress%5D%20%2F%20Pick%20up%20at%3A%20%5Bstudio%20%2F%20Ascension%5D">Text My Pre-Order</a>
+    <p>Closes Sunday, December 6. Printing starts Dec 7. Sandy texts you when your gear is ready.</p>
+  </section>
+
   <section class="wa-section wa-section--order" id="wa-list" aria-labelledby="wa-list-title"><h2 id="wa-list-title">Join Next Drop List</h2>
     <p>Sandy will text you when the next academy gear run opens.</p>
     <form action="https://formspree.io/f/myzpdvay" method="POST" class="wa-form">
@@ -89,8 +131,214 @@ headExtra: |
       <div class="ss-form-trust small text-muted mt-2"><p class="mb-1">Your details stay private. Sandy texts you back himself.</p><p class="mb-0">By sending this form, you agree to get texts from Sensei Sandy BJJ about your visit. Reply STOP to end texts. Message and data rates may apply.</p></div>
     </form>
   </section>
-  <section class="wa-section wa-section--faq" aria-labelledby="wa-faq"><div class="wa-section-head"><p class="wa-eyebrow">Good to know</p><h2 id="wa-faq">Your questions</h2></div>
-    <div class="wa-faq"><h3>When can I order?</h3><p>November 16–23, 2026.</p><h3>When can I pick up?</h3><p>At the studio December 7–21, 2026.</p><h3>Where is it made?</h3><p>Our Kingston, NY print shop makes this gear.</p><h3>How do I pick a size?</h3><p>Text Sandy before you pay. Your size locks when you pay.</p><h3>Can I get a rank color?</h3><p>Yes. Youth and adult rank colors are listed above. Pink is an extra choice.</p><h3>How do I pay?</h3><p>Text Sandy your list. Sandy will tell you how to prepay by November 23.</p></div>
+  <section class="wa-section wa-section--kits" id="grappler-gift-list" aria-labelledby="wa-gift-list-title">
+    <div class="wa-section-head">
+      <h2 id="wa-gift-list-title">Sensei Sandy&#x27;s Grappler Gift List</h2>
+      <p>These are the things I use and tell my students to get. Each one helps you train, recover, and feel good on the mats. Pick one for your grappler, or pick one for you.</p>
+    </div>
+    <section class="mb-4" aria-labelledby="wa-gifts-train">
+      <h3 id="wa-gifts-train">Train</h3>
+      <div class="wa-grid wa-grid--items">
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/01-sisu-max.webp" alt="SISU Max Mouthguard" width="800" height="698" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">SISU Max Mouthguard</h4>
+          <p class="mb-3">This thin mouthguard molds to your teeth for a fit made just for you. You can breathe, talk, and drink water while you roll.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B0ek1CehH" rel="sponsored" aria-label="See it on Amazon: SISU Max Mouthguard">See it on Amazon</a>
+        </article>
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/02-gymboss.webp" alt="Gymboss Interval Timer and Stopwatch" width="1200" height="1200" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">Gymboss Interval Timer and Stopwatch</h4>
+          <p class="mb-3">Set your rounds and rest times, then just train. The beep tells you when to go and when to rest, so your phone can stay in your bag.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B0iuZ9uvD" rel="sponsored" aria-label="See it on Amazon: Gymboss Interval Timer and Stopwatch">See it on Amazon</a>
+        </article>
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/03-cliff-keen.webp" alt="Cliff Keen Tornado Wrestling Headgear" width="1200" height="1200" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">Cliff Keen Tornado Wrestling Headgear</h4>
+          <p class="mb-3">These ear guards help keep your ears safe and smooth while you train. You can still hear your coach loud and clear.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B072XeUkP" rel="sponsored" aria-label="See it on Amazon: Cliff Keen Tornado Wrestling Headgear">See it on Amazon</a>
+        </article>
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/04-neenca.jpg" alt="NEENCA Professional Knee Brace" width="768" height="1453" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">NEENCA Professional Knee Brace</h4>
+          <p class="mb-3">A soft knee sleeve that hugs your knee and helps you feel steady on the mats.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B0cgiS0BD" rel="sponsored" aria-label="See it on Amazon: NEENCA Professional Knee Brace">See it on Amazon</a>
+        </article>
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/05-tripod-71in.webp" alt="71” Phone Tripod &amp; Selfie Stick" width="1160" height="1500" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">71” Phone Tripod &amp; Selfie Stick</h4>
+          <p class="mb-3">Film your rolls and watch your game grow.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B0gFhkQKz" rel="sponsored" aria-label="See it on Amazon: 71” Phone Tripod &amp; Selfie Stick">See it on Amazon</a>
+        </article>
+      </div>
+    </section>
+    <section class="mb-4" aria-labelledby="wa-gifts-recover">
+      <h3 id="wa-gifts-recover">Recover</h3>
+      <div class="wa-grid wa-grid--items">
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/06-floss-bands.jpg" alt="WOD Nation Muscle Floss Bands" width="500" height="500" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">WOD Nation Muscle Floss Bands</h4>
+          <p class="mb-3">Wrap a stiff joint, move it for two minutes, and feel it loosen up. It fits in your bag and goes anywhere you train.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B0eabXJq4" rel="sponsored" aria-label="See it on Amazon: WOD Nation Muscle Floss Bands">See it on Amazon</a>
+        </article>
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/07-flexbar.webp" alt="THERABAND FlexBar" width="400" height="400" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">THERABAND FlexBar</h4>
+          <p class="mb-3">Twist it, bend it, build strong hands and arms. Strong grips win rounds.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B0bcPqGTj" rel="sponsored" aria-label="See it on Amazon: THERABAND FlexBar">See it on Amazon</a>
+        </article>
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/08-toe-spacers.jpg" alt="Mind Bodhi Toe Separators" width="2560" height="2560" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">Mind Bodhi Toe Separators</h4>
+          <p class="mb-3">Strong feet start with toes that can spread. Wear these at home and let your feet stretch out after class.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B099qBqgT" rel="sponsored" aria-label="See it on Amazon: Mind Bodhi Toe Separators">See it on Amazon</a>
+        </article>
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/09-theraworx.png" alt="Theraworx Relief for Muscle Cramps Roll-On" width="841" height="1024" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">Theraworx Relief for Muscle Cramps Roll-On</h4>
+          <p class="mb-3">Roll it on tight, crampy muscles and let it dry. Your hands stay clean, and you stay ready for the next round.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B06bVk4fT" rel="sponsored" aria-label="See it on Amazon: Theraworx Relief for Muscle Cramps Roll-On">See it on Amazon</a>
+        </article>
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/10-cerave.webp" alt="CeraVe Healing Ointment" width="1500" height="1500" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">CeraVe Healing Ointment</h4>
+          <p class="mb-3">Put a thin layer on dry, rough skin after training. It helps your skin stay soft, smooth, and ready for the next class.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B0gsJ0i18" rel="sponsored" aria-label="See it on Amazon: CeraVe Healing Ointment">See it on Amazon</a>
+        </article>
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/21-neosporin.png" alt="Neosporin Original Triple Antibiotic Ointment" width="600" height="600" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">Neosporin Original Triple Antibiotic Ointment</h4>
+          <p class="mb-3">A small dab on small cuts and scrapes after class helps keep skin clean while it heals.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B015YVPGT" rel="sponsored" aria-label="See it on Amazon: Neosporin Original Triple Antibiotic Ointment">See it on Amazon</a>
+        </article>
+      </div>
+    </section>
+    <section class="mb-4" aria-labelledby="wa-gifts-clean">
+      <h3 id="wa-gifts-clean">Clean</h3>
+      <div class="wa-grid wa-grid--items">
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/11-dr-bronners.webp" alt="Dr. Bronner&#x27;s Tea Tree Pure-Castile Liquid Soap" width="800" height="800" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">Dr. Bronner&#x27;s Tea Tree Pure-Castile Liquid Soap</h4>
+          <p class="mb-3">Wash off the mats and feel clean and fresh after class.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B05WGgbda" rel="sponsored" aria-label="See it on Amazon: Dr. Bronner&#x27;s Tea Tree Pure-Castile Liquid Soap">See it on Amazon</a>
+        </article>
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/12-tea-tree-oil.jpg" alt="Tea Tree Therapy 100% Pure Australian Tea Tree Oil" width="298" height="760" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">Tea Tree Therapy 100% Pure Australian Tea Tree Oil</h4>
+          <p class="mb-3">A drop or two keeps feet and skin fresh after hard rounds. One small bottle lasts a long time.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B04vnNbeS" rel="sponsored" aria-label="See it on Amazon: Tea Tree Therapy 100% Pure Australian Tea Tree Oil">See it on Amazon</a>
+        </article>
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/13-ecopouf.jpg" alt="EcoTools EcoPouf 3 Pack Bath Sponge Set" width="1000" height="1000" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">EcoTools EcoPouf 3 Pack Bath Sponge Set</h4>
+          <p class="mb-3">Scrub the sweat and mat grime off your skin after class so you stay fresh and ready for the next roll.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B0bxUGzOm" rel="sponsored" aria-label="See it on Amazon: EcoTools EcoPouf 3 Pack Bath Sponge Set">See it on Amazon</a>
+        </article>
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/14-shower-shoes.jpg" alt="shevalues Quick Drying Shower Shoes" width="1600" height="1600" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">shevalues Quick Drying Shower Shoes</h4>
+          <p class="mb-3">Keep your feet clean and safe in the shower after training.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B07N5RdDe" rel="sponsored" aria-label="See it on Amazon: shevalues Quick Drying Shower Shoes">See it on Amazon</a>
+        </article>
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/15-wise-owl-towel.jpg" alt="Wise Owl Outfitters Microfiber Camping Towel" width="800" height="731" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">Wise Owl Outfitters Microfiber Camping Towel</h4>
+          <p class="mb-3">A soft towel that dries fast and fits in your gym bag, so you can shower and head home fresh.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B09pohfqw" rel="sponsored" aria-label="See it on Amazon: Wise Owl Outfitters Microfiber Camping Towel">See it on Amazon</a>
+        </article>
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/16-tide.jpg" alt="Tide Free &amp; Gentle Liquid Laundry Detergent" width="964" height="1280" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">Tide Free &amp; Gentle Liquid Laundry Detergent</h4>
+          <p class="mb-3">Clean gear, soft on skin, ready for your next class.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B0amueFof" rel="sponsored" aria-label="See it on Amazon: Tide Free &amp; Gentle Liquid Laundry Detergent">See it on Amazon</a>
+        </article>
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/17-vinegar.png" alt="Chef&#x27;s Quality White Distilled Vinegar" width="1000" height="1000" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">Chef&#x27;s Quality White Distilled Vinegar</h4>
+          <p class="mb-3">A splash in the wash helps your gi smell fresh and clean.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B09KtxzHE" rel="sponsored" aria-label="See it on Amazon: Chef&#x27;s Quality White Distilled Vinegar">See it on Amazon</a>
+        </article>
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/18-whitmor.webp" alt="Whitmor Drying Rack Clothing" width="4500" height="4128" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">Whitmor Drying Rack Clothing</h4>
+          <p class="mb-3">Hang your gi and rashguard up to dry after class. It folds flat when you are done, so it fits in small spaces.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B0fq1B9Rz" rel="sponsored" aria-label="See it on Amazon: Whitmor Drying Rack Clothing">See it on Amazon</a>
+        </article>
+      </div>
+    </section>
+    <section class="mb-4" aria-labelledby="wa-gifts-fuel">
+      <h3 id="wa-gifts-fuel">Fuel</h3>
+      <div class="wa-grid wa-grid--items">
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/19-owala.webp" alt="Owala Tumbler Stainless Steel Water Bottle 40 oz" width="1200" height="1200" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">Owala Tumbler Stainless Steel Water Bottle 40 oz</h4>
+          <p class="mb-3">A big bottle that keeps your water cold all day, so you can drink up between rounds.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B09U14KuX" rel="sponsored" aria-label="See it on Amazon: Owala Tumbler Stainless Steel Water Bottle 40 oz">See it on Amazon</a>
+        </article>
+        <article class="wa-card d-flex flex-column align-items-start">
+          <div class="wa-card-media wa-gift-photo">
+            <img src="/assets/images/grappler-list/20-crockpot.jpg" alt="Crock-Pot Electric Lunch Box, Portable Food Warmer" width="2560" height="2560" loading="lazy" decoding="async">
+          </div>
+          <h4 class="fs-5 fw-bold">Crock-Pot Electric Lunch Box, Portable Food Warmer</h4>
+          <p class="mb-3">Warm up a good meal at work or at the gym so you have fuel for training.</p>
+          <a class="wa-button mt-auto" href="https://link.amazon/B0inDD5zU" rel="sponsored" aria-label="See it on Amazon: Crock-Pot Electric Lunch Box, Portable Food Warmer">See it on Amazon</a>
+        </article>
+      </div>
+    </section>
+    <p class="small mb-0">Links go to Amazon. Prices change, so check the link for the current price. As an Amazon Associate I earn from qualifying purchases.</p>
+  </section>
+
+  <section class="wa-section wa-section--faq" aria-labelledby="wa-faq" data-live hidden>
+    <div class="wa-section-head"><h2 id="wa-faq">Your questions</h2></div>
+    <div class="wa-faq">
+      <div><h3>When can I order?</h3><p>November 27 through December 6, 2026.</p></div>
+      <div><h3>How do I get {{ (kingston.discount * 100) }}% off at Ascension Kingston?</h3><p>Text Sandy. He teaches there and knows the team. He can check with Pedro if he needs help.</p></div>
+      <div><h3>Can I use my student deal and get free delivery?</h3><p>Each order gets one tier. If you use the student deal, pick up your gear. Guest orders of {{ guest.freeDeliveryThreshold | usd }} or more ship free.</p></div>
+      <div><h3>What if my order is under {{ guest.freeDeliveryThreshold | usd }}?</h3><p>Guest orders under {{ guest.freeDeliveryThreshold | usd }} ship for a flat {{ sale.flatShippingFeeUnder50 | usd }} fee.</p></div>
+      <div><h3>When do I get my gear?</h3><p>Printing starts Dec 7. Sandy texts you when your gear is ready for pickup or delivery.</p></div>
+      <div><h3>How do I pick a size?</h3><p>Text Sandy for help. Your size locks when you pay.</p></div>
+      <div><h3>Can I get my rank color?</h3><p>Yes. Check the youth and adult rank colors above. You can pick pink, too.</p></div>
+      <div><h3>How do I pay?</h3><p>Text Sandy your list. He will tell you how to pay by December 6.</p></div>
+    </div>
   </section>
 </main>
-<script defer src="/assets/js/winter-armor-2027.js"></script>
+<script defer src="/assets/js/winter-armor-2027.js?v={{ sale.openDate }}"></script>
