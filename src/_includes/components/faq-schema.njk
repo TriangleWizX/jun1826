@@ -1,0 +1,25 @@
+{% set faqOutputPath = (page.url or "") | replace(r/^\//, "") %}
+{% if not faqOutputPath or faqOutputPath.endsWith("/") %}
+  {% set faqOutputPath = faqOutputPath ~ "index.html" %}
+{% endif %}
+{% set resolvedFaqs = faqItems or (faqs if useGlobalFaqs) or faqTriage[faqOutputPath] %}
+{% if resolvedFaqs and resolvedFaqs.length %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for item in resolvedFaqs %}
+    {
+      "@type": "Question",
+      "name": {{ item.question | json | safe }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ ((item.summary ~ " " ~ item.answer) if item.summary else (item.schemaAnswer or item.answer)) | json | safe }}
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}
