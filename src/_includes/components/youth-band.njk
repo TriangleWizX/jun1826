@@ -1,0 +1,89 @@
+{% from "components/review-card.njk" import card %}
+{% set reserve = "/free-bjj-intro-tannersville-ny?lane=" + band.lane + ("&amp;band=cubs" if band.cubs else "") + "#booking-flow" %}
+{% set programTimesAudience = "Youth/Teen" %}
+{% set youthTime = "" %}
+{% set pickupTime = "" %}
+{% for slot in schedule.groupClasses %}
+  {% if slot.active and slot.audience == programTimesAudience and not youthTime %}
+    {% set youthTime = slot.time | replace(":00", "") %}
+  {% endif %}
+  {% if slot.active and slot.audience == "Adult" and slot.time24 > "12:00" and not pickupTime %}
+    {% set pickupTime = slot.time | replace(":00", "") %}
+  {% endif %}
+{% endfor %}
+<main id="main-content" class="ss-main">
+  <div class="container py-5">
+    <header class="row align-items-center g-4 mb-4">
+      <div class="col-md-7">
+        <h1>{{ band.heading }}</h1>
+        <p class="lead">{{ band.lede }}</p>
+        <a class="btn btn-primary" href="{{ reserve }}">Reserve Free Intro</a>
+      </div>
+      <div class="col-md-5">
+        <img class="img-fluid rounded" src="{{ band.photo.path }}" alt="{{ band.photo.alt }}" width="{{ band.photo.width }}" height="{{ band.photo.height }}" fetchpriority="high">
+      </div>
+    </header>
+
+    {% include "program-times.html" %}
+    <p>Warrior Wildcats train together at {{ youthTime }}. Older students help younger ones during partner games, so every child works with partners their size.</p>
+    <p>Brothers and sisters train in the same {{ youthTime }} class, so one trip covers the whole family.</p>
+    {% if band.cubs %}<p>Warrior Cubs is the ages 4 to 6 group inside the class.</p>{% endif %}
+
+    <section class="py-4" aria-labelledby="band-practice">
+      <h2 id="band-practice">What we practice</h2>
+      <p>{{ band.practiceIntro }}</p>
+      {% if band.cubs %}<p>Pick up your child at {{ pickupTime }}.</p>{% endif %}
+      {% if band.lane == "kids" and not band.cubs %}
+      <p>The first term runs {{ pricing.coreCulture.termWeeks }} weeks. Ask Sandy to help pick class days.</p>
+      <p>We lend a gi for the first class. The academy youth gi is {{ pricing.optionalAddOns.youthGi.displayPrice }}.</p>
+      {% endif %}
+      <ul>
+        {% for skill in band.practice %}<li>{{ skill }}</li>{% endfor %}
+      </ul>
+    </section>
+
+    {% set cubs = pricing.visitorAndSupport.warriorCubsJanuary %}
+    {% if band.cubs and cubs.active %}
+    <section class="border rounded p-3 mb-4" aria-labelledby="cubs-january">
+      <h2 id="cubs-january">{{ cubs.name }}</h2>
+      <p>{{ cubs.validity }}. {{ cubs.displayPrice }} for {{ cubs.classCount }} classes.</p>
+      {% if cubs.spots > 0 %}
+        <p>{{ cubs.spots }} spots left. <a href="{{ contact.smsHref }}">Text CUBS to save a spot</a>.</p>
+      {% else %}
+        <p><a href="{{ contact.smsHref }}">Text CUBS to join the waitlist</a>.</p>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    {% set selectedReviews = [] %}
+    {% for author in band.reviewAuthors %}
+      {% for review in reviews.reviews %}
+        {% if review.author == author %}{% set addedReview = selectedReviews.push(review) %}{% endif %}
+      {% endfor %}
+    {% endfor %}
+    {% if selectedReviews.length == 2 %}
+    <section class="py-4" aria-labelledby="band-reviews">
+      <h2 id="band-reviews">{{ band.reviewHeading }}</h2>
+      <div class="row row-cols-1 row-cols-md-2 g-3 mb-3">
+        {% for review in selectedReviews %}<div class="col">{{ card(review) }}</div>{% endfor %}
+      </div>
+      <a href="/reviews">Read all reviews</a>
+    </section>
+    {% endif %}
+
+    <section class="py-4" aria-labelledby="band-faq-title">
+      <h2 id="band-faq-title">Questions about class</h2>
+      {% for faq in faqItems %}
+      <details class="border rounded p-3 mb-2">
+        <summary class="fw-semibold">{{ faq.question }}</summary>
+        <p class="mb-0 mt-2">{{ faq.answer }}</p>
+      </details>
+      {% endfor %}
+    </section>
+
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      <a class="btn btn-primary" href="{{ reserve }}">Reserve Free Intro</a>
+      <a href="{{ contact.smsHref }}">Text {{ band.keyword }}</a>
+    </div>
+  </div>
+</main>

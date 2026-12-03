@@ -105,11 +105,11 @@ bodyExtra: |
             <p id="adult-choice-help">New to class or coming back?</p>
           </div>
           <div class="pb-lane">
-            <button type="button" class="pb-card-btn" data-profile="child" data-sms-body="{{ freeIntro.bookingSmsBodies.child }}" data-cal-answer="{{ freeIntro.bookingLaneAnswers.child }}" aria-pressed="false" aria-describedby="child-choice-help"><span>Child (5–9)</span><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <button type="button" class="pb-card-btn" data-profile="child" data-sms-body="{{ freeIntro.bookingSmsBodies.child }}" data-cal-answer="{{ freeIntro.bookingLaneAnswers.child }}" aria-pressed="false" aria-describedby="child-choice-help"><span>Kids ages 4 to 12</span><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
             <p id="child-choice-help">Meet Sandy and learn the class rules.</p>
           </div>
           <div class="pb-lane">
-            <button type="button" class="pb-card-btn" data-profile="teen" data-sms-body="{{ freeIntro.bookingSmsBodies.teen }}" data-cal-answer="{{ freeIntro.bookingLaneAnswers.teen }}" aria-pressed="false" aria-describedby="teen-choice-help"><span>Teen (10–17)</span><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <button type="button" class="pb-card-btn" data-profile="teen" data-sms-body="{{ freeIntro.bookingSmsBodies.teen }}" data-cal-answer="{{ freeIntro.bookingLaneAnswers.teen }}" aria-pressed="false" aria-describedby="teen-choice-help"><span>Teens ages 13 to 17</span><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
             <p id="teen-choice-help">Meet Sandy and learn with a class partner.</p>
           </div>
           <div class="pb-lane">
@@ -210,7 +210,7 @@ bodyExtra: |
         <input type="hidden" name="source" value="free-intro-form">
         <div class="mb-3"><label for="visit-request-name">Your name (parent or guardian for a child or teen)</label><input class="form-control" id="visit-request-name" name="name" autocomplete="name" required></div>
         <div class="mb-3"><label for="visit-request-mobile">Mobile for Sandy's reply text</label><input class="form-control" id="visit-request-mobile" name="mobile" type="tel" autocomplete="tel" required></div>
-        <div class="mb-3"><label for="visit-request-lane">Who is starting?</label><select class="form-select" id="visit-request-lane" name="who_is_starting" required><option value="">Choose one</option><option data-request-profile="adult-beginner">Adult 18+</option><option data-request-profile="child">Child 5-9</option><option data-request-profile="teen">Teen 10-17</option><option data-request-profile="family">Family</option><option data-request-profile="not-sure">Help me choose</option></select></div>
+        <div class="mb-3"><label for="visit-request-lane">Who is starting?</label><select class="form-select" id="visit-request-lane" name="who_is_starting" required><option value="">Choose one</option><option data-request-profile="adult-beginner">Adult 18+</option><option data-request-profile="child">Kids ages 4 to 12</option><option data-request-profile="teen">Teens ages 13 to 17</option><option data-request-profile="family">Family</option><option data-request-profile="not-sure">Help me choose</option></select></div>
         <div class="mb-3"><label for="visit-request-day">A day that fits (optional)</label><input class="form-control" id="visit-request-day" name="day_that_fits" type="text"></div>
         <div class="mb-3"><label for="visit-request-note">Anything Sandy should know (optional)</label><input class="form-control" id="visit-request-note" name="note" type="text" maxlength="240"></div>
         <button class="btn btn-primary" type="submit">Send visit request</button>

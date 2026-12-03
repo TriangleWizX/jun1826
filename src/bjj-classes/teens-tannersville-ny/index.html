@@ -1,239 +1,58 @@
----
-layout: layouts/program.njk
-title: "Jiu-Jitsu for Teenagers | Tannersville NY | Sensei Sandy"
-description: "Teen self-defense classes in Greene County and Tannersville, NY. Practical Jiu-Jitsu, athletic cross-training balance, and quiet confidence in coach-led classes."
-canonicalUrl: "https://senseisandy.com/bjj-classes/teens-tannersville-ny"
-bodyClass: "lane-mixed page-programs ss-page ss-page-teens"
-audience: "teens"
-extraCss:
-  - "/assets/css/routes/site-18ac9c2704ce.min.css"
-  - "/assets/css/pages/teens.css"
-permalink: "/bjj-classes/teens-tannersville-ny/index.html"
----
-<script>
-  (function syncTeensCtas() {
-    const teensBookingUrl = '/free-bjj-intro-tannersville-ny?lane=teens#booking-flow';
-    window.SENSEI_DECISIONS = Object.assign({}, window.SENSEI_DECISIONS || {}, {
-      primaryCtaLabel: 'Reserve Free First Visit',
-      primaryCtaUrl: teensBookingUrl
-    });
-
-    document.querySelectorAll('a[data-cta-target="intro"]').forEach((link) => {
-      link.setAttribute('href', teensBookingUrl);
-    });
-
-    const navCta = document.querySelector('.ss-nav .ss-nav-cta');
-    if (!navCta) return;
-
-    navCta.setAttribute('href', teensBookingUrl);
-    navCta.setAttribute('data-cta-label', 'Reserve Free First Visit');
-
-    const ctaText = navCta.querySelector('[data-cta-text]');
-    if (ctaText) {
-      ctaText.textContent = 'Reserve Free First Visit';
-    } else {
-      navCta.textContent = 'Reserve Free First Visit';
+---json
+{
+  "layout": "layouts/program.njk",
+  "title": "Teen Jiu Jitsu for Ages 13 to 17 in Tannersville, NY | Sensei Sandy BJJ",
+  "description": "Learn Jiu Jitsu step by step. Sandy helps you find a partner and a pace that fit.",
+  "canonicalUrl": "https://senseisandy.com/bjj-classes/teens-tannersville-ny",
+  "bodyClass": "lane-mixed page-programs ss-page ss-page-teens",
+  "audience": "teens",
+  "extraCss": [
+    "/assets/css/routes/site-18ac9c2704ce.min.css",
+    "/assets/css/pages/teens.css"
+  ],
+  "permalink": "/bjj-classes/teens-tannersville-ny/index.html",
+  "band": {
+    "heading": "Teen Jiu Jitsu for Ages 13 to 17 in Tannersville, NY",
+    "lede": "Learn Jiu Jitsu step by step. Sandy helps you find a partner and a pace that fit.",
+    "photo": {
+      "path": "/assets/images/teenscrappers.webp",
+      "width": 251,
+      "height": 251,
+      "alt": "Teen students and their coach stand together in gis."
+    },
+    "lane": "teens",
+    "keyword": "START",
+    "cubs": false,
+    "practiceIntro": "Work on balance and how to move with a partner. Learn ways to make space and get free.",
+    "practice": [
+      "Practice holds and ways to get free",
+      "Work on balance as your partner moves",
+      "Try short rounds with a coach nearby"
+    ],
+    "reviewAuthors": [
+      "Zack Barangan",
+      "Melissa DeGasperis"
+    ],
+    "reviewHeading": "What students say"
+  },
+  "faqItems": [
+    {
+      "question": "Can I start fresh?",
+      "answer": "Yes. Start in the Beginner Lane, where Sandy shows you each step."
+    },
+    {
+      "question": "When are Gi and No-Gi classes?",
+      "answer": "Check the class times above for Gi and No-Gi days."
+    },
+    {
+      "question": "When can I train with adults?",
+      "answer": "Teens train in the youth class. The adult class starts at age 18."
+    },
+    {
+      "question": "What if I feel awkward starting?",
+      "answer": "Every teen here started as a beginner. You learn step by step with partners at your level, and you can always ask Sandy for the next step."
     }
-  })();
-</script>
-<main class="program-page teens-program-page adult-style-page" id="main-content" role="main">
-{% include "partials/program-conversion-teens.html" %}
-<section class="teen-athletic-cross-training py-5 bg-white border-top border-bottom" id="teen-skills">
-  <div class="container">
-    <p class="he-eyebrow text-ss-green fw-bold text-uppercase">Teen Self-Defense Classes in Greene County</p>
-    <h2 class="display-6 fw-bold mb-3">Jiu-Jitsu for Teenagers: Athletic Balance &amp; Practical Self-Defense</h2>
-    <p class="lead text-muted mb-4">Whether your teen plays soccer, skis, runs track, or wants their very first sport, Brazilian Jiu-Jitsu develops whole-body composure, core balance, and physical resilience.</p>
-    
-    <div class="row g-4">
-      <div class="col-lg-6">
-        <div class="p-4 rounded-4 bg-light border border-light-subtle h-100">
-          <h3 class="fs-5 fw-bold text-ss-ink mb-2"><i class="bi bi-activity text-ss-green me-2"></i> Cross-Training for Local Athletes</h3>
-          <p class="text-muted mb-0">Grappling teaches teens how to use mechanical leverage, absorb momentum, and control center of gravity. Multi-sport teens become harder to push off balance on the field or mountain.</p>
-        </div>
-      </div>
-      <div class="col-lg-6">
-        <div class="p-4 rounded-4 bg-light border border-light-subtle h-100">
-          <h3 class="fs-5 fw-bold text-ss-ink mb-2"><i class="bi bi-shield-check text-ss-green me-2"></i> Teen Self-Defense Classes in Greene County</h3>
-          <p class="text-muted mb-0">Our teen self-defense classes in Greene County teach practical grappling grounded in body control, safe leverage, and positional dominance. Students learn to stay calm under physical pressure, speak with confidence, and de-escalate peer conflict.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<p class="small text-muted text-center mt-3">Read our <a href="/blog/jiu-jitsu-for-teenagers-catskills">teen jiu-jitsu guide</a> or <a href="/how-class-works">see how class works</a>.</p>
-<!-- The conversion partial is rendered into this route during the build. -->
-
-{% if false %}
-<!-- 1. HERO -->
-<section class="program-hero">
-<div class="program-hero__content">
-<p class="eyebrow">Teens 10–17 · Tannersville, NY</p>
-<p class="small text-muted mb-2">Fall Placement Week runs September 8–12. The full Fall Practice Schedule begins September 14; Labor Day, Monday, September 7, has a special schedule: Youth/Teen No-Gi Games at 5:00 PM and Adult No-Gi Open Mat at 6:00 PM.</p>
-<h1>Teen Jiu-Jitsu &amp; Self-Defense in Tannersville, NY</h1>
-<p class="lead">
-        Teens practice boundaries, safe falling, balance, positional escapes, and controlled grappling against gradually increasing resistance. Practical self-protection starts with judgment: create space, get help, and leave when possible.
-      </p>
-<div class="hero-actions">
-<a class="btn btn-primary" href="/free-bjj-intro-tannersville-ny?lane=teens" data-cta="reserve-free-intro" data-cta-location="teens-page-hero">Reserve Your Free First Visit</a>
-<a class="btn btn-secondary" href="sms:19177368649">Text Sandy</a>
-</div>
-<p class="microcopy" data-free-intro-copy>Kids and teens meet Sandy, then try a class. Plan 60–75 minutes for both. Arrive 20 minutes before class. Wear clean sports clothes. Follow the class plan Sandy sends you. A parent or guardian stays on-site.</p>
-<div class="benefit-chips">
-<span>Parents Can Watch</span>
-<span>Safe Partner Matching</span>
-<span>Coach-Led Rounds</span>
-<span>Grappling-Only Training</span>
-</div>
-</div>
-<div class="program-hero__media">
-<img loading="lazy" alt="Teen Jiu-Jitsu class in Tannersville with Sensei Sandy" width="251" height="251" src="/assets/images/teenscrappers.6585c1.webp"/>
-<p class="image-caption">
-        Learn safe grappling techniques.
-      </p>
-</div>
-</section>
-<section class="program-overview-section py-5 bg-light" aria-labelledby="teens-evidence-title">
-<div class="container">
-<div class="section-kicker">What research can tell us</div>
-<h2 id="teens-evidence-title">A direct BJJ study, described carefully.</h2>
-<p class="lead mx-auto" style="max-width: 780px;">One randomized school study compared 12 weeks of Brazilian Jiu-Jitsu, twice weekly, with regular physical education among 88 sixth-grade boys. Researchers reported lower teacher-rated emotional symptoms, hyperactivity/inattention, total difficulties, and externalizing problems in the BJJ group. The population and setting were narrow, so this is evidence about one study—not a guarantee that every teen will have the same result.</p>
-<p class="mb-0"><a href="/evidence">Read the full study ledger and sources.</a></p>
-</div>
-</section>
-<!-- 2. OVERVIEW -->
-<section class="program-overview">
-<div class="section-kicker">Teen program overview</div>
-<div class="overview-card">
-<img loading="lazy" alt="Sensei Sandy" width="1080" height="1080" src="/assets/images/sensei-sandy.6e2ade.webp"/>
-<div>
-<h2>Meet Sensei Sandy</h2>
-<p>
-          Your teen starts in a calm, structured room where every problem is coached,
-          every partner is matched thoughtfully, and resistance is adjusted to experience. Teens get serious training with a supportive, coach-led team.
-        </p>
-<p class="mt-3 mb-0"><strong>Learn to choose, not just follow.</strong> As competence grows, constraints loosen: teens recognize the situation, test options, and choose a response that fits them.</p>
-</div>
-</div>
-</section>
-<!-- 3. PROGRAM DETAILS (STEPS 1, 2, 3) -->
-<section class="program-overview-section" id="free-intro">
-<div class="container">
-<div class="text-center mb-5" style="text-align: center; margin-bottom: 3rem;">
-<div class="section-kicker">Program overview</div>
-<h2 style="font-family: 'Lexend', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--ss-ink); margin-top: 0.5rem;">Teens program overview</h2>
-</div>
-<!-- STEP 1: RESERVE YOUR FREE FIRST VISIT -->
-<div class="program-step-block">
-      <h3>Reserve Your Free First Visit</h3>
-<div class="text-center p-4 rounded-4 border bg-white shadow-sm my-4" style="max-width: 500px; margin-inline: auto;">
-  <p class="mb-3 text-muted" data-free-intro-copy>Meet Sandy. Plan your teen’s free first visit and class.</p>
-  <a class="btn btn-primary ss-btn ss-btn-primary w-100 py-3 fw-bold" href="/free-bjj-intro-tannersville-ny?lane=teens" style="border-radius: 999px;">
-    Reserve Free First Visit <i class="bi bi-arrow-right-short ms-1"></i>
-  </a>
-</div>
-<div class="intro-step-grid mt-4" style="margin-top: 1.5rem;">
-<article class="intro-step-card">
-<div class="step-number">1</div>
-<h4>Meet Sandy</h4>
-<p>Map your teen’s goal, weekly schedule, and training plan.</p>
-</article>
-<article class="intro-step-card">
-<div class="step-number">2</div>
-<h4>Safety walkthrough</h4>
-<p>Learn tapping, partner rules, and the gentle art of control and leverage. We ensure skill-based resistance activities begin at the right pace from day one.</p>
-</article>
-<article class="intro-step-card">
-<div class="step-number">3</div>
-<h4>First small-group class</h4>
-<p>Your teen joins with coach guidance, safe falling, and calm partner work.</p>
-<div class="mt-3 pt-3 border-top">
-<h5 class="fw-bold mb-2" style="font-size: 0.95rem;">What Happens During Class?</h5>
-<p class="small text-muted mb-2">Students spend class actively practicing with coach guidance and cooperative resistance.</p>
-<p class="small fw-semibold mb-1">Each class progresses through:</p>
-<ol class="small text-muted ps-3 mb-2" style="line-height: 1.4;">
-<li>Movement connected to the day’s problem</li>
-<li>Chest-to-chest control and escapes</li>
-<li>Chest-to-back control and escapes</li>
-<li>A neutral guard game</li>
-<li>Coach-controlled resistance rounds</li>
-<li>A brief review</li>
-</ol>
-<p class="small text-muted mb-2">Sandy changes the partners, starting positions, scoring rules, and resistance level so beginners and experienced students can learn safely.</p>
-<a class="fw-semibold small text-decoration-none" href="/how-class-works">See the Full Class Structure →</a>
-</div>
-</article>
-<article class="intro-step-card">
-<div class="step-number">4</div>
-<h4>Clear path forward</h4>
-<p>A recurring training schedule gives teens a place to practice paying attention, solve difficult physical problems, and return to work that takes time.</p>
-<p class="mt-2 small">For parents of enrolled teens: Review the <a href="/parent-resources">Parent Guide</a> for attendance, responsibility, communication, difficult classes, and competition expectations. <a href="/report-card">See how progress is tracked</a> through observable skill states.</p>
-</article>
-</div>
-</div>
-<!-- STEP 2: START THE YOUTH + TEEN SMALL-GROUP CLASS -->
-<div class="program-step-block">
-      <h3>Start the Youth + Teen Small-Group Class</h3>
-<div class="schedule-preview-card">
-<div class="program-pill">Youth + Teen Class</div>
-<h4>Most teens start after school.</h4>
-<p>Teen placement is based on age, size, maturity, experience, and family schedule. Most teens begin in the 5:00 PM Youth/Teen class: No-Gi Monday and Wednesday or Gi Tuesday and Friday, with coach-guided partner work.</p>
-<div class="program-actions">
-<a class="btn btn-primary" href="/free-bjj-intro-tannersville-ny?lane=teens" data-cta="reserve-free-intro" data-cta-location="teens-page-final">Reserve Your Free First Visit</a>
-<a class="btn btn-outline" href="/schedule">View Full Schedule</a>
-<a class="small" href="/athlete-cross-training">Athlete cross-training option</a>
-<a class="small text-muted d-block mt-2" href="/bjj-faqs">Questions about first class, safety, and training? Read our BJJ FAQs &rarr;</a>
-</div>
-</div>
-</div>
-<!-- STEP 3: WHAT WILL IMPROVE -->
-<div class="program-step-block">
-      <h3>What will improve?</h3>
-<div class="benefit-card-grid">
-<article class="benefit-card">
-<h4>Composure</h4>
-<p>Teens learn to stay calm and solve problems under light partner resistance.</p>
-</article>
-<article class="benefit-card">
-<h4>Friendships</h4>
-<p>Connect in a clean environment where partners look out for each other's safety.</p>
-</article>
-<article class="benefit-card">
-<h4>Problem Solving</h4>
-<p>Recognize what is happening and choose a useful response.</p>
-</article>
-<article class="benefit-card">
-<h4>Adaptability</h4>
-<p>Change direction when a partner defends the first solution.</p>
-</article>
-<article class="benefit-card">
-<h4>Make It Their Own</h4>
-<p>As skill grows, teens begin choosing solutions that fit their movement, timing, and preferences instead of waiting for the coach to provide every answer.</p>
-</article>
-</div>
-
-<p class="small text-muted mt-3 mb-0">Solve means having an answer. Adapt means changing it when the situation changes. Over time, Express means knowing which reliable answers fit them.</p>
-<p class="small text-muted mt-2 mb-0"><strong>Recognize it. Choose. Adjust. Make it yours.</strong> Coaching becomes more question-and-observation based as teens recognize positions and adapt with quiet confidence.</p>
-<blockquote class="proof-quote-inline mt-4" style="margin-top: 1.5rem;">
-<p>“Class at Sensei Sandy BJJ has become such a large part of my family's routine.”</p>
-<cite>— Jessie Moriarty, Parent</cite>
-</blockquote>
-</div>
-</div>
-</section>
-
-
-<!-- PROGRAM PRICING SUMMARY (DEV-501) -->
-<section class="container py-4 ss-program-pricing-summary">
-  <div class="p-4 rounded-4 border bg-white shadow-sm text-center" style="border-color: rgba(54, 43, 36, 0.12)!important;">
-    <span class="badge bg-green text-white mb-2 px-3 py-1">Investment &amp; Membership</span>
-    <h3 class="h4 font-weight-bold mb-2" style="color: var(--ss-ink, #362B24);">Youth Core Culture · $220 / $440 / $550 for 12 weeks</h3>
-    <p class="text-muted max-w-xl mx-auto mb-3" style="font-size: 0.95rem;">
-    Choose 1, 2, or 3 planned classes each week. Class times are confirmed under placement and capacity rules. First qualifying enrollment includes one uniform.
-    </p>
-    <a href="/options-pricing" class="btn btn-outline-primary font-weight-bold">View Complete Options &amp; Pricing &rarr;</a>
-  </div>
-</section>
-
-{% endif %}
-</main>
-<!-- Grand Slam Offer synchronized -->
+  ]
+}
+---
+{% include "components/youth-band.njk" %}
