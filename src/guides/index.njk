@@ -1,0 +1,96 @@
+---
+layout: layouts/base.njk
+title: "Free guides for Catskills families | Sensei Sandy BJJ"
+description: "Pick a free guide for parents, teens, or adults who want to try Jiu Jitsu in the Catskills."
+canonicalUrl: "https://senseisandy.com/guides"
+permalink: "/guides/index.html"
+---
+{% set guides = [
+  {key:"parents", title:"Parents: 6 things to know", promise:"Help your child get set for class.", inside:"Inside: ages, safety, and what class is like.", file:"parents-guide-ssbjj-6-things.pdf", sample:"/blog/what-age-can-my-child-start-jiu-jitsu"},
+  {key:"teens", title:"Teens: 5 things to know", promise:"See how to start at your pace.", inside:"Inside: what to wear and what to try in class.", file:"teens-guide-ssbjj-5-things.pdf", sample:"/blog/is-jiu-jitsu-safe-for-kids"},
+  {key:"adults", title:"Adults: 7 things to know", promise:"Get set for your first class.", inside:"Inside: what class is like and how to start.", file:"adults-guide-ssbjj-7-things.pdf", sample:"/blog/how-to-pick-a-bjj-school-in-the-catskills"}
+] %}
+<main id="main-content" class="container py-5">
+  <h1>Free guides for Catskills families</h1>
+  <p>Short, plain guides from Sensei Sandy. Pick one, tell us where to text it, and it is yours.</p>
+  <div class="row row-cols-1 row-cols-md-3 g-3 mb-4">
+    {% for guide in guides %}
+    <div class="col">
+      <section class="card p-3 h-100" aria-labelledby="guide-{{ guide.key }}">
+        <h2 class="h4" id="guide-{{ guide.key }}">{{ guide.title }}</h2>
+        <p>{{ guide.promise }}</p>
+        <p>{{ guide.inside }} 5 pages.</p>
+        <button type="button" class="btn btn-primary" data-guide-choice="{{ guide.title }}" data-guide-download="/assets/guides/{{ guide.file }}">Get the guide<span class="visually-hidden"> for {{ guide.key }}</span></button>
+        <a class="mt-2" href="{{ guide.sample }}">Read a sample first<span class="visually-hidden"> for {{ guide.key }}</span></a>
+      </section>
+    </div>
+    {% endfor %}
+  </div>
+  <section id="guide-gate" class="card p-3" hidden>
+    <h2 id="guide-form-title" tabindex="-1">Get the guide</h2>
+    <form action="{{ contact.formspreeEndpoint }}" method="post" aria-labelledby="guide-form-title">
+      <input type="hidden" name="guide">
+      <input type="hidden" name="form_name" value="guide_request">
+      <label class="form-label" for="guide-name">Name</label>
+      <input class="form-control mb-3" id="guide-name" name="name" autocomplete="name" required>
+      <label class="form-label" for="guide-phone">Mobile phone</label>
+      <input class="form-control mb-3" id="guide-phone" name="phone" type="tel" autocomplete="tel" required>
+      <label class="form-label" for="guide-email">Email (optional)</label>
+      <input class="form-control mb-3" id="guide-email" name="email" type="email" autocomplete="email">
+      <button class="btn btn-primary" type="submit">Send me the guide</button>
+      <div class="ss-form-trust small text-muted mt-2">
+        <p class="mb-1">Your details stay private. Sandy texts you back himself.</p>
+        <p class="mb-0">By sending this form, you agree to get texts from Sensei Sandy BJJ about your guide. Reply STOP to end texts. Message and data rates may apply.</p>
+      </div>
+      <p id="guide-error" role="status" class="mt-2"></p>
+    </form>
+  </section>
+  <section id="guide-success" class="card p-3" hidden>
+    <h2 tabindex="-1">Your guide is ready</h2>
+    <p>Sandy will text you the link too. Your first class is free when you are ready.</p>
+    <p><a class="btn btn-primary" data-guide-result download>Download your guide</a></p>
+    <p>Prefer texting? <a href="sms:+19177368649?body=GUIDE">Text GUIDE</a> to {{ contact.phoneDisplay }} and Sandy will send the link.</p>
+  </section>
+  <noscript><p>Text GUIDE to {{ contact.phoneDisplay }} and Sandy will send the link.</p></noscript>
+</main>
+<script>
+(() => {
+  const gate = document.getElementById('guide-gate');
+  const success = document.getElementById('guide-success');
+  const form = gate.querySelector('form');
+  const title = gate.querySelector('h2');
+  const error = document.getElementById('guide-error');
+  const submit = form.querySelector('button[type=submit]');
+  let selection;
+  document.querySelectorAll('[data-guide-choice]').forEach(button => {
+    button.addEventListener('click', () => {
+      if (submit.disabled) return;
+      selection = button.dataset.guideDownload;
+      form.elements.guide.value = button.dataset.guideChoice;
+      title.textContent = button.dataset.guideChoice;
+      error.textContent = '';
+      success.hidden = true;
+      gate.hidden = false;
+      title.focus();
+    });
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!selection || submit.disabled) return;
+    error.textContent = '';
+    submit.disabled = true;
+    try {
+      const response = await fetch(form.action, {method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'}});
+      if (!response.ok || (await response.json()).ok !== true) throw new Error('Guide request failed');
+      success.querySelector('[data-guide-result]').href = selection;
+      gate.hidden = true;
+      success.hidden = false;
+      success.querySelector('h2').focus();
+    } catch {
+      error.textContent = 'Please try again or text GUIDE to Sandy.';
+    } finally {
+      submit.disabled = false;
+    }
+  });
+})();
+</script>
