@@ -473,3 +473,26 @@ describe('Schedule week strip', () => {
     assert.match(html, /<script\b[^>]*src="\/assets\/js\/schedule-month-calendar\.js\?[^"]+"/);
   });
 });
+
+describe('Studio wayfinding', () => {
+  it('renders the studio section and hours from the active class schedule', async () => {
+    const html = pageCache.get('visit/index.html')?.content;
+    assert.ok(html, 'Missing built /visit');
+    const sectionStart = html.indexOf('aria-labelledby="find-studio-title"');
+    assert.ok(sectionStart >= 0, 'Missing Find the studio section on /visit');
+    const hoursStart = html.indexOf('aria-labelledby="studio-hours-title"', sectionStart);
+    assert.ok(hoursStart >= 0, 'Missing Studio hours on /visit');
+    const hours = html.slice(hoursStart, html.indexOf('</section>', hoursStart));
+    const { groupClasses } = JSON.parse(await fs.readFile(path.join(ROOT, 'src/_data/schedule.json'), 'utf8'));
+    const active = groupClasses.filter(slot => slot.active && !slot.location);
+    const days = [...new Set(active.map(slot => slot.day))];
+    assert.equal([...hours.matchAll(/data-studio-hours-day=/g)].length, days.length);
+    for (const day of days) {
+      const slots = active.filter(slot => slot.day === day);
+      assert.ok(slots.every(slot => slot.time24 && slot.endTime24 && slot.endTime), `Missing class times for ${day}`);
+      const first = [...slots].sort((left, right) => left.time24.localeCompare(right.time24))[0];
+      const last = [...slots].sort((left, right) => right.endTime24.localeCompare(left.endTime24))[0];
+      assert.ok(hours.includes(`data-studio-hours-day="${day}"><strong>${day}:</strong> ${first.time} to ${last.endTime}`), `Incorrect hours for ${day}`);
+    }
+  });
+});
