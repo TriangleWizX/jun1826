@@ -13,6 +13,17 @@
     const parsedWarriorCubs = JSON.parse(root.dataset.warriorCubsDays || '[]');
     if (Array.isArray(parsedWarriorCubs)) parsedWarriorCubs.forEach((entry) => { if (entry && entry.date && entry.focus) warriorCubsDays.set(entry.date, entry.focus); });
   } catch {}
+  const weekStrip = root.querySelector('[data-week-strip]');
+  const readRows = (value) => {
+    try {
+      const rows = JSON.parse(value || '[]');
+      return Array.isArray(rows) ? rows : [];
+    } catch { return []; }
+  };
+  const festivities = new Map(readRows(root.dataset.festivusDays).map(({date, focus}) => [date, focus]));
+  const schoolClosures = new Set(readRows(root.dataset.scheduleExceptions)
+    .filter((item) => item.status === 'closed' || /snow|school (?:is )?closed/i.test([item.label, item.reason, item.note].join(' ')))
+    .map((item) => item.date));
   const days = root.querySelector('[data-calendar-days]');
   const mobileDays = root.querySelector('[data-calendar-mobile-days]');
   const title = root.querySelector('[data-calendar-month]');
@@ -88,8 +99,16 @@
     const janDate = key.startsWith('2027-01-') ? format(date, { month: 'short', day: 'numeric' }) : undefined;
     const introFocus = janDate ? introDays.get(janDate) : undefined;
     const warriorCubsFocus = janDate ? warriorCubsDays.get(janDate) : undefined;
-    if (!introFocus && !warriorCubsFocus) return slots;
+    const festivitiesFocus = key.startsWith('2026-12-') ? festivities.get(format(date, { month: 'short', day: 'numeric' })) : undefined;
+    if (!introFocus && !warriorCubsFocus && !festivitiesFocus) return slots;
     return slots.map((slot) => {
+      if (festivitiesFocus && slot.audience === 'Adult' && slot.format !== 'Bootcamp') {
+        const timing = date.getUTCDay() === 6 ? root.dataset.festivusSaturdayTime : root.dataset.festivusAdultTime;
+        const parts = timing?.match(/^(\d{1,2})(?::(\d{2}))? to (\d{1,2})(?::(\d{2}))? (AM|PM)$/);
+        const time = parts ? `${parts[1]}:${parts[2] || '00'} ${parts[5]}` : slot.time;
+        const endTime = parts ? `${parts[3]}:${parts[4] || '00'} ${parts[5]}` : slot.endTime;
+        return { ...slot, label: 'Festivus open mat', programUrl: '/festivus', focus: festivitiesFocus, time, endTime };
+      }
       if (introFocus && slot.audience === 'Adult' && slot.format !== 'Bootcamp') {
         return { ...slot, focus: introFocus, publicLabel: 'Intro to BJJ', programUrl: '/white-belt-foundations/#intro-january-title', time: '6:00 PM', endTime: '7:00 PM' };
       }
@@ -159,6 +178,58 @@
     card.append(entries);
     return card;
   };
+  const motion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+  let renderedWeek;
+  const dayOffset = (date, offset) => civil(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + offset);
+  const renderWeek = (date) => {
+    if (!weekStrip) return;
+    const monday = dayOffset(date, -((date.getUTCDay() + 6) % 7));
+    const weekKey = iso(monday);
+    if (renderedWeek !== weekKey) {
+      renderedWeek = weekKey;
+      const cells = Array.from({length: 7}, (_, offset) => {
+        const day = dayOffset(monday, offset);
+        const key = iso(day);
+        const isToday = key === iso(today);
+        const cell = make('button', 'ss-week-day');
+        cell.type = 'button';
+        cell.dataset.weekDate = key;
+        if (isToday) cell.setAttribute('aria-current', 'date');
+        cell.append(make('strong', 'ss-week-date', format(day, {weekday: 'short', month: 'short', day: 'numeric'})));
+        const slots = classes(day);
+        if (!slots.length) cell.append(make('span', 'ss-week-chip is-special', 'Rest day'));
+        for (const slot of slots) {
+          const label = slot.audience === 'Youth/Teen' && slot.focus ? `Warrior Cubs: ${slot.focus}` : name(slot);
+          const focus = slot.focus && slot.audience !== 'Youth/Teen' ? slot.focus : '';
+          const snow = kind(slot) === 'youth' && schoolClosures.has(key) ? 'School closed' : '';
+          cell.append(make('span', `ss-week-chip is-${kind(slot)}`, [label, slot.time, focus, snow].filter(Boolean).join(' · ')));
+        }
+        if (isToday && slots.some((slot) => slot.time)) {
+          const next = slots.find((slot) => isUpcoming(slot, day));
+          cell.append(make('span', 'ss-week-next', next ? `Next class today: ${next.time} ${name(next)}` : 'Classes done today'));
+        }
+        cell.addEventListener('click', () => {
+          if (day.getUTCMonth() !== month.getUTCMonth() || day.getUTCFullYear() !== month.getUTCFullYear()) {
+            selected = day;
+            month = civil(day.getUTCFullYear(), day.getUTCMonth(), 1);
+            render();
+          } else {
+            select(day);
+          }
+          root.querySelector('[data-calendar-selected]').scrollIntoView({block: 'start', behavior: motion()});
+        });
+        return cell;
+      });
+      weekStrip.replaceChildren(...cells);
+    }
+    for (const cell of weekStrip.children) {
+      const active = cell.dataset.weekDate === iso(date);
+      cell.setAttribute('aria-pressed', String(active));
+      if (active && isPhone()) {
+        weekStrip.scrollTo({left: cell.offsetLeft - weekStrip.offsetLeft, behavior: motion()});
+      }
+    }
+  };
   const select = (date, toggleDetails = false) => {
     const dateKey = iso(date);
     const alreadySelected = dateKey === iso(selected);
@@ -166,6 +237,7 @@
       ? null
       : dateKey;
     selected = date;
+    renderWeek(date);
     root.querySelector('[data-calendar-selected-title]').textContent = format(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
     const slots = classes(date);
     const cardFragment = document.createDocumentFragment();

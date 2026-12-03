@@ -1,14 +1,26 @@
----
-layout: layouts/schedule.njk
-title: "BJJ Schedule in Tannersville NY | Kids, Teens & Adults"
-description: "See the current BJJ class schedule in Tannersville and find a class for kids, teens, or adults. Plan a first visit or text Sandy with a question."
-canonicalUrl: "https://senseisandy.com/schedule"
-bodyClass: "lane-mixed page-schedule"
-extraCss:
-  - "/assets/css/routes/site-18ac9c2704ce.min.css"
-  - "/assets/css/pages/schedule.css"
-  - "/assets/css/pages/schedule-month-calendar.css"
-permalink: "/schedule/"
+---js
+var layout = "layouts/schedule.njk";
+var title = "BJJ Schedule in Tannersville NY | Kids, Teens & Adults";
+var description = "See the current BJJ class schedule in Tannersville and find a class for kids, teens, or adults. Plan a first visit or text Sandy with a question.";
+var canonicalUrl = "https://senseisandy.com/schedule";
+var bodyClass = "lane-mixed page-schedule";
+var extraCss = [
+  "/assets/css/routes/site-18ac9c2704ce.min.css",
+  "/assets/css/pages/schedule.css",
+  "/assets/css/pages/schedule-month-calendar.css"
+];
+var permalink = "/schedule/";
+var eleventyComputed = {
+  scheduleExceptions(data) {
+    const exceptions = data["schedule-exceptions"];
+    if (!Array.isArray(exceptions?.exceptions) || !Array.isArray(data.schedule?.groupClasses) ||
+        !Array.isArray(data.winterOffers?.festivus?.days) || !Array.isArray(data.winterOffers?.intro?.days) ||
+        !Array.isArray(data.winterOffers?.warriorCubs?.days)) {
+      throw new Error("The schedule week strip is missing its calendar data.");
+    }
+    return exceptions;
+  }
+};
 ---
 <!-- The calendar is the source for current group class days, times, audiences, and formats. -->
 <main class="d-flex flex-column ss-main adult-cro" data-page="schedule" id="schedule">
@@ -55,7 +67,12 @@ permalink: "/schedule/"
 <div class="ss-schedule-utility-row"><span>Need to change your plan? <a href="sms:+19177368649">Text Sandy</a></span></div>
 
 <noscript><style>.ss-month-calendar{display:none!important}</style></noscript>
-<div class="ss-month-calendar" data-month-calendar data-schedule="{{ schedule | dump | escape }}" data-festivus-days="{{ winterOffers.festivus.days | dump | escape }}" data-intro-days="{{ winterOffers.intro.days | dump | escape }}" data-warrior-cubs-days="{{ winterOffers.warriorCubs.days | dump | escape }}">
+<div class="ss-month-calendar" data-month-calendar data-schedule-exceptions="{{ scheduleExceptions.exceptions | dump | escape }}" data-schedule="{{ schedule | dump | escape }}" data-festivus-adult-time="{{ winterOffers.festivus.adultTime | escape }}" data-festivus-saturday-time="{{ winterOffers.festivus.saturdayTime | escape }}" data-festivus-days="{{ winterOffers.festivus.days | dump | escape }}" data-intro-days="{{ winterOffers.intro.days | dump | escape }}" data-warrior-cubs-days="{{ winterOffers.warriorCubs.days | dump | escape }}">
+<section class="ss-week-glance" aria-labelledby="week-glance-title">
+  <h2 id="week-glance-title">This week at a glance</h2>
+  <div class="ss-week-strip" data-week-strip></div>
+  <p>Gi is the uniform with a belt. No-Gi is shorts and a rash guard. We coach both the same calm way.</p>
+</section>
 <div class="ss-month-controls" aria-label="Calendar controls"><div><h2 id="calendar-month" data-calendar-month aria-live="polite">Class calendar</h2></div><div class="ss-month-nav"><button type="button" data-calendar-prev aria-label="Previous month"><i class="bi bi-chevron-left" aria-hidden="true"></i> <span>Previous</span></button><button type="button" data-calendar-today>This month</button><button type="button" data-calendar-next aria-label="Next month"><span>Next</span> <i class="bi bi-chevron-right" aria-hidden="true"></i></button></div></div>
 <p class="ss-calendar-help">All times are New York time.</p>
 <p class="ss-calendar-help">Snow day: if Hunter-Tannersville schools close, youth class is off. Evening classes are called by 2 PM. Make up any snow-cancelled class free in any class that week.</p>
@@ -238,7 +255,7 @@ permalink: "/schedule/"
 </div><div style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem;"><a href="/private-lessons" style="color: var(--ss-text); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--ss-border);">Looking for Private Coaching?</a>, <a href="/bjj-tannersville-ny-directions" style="color: var(--ss-text); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--ss-border);">Directions and parking</a></div>
 </details>
 </div>
-<script src="/assets/js/schedule-month-calendar.js?v=calendar-keyboard-v2" defer></script>
+<script src="/assets/js/schedule-month-calendar.js?v=calendar-week-strip-v1" defer></script>
 </section>
 <section class="ss-section ss-reveal" style="background: var(--ss-bg); padding-top: 0; padding-bottom: 2rem;">
 <div class="container ss-shell" style="max-width: 800px; margin: 0 auto;">
