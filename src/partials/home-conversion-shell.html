@@ -60,14 +60,19 @@
         </div>
 
         <div class="ss-home-conversion__choices" role="group" aria-label="Choose who is starting">
+          <button type="button" class="ss-audience-card" data-audience-choice="cubs" aria-pressed="false">
+            <strong>Kids ages 4 to 6 <i class="bi bi-arrow-right-short" aria-hidden="true"></i></strong>
+            <span class="ss-aud-headline">Learn by trying.</span>
+            <span class="ss-aud-support">Move, solve a task, and work with a partner.</span>
+          </button>
           <button type="button" class="ss-audience-card" data-audience-choice="child" aria-pressed="false">
-            <strong>Child ({{ programs.kids.ageRange }}) <i class="bi bi-arrow-right-short" aria-hidden="true"></i></strong>
+            <strong>Kids ages 7 to 12 <i class="bi bi-arrow-right-short" aria-hidden="true"></i></strong>
             <span class="ss-aud-headline">Learn by trying.</span>
             <span class="ss-aud-support">Move, solve a task, and work with a partner.</span>
           </button>
 
           <button type="button" class="ss-audience-card" data-audience-choice="teen" aria-pressed="false">
-            <strong>Teen ({{ programs.teens.ageRange }}) <i class="bi bi-arrow-right-short" aria-hidden="true"></i></strong>
+            <strong>Teens ages 13 to 17 <i class="bi bi-arrow-right-short" aria-hidden="true"></i></strong>
             <span class="ss-aud-headline">Learn useful skills.</span>
             <span class="ss-aud-support">Solve tasks with a partner. Learn each step with Sandy.</span>
           </button>
@@ -291,6 +296,7 @@
   // Match the homepage handoff to the exact Free First Visit Step 2 radio values.
   // This keeps the destination preselection independent of legacy aliases.
   outcomes.child.laneParam = 'child';
+  outcomes.cubs = { ...outcomes.child, laneParam: 'child&band=cubs' };
   outcomes.teen.laneParam = 'teen';
   outcomes.adult.laneParam = 'adult-beginner';
 
@@ -323,11 +329,11 @@
     }
 
     // Sync hidden radio for test/contract compatibility
-    const radio = document.querySelector(`input[name="profile_choice"][value="${audience}"]`);
+    const radio = document.querySelector(`input[name="profile_choice"][value="${audience === 'cubs' ? 'child' : audience}"]`);
     if (radio) radio.checked = true;
 
     if (track) {
-      const payload = { audience, lane: data.laneParam };
+      const payload = { audience, lane: audience === 'cubs' ? 'child' : data.laneParam };
       if (typeof window.SS_TRACK_EVENT === 'function') {
         window.SS_TRACK_EVENT('audience_selected', payload);
       } else if (typeof window.gtag === 'function') {
@@ -352,7 +358,7 @@
       const params = new URLSearchParams(window.location.search || '');
       const requested = params.get('lane');
       const aliases = { kids: 'child', teens: 'teen', adults: 'adult', 'adult-beginner': 'adult' };
-      const audience = Object.hasOwn(aliases, requested) ? aliases[requested] : requested;
+      const audience = requested === 'child' && params.get('band') === 'cubs' ? 'cubs' : (Object.hasOwn(aliases, requested) ? aliases[requested] : requested);
       if (Object.hasOwn(outcomes, audience)) selectAudience(audience, false);
     } catch (_) {}
 

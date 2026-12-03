@@ -28,8 +28,9 @@
         <label for="form-student-lane" class="form-label font-weight-bold small text-ink" style="font-weight: 600; color: var(--ss-ink, #362B24);">Who is starting? *</label>
         <select class="form-select form-select-lg" id="form-student-lane" name="student_lane" required style="border-radius: 10px; font-size: 1rem; border: 1px solid rgba(54,43,36,0.2);">
           <option value="" selected disabled>Select student age group…</option>
-          <option value="Kids (5–9)">Warrior Wildcats — Child (Ages 4–9)</option>
-          <option value="Teens (10–17)">Warrior Wildcats — Teen (Ages 10–17)</option>
+          <option value="Cubs (4–6)">Kids ages 4 to 6</option>
+          <option value="Kids (5–9)">Kids ages 7 to 12</option>
+          <option value="Teens (10–17)">Teens ages 13 to 17</option>
           <option value="Adult (18+)">Adult (Ages 18+)</option>
           <option value="Family (Youth + Adult)">Family / Parent + Child</option>
           <option value="Community Service">Community service</option>
@@ -168,8 +169,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const audienceLane = document.getElementById("audience-lane");
   const laneParam = params.get("lane");
   if (laneSelect && laneParam) {
-    const laneValues = { youth: "Kids (5–9)", kids: "Kids (5–9)", teen: "Teens (10–17)", teens: "Teens (10–17)", adult: "Adult (18+)", adults: "Adult (18+)", family: "Family (Youth + Adult)" };
-    const selected = laneValues[laneParam.toLowerCase()];
+    const laneValues = { youth: "Kids (5–9)", child: "Kids (5–9)", kids: "Kids (5–9)", teen: "Teens (10–17)", teens: "Teens (10–17)", adult: "Adult (18+)", adults: "Adult (18+)", family: "Family (Youth + Adult)" };
+    const selected = params.get("band") === "cubs" && ["child", "kids", "youth"].includes(laneParam.toLowerCase()) ? "Cubs (4–6)" : laneValues[laneParam.toLowerCase()];
     if (selected) laneSelect.value = selected;
   }
   if (audienceLane && laneSelect?.value) audienceLane.value = laneSelect.value;
