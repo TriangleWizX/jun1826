@@ -2,7 +2,7 @@
 
 Built baseline: `bed3b0a2237a62507fac3a94377df1d8ba1f7441`. Scanned canonical indexable output plus the nine named routes, with the redirect alias evaluated at its canonical destination. Removed shared navigation, footer, scripts and styles before reviewing the question and answer groups.
 
-65 candidates reviewed. 62 routes have qualifying Q&As. 3 candidates are editorial or promotional headings.
+65 candidates reviewed. 62 had qualifying Q&As in the built baseline. Production serves 61 wired routes and redirects /nervous-first-timers. The other 3 candidates are editorial or promotional headings.
 
 The homepage carries two visible questions in its FAQ accordion. Both qualify. Review cards and promotional question headings are excluded. The flagged /sensei-bully route redirects to /bully-proof-jiu-jitsu-tannersville-ny. The canonical page has four questions.
 
@@ -63,7 +63,7 @@ The homepage carries two visible questions in its FAQ accordion. Both qualify. R
 | `/jiu-jitsu-safety-tannersville-ny` | 4 | Wire page wording. [Fuller FAQ](/bjj-faqs#bjj-safe-for-beginners). |
 | `/law-enforcement-bjj` | 6 | Wire page wording. |
 | `/nearby-towns` | 3 | Wire page wording. |
-| `/nervous-first-timers` | 4 | Wire page wording. [Fuller FAQ](/bjj-faqs#first-bjj-class-expectations). |
+| `/nervous-first-timers` | 0 at destination | Guard exemption: redirect alias; canonical /how-class-works carries no Q&A section. Owner confirmed the production 301 stays. |
 | `/partners-hospitality-hunter-windham` | 4 | Wire page wording. [Fuller FAQ](/bjj-faqs#what-to-wear-first-class). |
 | `/partners-wellness-pt-referrals` | 5 | Wire page wording. |
 | `/phoenicia-diner` | 4 | Wire page wording. [Fuller FAQ](/bjj-faqs#what-to-wear-first-class). |

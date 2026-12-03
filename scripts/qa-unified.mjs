@@ -237,6 +237,7 @@ describe('Contract & Governance Suite', () => {
     const faqTriage = JSON.parse(await fs.readFile(path.join(ROOT, 'src/_data/faqTriage.json'), 'utf8'));
     const editorialFaqExemptions = new Map([
       ['blog/jiu-jitsu-near-hunter-mountain/index.html', 'Visitor CTA and separate travel heading'],
+      ['nervous-first-timers/index.html', 'redirect alias; canonical /how-class-works carries no Q&A section'],
       ['blog/no-gi-windham-ny/index.html', 'Separate instructional headings in the article body'],
       ['blog/private-jiu-jitsu-lessons-windham-ny/index.html', 'Separate lesson and cost sections'],
     ]);
@@ -271,7 +272,7 @@ describe('Contract & Governance Suite', () => {
         /<h[2-5]\b[^>]*>[^<]*(?:\bFAQs?\b|Frequently Asked Questions)[^<]*<\/h[2-5]>[\s\S]{0,2000}?(?:<summary\b|<h[3-6]\b[^>]*>[^<]*\?)/i.test(main) ||
         /<summary\b[^>]*>[^<]*\?\s*<\/summary>[\s\S]{0,3000}?<summary\b[^>]*>[^<]*\?\s*<\/summary>/i.test(main)
       );
-      const expectedFaq = Object.hasOwn(faqTriage, relPath) ||
+      const expectedFaq = (Object.hasOwn(faqTriage, relPath) && !editorialFaqExemptions.has(relPath)) ||
         relPath === 'blog/what-age-can-my-child-start-jiu-jitsu/index.html' ||
         relPath === 'blog/is-jiu-jitsu-safe-for-kids/index.html';
       if ((expectedFaq || (!editorialFaqExemptions.has(relPath) &&
@@ -286,7 +287,9 @@ describe('Contract & Governance Suite', () => {
     }
 
     for (const relPath of Object.keys(faqTriage)) {
-      assert.ok(pageCache.has(relPath), `Missing audited FAQ page: ${relPath}`);
+      if (!editorialFaqExemptions.has(relPath)) {
+        assert.ok(pageCache.has(relPath), `Missing audited FAQ page: ${relPath}`);
+      }
     }
     assert.equal(faqFailures.length, 0, `FAQPage schema gaps:\n${faqFailures.join('\n')}`);
     assert.equal(breadcrumbFailures.length, 0, `BreadcrumbList schema gaps:\n${breadcrumbFailures.join('\n')}`);
