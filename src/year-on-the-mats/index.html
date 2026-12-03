@@ -7,44 +7,100 @@ bodyClass: "page-year-on-the-mats ss-page"
 permalink: "/year-on-the-mats/index.html"
 headExtra: |
   <style>
-    .ym-page { max-width: 64rem; margin-inline: auto; padding: 2rem 1rem 4rem; color: var(--ss-text, #1F1712); }
-    .ym-eyebrow { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ss-green, #116A42); margin-bottom: 0.5rem; }
-    .ym-hero h1 { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.1; margin-bottom: 1rem; }
-    .ym-sub { font-size: 1.125rem; line-height: 1.6; color: var(--ss-muted, #4F433C); max-width: 44rem; margin-bottom: 1.5rem; }
+    .ym-hero-bleed {
+      position: relative;
+      overflow: hidden;
+      background: #1F1712;
+      color: #FBFAF8;
+      padding: clamp(3.5rem, 7vw, 6rem) 1rem;
+    }
+    .ym-hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      opacity: 0.34;
+    }
+    .ym-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 64rem;
+      margin-inline: auto;
+    }
+    .ym-eyebrow {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8FE3B6;
+      margin-bottom: 0.75rem;
+    }
+    .ym-hero-bleed h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2.5rem, 5.5vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      color: #FFFFFF;
+    }
+    .ym-sub {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: rgba(251, 250, 248, 0.9);
+      max-width: 42rem;
+      margin-bottom: 1.75rem;
+    }
     .ym-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
-    .ym-photo { width: 100%; max-height: 28rem; object-fit: cover; border-radius: 1rem; margin-top: 1.5rem; }
+    .ym-page { max-width: 64rem; margin-inline: auto; padding: 2.5rem 1rem 4.5rem; color: var(--ss-text, #1F1712); }
+    .ym-page h2 { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(1.75rem, 3vw, 2.35rem); letter-spacing: -0.01em; margin-bottom: 0.75rem; }
+    .ym-gallery { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-top: 1.5rem; }
+    .ym-photo { width: 100%; height: 18rem; object-fit: cover; border-radius: 1rem; border: 1px solid var(--ss-border, rgba(54, 43, 36, 0.14)); }
     .ym-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); margin-top: 1.5rem; }
-    .ym-card { background: var(--ss-surface, #FFFFFF); border: 1px solid var(--ss-border, rgba(54, 43, 36, 0.14)); border-radius: 1rem; padding: 1.5rem; }
+    .ym-card { background: var(--ss-surface, #FFFFFF); border: 1px solid var(--ss-border, rgba(54, 43, 36, 0.14)); border-radius: 1.125rem; padding: 1.75rem; box-shadow: 0 10px 28px rgba(31, 23, 18, 0.05); }
+    .ym-card--featured { border-color: var(--ss-green, #116A42); box-shadow: 0 14px 36px rgba(17, 106, 66, 0.09); }
+    .ym-price { font-family: 'Instrument Serif', Georgia, serif; font-size: 2.25rem; line-height: 1; color: var(--ss-green, #116A42); margin: 0.25rem 0 1rem; }
     .ym-steps { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin-top: 1.5rem; }
-    .ym-table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: var(--ss-surface, #FFFFFF); border-radius: 0.75rem; overflow: hidden; }
-    .ym-table th, .ym-table td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--ss-border, rgba(54, 43, 36, 0.14)); text-align: left; }
-    .ym-faq details { background: var(--ss-surface, #FFFFFF); border: 1px solid var(--ss-border, rgba(54, 43, 36, 0.14)); border-radius: 0.75rem; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
+    .ym-table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: var(--ss-surface, #FFFFFF); border: 1px solid var(--ss-border, rgba(54, 43, 36, 0.14)); border-radius: 0.875rem; overflow: hidden; }
+    .ym-table th, .ym-table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--ss-border, rgba(54, 43, 36, 0.14)); text-align: left; }
+    .ym-faq details { background: var(--ss-surface, #FFFFFF); border: 1px solid var(--ss-border, rgba(54, 43, 36, 0.14)); border-radius: 0.875rem; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
     .ym-faq summary { font-weight: 600; cursor: pointer; }
     .ym-faq details p { margin: 0.75rem 0 0; }
-    .ym-cta { background: var(--ss-surface2, #F4F1ED); border-radius: 1rem; padding: 2rem; margin-top: 3rem; }
+    .ym-cta { background: var(--ss-surface2, #F4F1ED); border: 1px solid var(--ss-border, rgba(54, 43, 36, 0.14)); border-radius: 1.125rem; padding: 2.25rem; margin-top: 3rem; }
   </style>
 ---
-<main id="main-content" class="ym-page" role="main">
-  <section class="ym-hero">
+<section class="ym-hero-bleed" aria-labelledby="ym-hero-title">
+  <img class="ym-hero-bg" src="/assets/images/Screenshot_20260810_071208_YouTube-1600.webp" alt="Students practicing a coached Brazilian Jiu-Jitsu partner drill at Sensei Sandy BJJ" width="1600" height="900" loading="eager" decoding="async">
+  <div class="ym-hero-inner">
     <p class="ym-eyebrow">A Christmas gift for the mats</p>
-    <h1>{{ winterOffers.christmasYear.name }}</h1>
+    <h1 id="ym-hero-title">{{ winterOffers.christmasYear.name }}</h1>
     <p class="ym-sub">Twelve months of training, one private class each month, a gi and rashguard ready, two buddy passes each month, and a coach who knows your name.</p>
     <div class="ym-actions">
       <a class="btn btn-primary text-white" href="/free-bjj-intro-tannersville-ny">Reserve Free Intro</a>
-      <a class="btn btn-outline-secondary" href="sms:+19177368649">Text YEAR to 917-736-8649</a>
+      <a class="btn btn-outline-light" href="sms:+19177368649?body={{ winterOffers.christmasYear.keyword }}">Text {{ winterOffers.christmasYear.keyword }} to 917-736-8649</a>
     </div>
-    <p>Buy the gift in December. The year starts {{ winterOffers.christmasYear.yearStartDisplay }}.</p>
-    <img class="ym-photo" src="/assets/images/adults_success.webp" alt="Adult Jiu-Jitsu class at Sensei Sandy BJJ in Tannersville, NY" width="1600" height="900" loading="eager" decoding="async">
+    <p class="mb-0 small text-white-50">Buy the gift {{ winterOffers.christmasYear.windowDisplay }}. The year starts {{ winterOffers.christmasYear.yearStartDisplay }}.</p>
+  </div>
+</section>
+
+<main id="main-content" class="ym-page" role="main">
+  <section aria-label="Academy training photos">
+    <div class="ym-gallery">
+      <img class="ym-photo" src="/assets/images/action1.jpg" alt="Two adult students grappling on the mats in Tannersville, NY" loading="lazy" decoding="async">
+      <img class="ym-photo" src="/assets/images/year-on-the-mats-youth.jpg" alt="Young student training Brazilian Jiu-Jitsu on the mats" loading="lazy" decoding="async">
+    </div>
   </section>
 
   <section class="mt-5">
     <h2>What is inside</h2>
     <div class="ym-grid">
-      <article class="ym-card">
-        <h3>Adult: {{ winterOffers.christmasYear.adult.priceDisplay }}</h3>
-        <ul>
+      <article class="ym-card ym-card--featured">
+        <h3>Adult</h3>
+        <p class="ym-price">{{ winterOffers.christmasYear.adult.priceDisplay }}</p>
+        <ul class="mb-0">
           <li>Twelve months of Core Culture: four terms, two classes a week</li>
-          <li>12 private classes, one each month</li>
+          <li>{{ winterOffers.christmasYear.privates }} private classes, one each month</li>
           <li>Four progress reviews, 15 minutes each</li>
           <li>An academy gi, yours to keep, plus a rashguard</li>
           <li>Two buddy passes each month</li>
@@ -52,10 +108,11 @@ headExtra: |
         </ul>
       </article>
       <article class="ym-card">
-        <h3>Youth, ages 5 to 17: {{ winterOffers.christmasYear.youth.priceDisplay }}</h3>
-        <ul>
+        <h3>Youth, ages 5 to 17</h3>
+        <p class="ym-price">{{ winterOffers.christmasYear.youth.priceDisplay }}</p>
+        <ul class="mb-0">
           <li>Twelve months of Core Culture: four terms, two classes a week</li>
-          <li>12 private classes, one each month</li>
+          <li>{{ winterOffers.christmasYear.privates }} private classes, one each month</li>
           <li>Four progress reviews with your parents, 15 minutes each</li>
           <li>An academy gi, yours to keep, plus a rashguard</li>
           <li>Two buddy passes each month</li>
@@ -70,19 +127,19 @@ headExtra: |
     <div class="ym-steps">
       <article class="ym-card">
         <h3>1. Reserve a Free Intro.</h3>
-        <p>Come in, meet Sandy, try a class. The gift is the bundle. The first step is still a free visit, so the fit comes first.</p>
+        <p class="mb-0">Come in, meet Sandy, try a class. The gift is the bundle. The first step is still a free visit, so the fit comes first.</p>
       </article>
       <article class="ym-card">
         <h3>2. Buy the gift.</h3>
-        <p>At the studio or by text. A paper card, handwritten, with your names and a number.</p>
+        <p class="mb-0">At the studio or by text. A paper card, handwritten, with your names and a number.</p>
       </article>
       <article class="ym-card">
         <h3>3. Start {{ winterOffers.christmasYear.yearStartDisplay }}.</h3>
-        <p>The first week of the new year, after the winter break.</p>
+        <p class="mb-0">The first week of the new year, after the winter break.</p>
       </article>
       <article class="ym-card">
         <h3>4. Train all year.</h3>
-        <p>Two classes a week, one private a month, and a progress review each season.</p>
+        <p class="mb-0">Two classes a week, one private a month, and a progress review each season.</p>
       </article>
     </div>
   </section>
@@ -182,10 +239,10 @@ headExtra: |
 
   <section class="ym-cta">
     <h2>Start calm. Train smart.</h2>
-    <p>Reserve a Free Intro, or text YEAR to 917-736-8649. Last day to buy the gift: December 20.</p>
-    <div class="ym-actions">
+    <p>Reserve a Free Intro, or text {{ winterOffers.christmasYear.keyword }} to 917-736-8649. Last day to buy the gift: December 20.</p>
+    <div class="ym-actions mb-0">
       <a class="btn btn-primary text-white" href="/free-bjj-intro-tannersville-ny">Reserve Free Intro</a>
-      <a class="btn btn-outline-secondary" href="sms:+19177368649">Text YEAR to 917-736-8649</a>
+      <a class="btn btn-outline-secondary" href="sms:+19177368649?body={{ winterOffers.christmasYear.keyword }}">Text {{ winterOffers.christmasYear.keyword }} to 917-736-8649</a>
     </div>
   </section>
 </main>

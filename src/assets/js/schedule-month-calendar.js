@@ -209,7 +209,7 @@
     'Side-Control September',
     'Open-Guard October',
     'Kneecut November',
-    'Dead-Lift December',
+    'Defense December',
   ];
   const render = (focus = false) => {
     title.textContent = `${MONTH_TITLES[month.getUTCMonth()]} ${month.getUTCFullYear()}`;
