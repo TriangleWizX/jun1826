@@ -19,11 +19,11 @@
       "priceRange": "$$",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "6045 Main Street, 2nd Floor Studio",
-        "addressLocality": "Tannersville",
-        "addressRegion": "NY",
-        "postalCode": "12485",
-        "addressCountry": "US"
+        "streetAddress": {{ (contact.addressLine1 ~ " " ~ contact.schemaStreetSuffix) | json | safe }},
+        "addressLocality": {{ contact.addressLocality | json | safe }},
+        "addressRegion": {{ contact.addressRegion | json | safe }},
+        "postalCode": {{ contact.postalCode | json | safe }},
+        "addressCountry": {{ contact.addressCountry | json | safe }}
       },
       "geo": {
         "@type": "GeoCoordinates",

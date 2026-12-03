@@ -1,0 +1,12 @@
+<section class="card p-3 my-4" aria-labelledby="studio-hours-title">
+  <h2 class="h4" id="studio-hours-title">Studio hours</h2>
+  <p>These are the first and last class times each day. See the schedule for breaks and changes.</p>
+  <ul class="mb-2">
+    {% for day, slots in schedule.groupClasses | selectattr("active") | rejectattr("location") | sort(false, false, "dayOrder") | groupby("day") %}
+      {% set starts = slots | sort(false, false, "time24") %}
+      {% set ends = slots | sort(true, false, "endTime24") %}
+      <li data-studio-hours-day="{{ day }}"><strong>{{ day }}:</strong> {{ starts[0].time }} to {{ ends[0].endTime }}</li>
+    {% endfor %}
+  </ul>
+  <a href="/schedule">See class times</a>
+</section>

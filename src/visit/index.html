@@ -82,6 +82,26 @@ extraCss:
     </div>
   </section>
 
+  <section class="visit-section py-5" aria-labelledby="find-studio-title">
+    <div class="container ss-container">
+      <div class="row align-items-start g-4">
+        <div class="col-md-8">
+          <h2 id="find-studio-title">Find the studio</h2>
+          {% include "components/studio-wayfinding.njk" %}
+          <p><a href="{{ contact.smsHref }}">Text Sandy</a> when you arrive and he will meet you at the door.</p>
+          <p>Free parking is on Main Street and nearby side streets.</p>
+          <p>In winter, give yourself a few extra minutes for mountain roads.</p>
+          <p>Families drive in from <a href="/near/hunter-ny">Hunter</a>, <a href="/near/windham-ny">Windham</a>, Jewett, <a href="/bjj-classes/prattsville-ny">Prattsville</a>, and <a href="/near/catskill-ny">Catskill</a>.</p>
+          <p><a class="btn btn-outline-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sensei+Sandy+BJJ&amp;destination_place_id=ChIJwU-CP5Kt3YkR8zl7MbYlL3s">Get directions</a></p>
+        </div>
+        <div class="col-md-4">
+          <img src="/assets/images/sensei-sandy-bjj-front-entrance.webp" class="img-fluid rounded" width="720" height="1280" loading="lazy" decoding="async" alt="Orange-framed glass door at the Studios on Main street entrance">
+        </div>
+      </div>
+      {% include "components/studio-hours.njk" %}
+    </div>
+  </section>
+
   <!-- What to wear -->
   <section class="visit-section py-5" aria-labelledby="what-to-wear-heading">
     <div class="container ss-container">
