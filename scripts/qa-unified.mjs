@@ -458,3 +458,18 @@ describe('Review data', () => {
     }
   });
 });
+
+describe('Schedule week strip', () => {
+  it('builds the strip inside its wired calendar root', () => {
+    const html = pageCache.get('schedule/index.html')?.content;
+    assert.ok(html, 'Missing built schedule');
+    const root = html.match(/<div\b(?=[^>]*\bdata-month-calendar(?=\s|>))[^>]*>/)?.[0];
+    assert.ok(root, 'Missing month calendar root');
+    for (const key of ['schedule', 'schedule-exceptions', 'festivus-days', 'intro-days', 'warrior-cubs-days']) {
+      assert.match(root, new RegExp(`\\bdata-${key}="[^"]+"`), `Missing calendar data: ${key}`);
+    }
+    const beforeControls = html.slice(html.indexOf(root) + root.length).split('class="ss-month-controls"')[0];
+    assert.match(beforeControls, /<div\b[^>]*\bdata-week-strip(?=\s|>)[^>]*><\/div>/);
+    assert.match(html, /<script\b[^>]*src="\/assets\/js\/schedule-month-calendar\.js\?[^"]+"/);
+  });
+});
