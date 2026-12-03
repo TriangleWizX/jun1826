@@ -159,6 +159,7 @@ bodyExtra: |
             </div>
             <h2 id="booking-confirmation-title" class="h3 mb-3">Your Free First Visit is booked.</h2>
             <p id="booking-confirmation-copy" class="mb-4">Check your booking note for the date and time.</p>
+<p>Next step: <a href="/waiver">read and sign the waiver</a>.</p>
             <div class="text-start mb-4 p-4 w-100" data-adult-arrival-plan hidden>
               <h3 class="h6 mb-2">Your arrival plan</h3>
               <p>{{ freeIntro.publicCopy.clothing }} Bring water.</p>
@@ -178,7 +179,7 @@ bodyExtra: |
               <h3 class="h6 mb-2">Your child’s visit and class</h3>
               <p>{{ freeIntro.publicCopy.youth }}</p>
               <p>A parent or guardian stays with your child. Send the waiver first. Sandy will confirm the class and what to wear.</p>
-              <p>{{ visitPreparation.youthCombinedIntro.waiver }}</p>
+              <p><a href="/waiver">{{ visitPreparation.youthCombinedIntro.waiver }}</a></p>
               <h3 class="h6 mb-2">Location</h3>
               <p class="mb-0"><a href="#location-parking-title">Directions and parking</a></p>
             </div>
@@ -232,10 +233,13 @@ bodyExtra: |
   <h2 id="visit-includes-title">Your first visit, step by step</h2>
   <p data-free-intro-copy>{{ freeIntro.publicCopy.overview }}</p>
   <ol>
-    <li><strong>Book a visit.</strong> Choose a path for who is starting.</li>
-    <li><strong>Meet Sandy.</strong> See the room, learn the rules, and talk about your goals.</li>
-    <li><strong>Plan your class.</strong> Sandy confirms the class and helps you choose a pace.</li>
-  </ol>
+  <li><strong>Book a visit.</strong> Choose a path for who is starting.</li>
+  <li><strong>Read and sign the <a href="/waiver">waiver</a>.</strong> Read it before your first class. Sign it online. Sandy can answer your questions.</li>
+  <li><strong>Arrive early.</strong> Come {{ visitPreparation.firstClass.arrivalMinutes }} to {{ visitPreparation.firstClass.arrivalMaxMinutes }} minutes early. You have time to change, meet Sandy, and see the room. For a youth visit, come {{ visitPreparation.youthCombinedIntro.arrivalMinutes }} minutes early.</li>
+  <li><strong>Meet Sandy.</strong> See the room, learn the rules, and talk about your goals.</li>
+  <li><strong>Plan your class.</strong> Sandy confirms the class and helps you choose a pace.</li>
+</ol>
+{% include "components/visit-checklist.njk" %}
   <p data-free-intro-copy>{{ freeIntro.publicCopy.firstClass }}</p>
   <div class="card p-3 my-4 bg-light border-0 rounded-3 text-start">
     <p class="fw-bold mb-1">If you choose to keep training:</p>

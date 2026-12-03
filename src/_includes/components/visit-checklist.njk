@@ -1,0 +1,12 @@
+<section class="card p-3 my-4" aria-labelledby="visit-checklist-title">
+  <h2 id="visit-checklist-title" class="h4">What to wear and bring</h2>
+  {% for group in visitPreparation.checklist %}
+  <h3 class="h6">{{ group.label }}</h3>
+  <ul>
+    {% for item in group.items %}<li>{{ item }}</li>{% endfor %}
+    {% if loop.last %}
+      {% for item in visitPreparation.firstClass.remove %}<li>{{ item }}</li>{% endfor %}
+    {% endif %}
+  </ul>
+  {% endfor %}
+</section>
