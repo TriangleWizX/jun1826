@@ -496,3 +496,27 @@ describe('Studio wayfinding', () => {
     }
   });
 });
+
+describe('Belt and stripe explainers', () => {
+  it('renders the full youth ladder and all three band summaries', () => {
+    const hub = pageCache.get('bjj-classes/kids-tannersville-ny/index.html')?.content;
+    assert.ok(hub, 'Missing kids hub');
+    const ladder = hub.match(/<ol class="belt-ladder"[^>]*>([\s\S]*?)<\/ol>/)?.[1];
+    assert.ok(ladder, 'Missing youth belt ladder');
+    assert.deepEqual([...ladder.matchAll(/<strong>([^<]+)<\/strong>/g)].map(match => match[1]), [
+      'White', 'Grey/White', 'Grey', 'Grey/Black', 'Yellow/White', 'Yellow', 'Yellow/Black',
+      'Orange/White', 'Orange', 'Orange/Black', 'Green/White', 'Green', 'Green/Black'
+    ]);
+    for (const [slug, copy] of [
+      ['warrior-cubs-ages-4-6', 'Little students earn their first stripes'],
+      ['kids-ages-7-12', 'White and grey/white belts take about 6 months each'],
+      ['teens-tannersville-ny', 'At 16, students move to the adult belt system']
+    ]) {
+      const html = pageCache.get(`bjj-classes/${slug}/index.html`)?.content;
+      assert.ok(html, `Missing band page: ${slug}`);
+      const section = html.match(/<section\b[^>]*aria-labelledby="band-belts-title"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+      assert.ok(section?.includes(copy) && section.includes('/bjj-classes/kids-tannersville-ny#youth-belts-title'),
+        `Missing or incomplete belt summary: ${slug}`);
+    }
+  });
+});

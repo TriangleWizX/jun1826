@@ -1,0 +1,20 @@
+{% macro ladder(belts, youth = false) %}
+<style>
+.belt-ladder { list-style: none; padding: 0; }
+.belt-ladder li { display: grid; grid-template-columns: minmax(5rem, 8rem) 1fr; align-items: start; gap: .75rem; padding: .55rem 0; border-bottom: 1px solid var(--ss-border, #ddd); }
+.belt-swatch { display: flex; justify-content: end; align-items: center; gap: .2rem; min-height: 1.5rem; border: 1px solid #514a46; border-radius: .25rem; padding: .2rem; background: linear-gradient(90deg, var(--belt) 50%, var(--belt-tip) 50%); }
+.belt-stripe { width: .35rem; height: .85rem; background: #fff; border: 1px solid #332b27; border-radius: .08rem; }
+.belt-detail { display: block; }
+</style>
+<ol class="belt-ladder" role="list">
+{% for belt in belts %}
+  <li>
+    <span class="belt-swatch" aria-hidden="true" style="--belt:{{ belt[1] }};--belt-tip:{{ belt[2] or belt[1] }}">{% if youth %}{% for stripe in range(4) %}<span class="belt-stripe"></span>{% endfor %}{% endif %}</span>
+    <div><strong>{{ belt[0] }}</strong>{% if youth %}
+      <span class="belt-detail">{{ "About 6 months" if loop.index <= 2 else "11 stripes, about 12 months" }}</span>
+      <span class="belt-detail">{{ belt[3] }}</span>
+    {% endif %}</div>
+  </li>
+{% endfor %}
+</ol>
+{% endmacro %}

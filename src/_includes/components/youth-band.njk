@@ -71,6 +71,19 @@
     </section>
     {% endif %}
 
+    <section class="py-4" aria-labelledby="band-belts-title">
+      <h2 id="band-belts-title">Belts and stripes</h2>
+      {% if band.cubs %}
+      <p>Little students earn their first stripes for listening, trying, and being a kind partner. One stripe a month keeps the wins coming.</p>
+      {% elif band.lane == "teens" %}
+      <p>Teens earn stripes monthly and graduate through the youth belts. At 16, students move to the adult belt system and keep training with the same coach.</p>
+      {% else %}
+      <p>Stripes come one a month for steady training. White and grey/white belts take about 6 months each. Later belts take 11 stripes, about a year.</p>
+      {% endif %}
+      <p>Training twice a week, a first stripe lands in about a month.</p>
+      <a href="/bjj-classes/kids-tannersville-ny#youth-belts-title">See how belts and stripes work</a>
+    </section>
+
     {% include "components/studio-hours.njk" %}
     {% include "components/visit-checklist.njk" %}
 

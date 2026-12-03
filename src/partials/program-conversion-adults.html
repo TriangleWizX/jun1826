@@ -225,6 +225,16 @@
     </div>
   </section>
 
+  {% from "components/belt-ladder.njk" import ladder %}
+  <section class="program-overview-section py-5" aria-labelledby="adult-belts-title">
+    <div class="container">
+      <h2 id="adult-belts-title">Belts for adults</h2>
+      <p>Belts come from steady training, awarded in class when your skills are ready.</p>
+      {{ ladder([["White", "#fff"], ["Blue", "#2454a5"], ["Purple", "#663d88"], ["Brown", "#774629"], ["Black", "#171717"]]) }}
+      <p>Promotions are part of training. Families pay for classes, and stripes and belts come with the training.</p>
+    </div>
+  </section>
+
   <section class="program-overview-section py-5 bg-light text-center" aria-labelledby="adult-final-cta-title">
     <div class="container">
       <h2 id="adult-final-cta-title">Start with a calm, coached first visit.</h2>
