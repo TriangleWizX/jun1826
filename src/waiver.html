@@ -13,7 +13,7 @@ permalink: "/waiver.html"
 <div class="container text-center">
 <h1 class="display-5 fw-bold">New Student Registration</h1>
 <p class="lead text-muted">Intake Form &amp; Liability Waiver</p>
-<p class="lead text-muted" data-ss-funnel-copy="waiverLead" data-free-intro-copy>Fill out your waiver before you train. Sandy shows you the room and explains the rules. He helps you start at your pace.</p>
+<p class="lead text-muted">Read the waiver before your first class. You sign it online, and Sandy answers any questions when you arrive. Reading the waiver takes about 2 minutes.</p>
 <p class="small text-muted mb-0" data-ss-funnel-copy="waiverDuration">This takes about 2 minutes.</p>
 <p class="small text-muted mb-0" data-ss-funnel-copy="waiverNext">What happens next: once submitted, you can view the Show-Up Kit with arrival instructions.</p>
 <p class="small text-muted mt-1 mb-0"><span data-ss-funnel-flow=""><a data-goal-mapping="" href="/free-bjj-intro-tannersville-ny#booking-flow">Reserve Your Free First Visit</a> → Confirmation → <a href="/waiver">Waiver</a> (~2 minutes) → <a href="/show-up-kit">Show-Up Kit</a></span></p>
@@ -27,6 +27,70 @@ permalink: "/waiver.html"
 </section>
 <section class="py-5">
 <div class="container">
+<section id="waiver-copy" aria-labelledby="waiver-copy-title">
+  <h2 id="waiver-copy-title">Waiver and release text</h2>
+  <button class="btn btn-outline-primary mb-3" type="button" id="waiver-print">Save a copy</button>
+<details open class="ss-waiver-legal mb-3">
+<summary aria-expanded="true">Read the full waiver and release text</summary>
+<div class="legal-scroll-box">
+<p><strong>Sensei Sandy Brazilian Jiu-Jitsu Warning, Waiver, Release of Liability, Assumption of Risk and Agreement to Participate</strong></p>
+<p>In consideration of being allowed to participate in any way in the sanctioned events of Sensei Sandy Brazilian Jiu-Jitsu, I:</p>
+<ol>
+<li>Recognize and understand that martial arts training is a physical contact activity and that my participation might result in serious injury, including permanent disability or death, and severe social and economic loss.</li>
+<li>Recognize and understand that such risk may be due to not only my own actions, but also the action, inaction or negligence of others, the regulations of participation, or the conditions of the premises, or of any of the equipment used.</li>
+<li>Recognize that there may be other risks that are not known to me or to others or not reasonably foreseeable at this time.</li>
+<li>Agree to inspect the facilities, equipment and pairings prior to participation. I will immediately inform an instructor if I believe that anything is unsafe or beyond my skill and refuse to participate.</li>
+<li>Assume all of the foregoing risks and accept personal responsibility for any damages that may result from injury, permanent disability or death.</li>
+<li>Enter martial arts training and/or competition entirely of my own free will and understand the importance of following the rules of training and competition. I have been given a copy of the rules and regulations of Sensei Sandy Brazilian Jiu-Jitsu and agree to abide by the instructions given therein.</li>
+<li>Certify that I am in good physical condition, and have no disease, injury or other condition that would impair my performance or physical and mental well-being during intense training practice and/or competition.</li>
+<li>Grant permission in case of injury to have a doctor, nurse, athletic training or other emergency medical personnel provide me with medical assistance or treatment for such injury.</li>
+<li>Release, waive, discharge and covenant not to sue, Sensei Sandy Brazilian Jiu-Jitsu, its affiliated organizations and governing bodies... from any and all liability to the undersigned... for any and all claims, demands, losses and damages which may be sustained and suffered on account of injury, including death or damage to property, caused or alleged to be caused in whole or in part by the negligence of the releasees or otherwise.</li>
+</ol>
+</div>
+</details>
+<details open class="ss-waiver-legal mb-3">
+<summary aria-expanded="true">Read the full media release text</summary>
+<div class="legal-scroll-box">
+<p>For good and valuable consideration, the receipt and sufficiency of which are hereby acknowledged, I hereby grant to Sensei Sandy BJJ... an unrestricted, irrevocable, exclusive, royalty-free, world-wide... license to use, reproduce, edit, modify, publish and/or broadcast all or any part of the personal photograph(s), videotaped likeness and other information that I have provided to the Gym.</p>
+<p>I understand and agree that the Authorized Parties in their sole discretion may (i) reproduce, digitize, modify... and (ii) edit, delete and/or use some or all of Images and Likeness....</p>
+<p>I agree that in no event shall the Authorized Parties be liable for any damages whatsoever arising out of or related to my submission of the Images and Likeness....</p>
+<p>I represent that I am of full age and have the right to contract in my own name, and I have read the foregoing and fully understand the meaning and effect thereof.</p>
+</div>
+</details>
+  <div class="waiver-print-signatures">
+    <p>Participant name: __________________ Signature: __________________ Date: __________</p>
+    <p>Parent or guardian: __________________ Signature: __________________ Date: __________</p>
+  </div>
+</section>
+<style>
+#waiver-copy .legal-scroll-box { max-height: none; overflow: visible; }
+.waiver-print-signatures { display: none; }
+@media print {
+  body *:not(#waiver-copy):not(#waiver-copy *):not(:has(#waiver-copy)) { display: none !important; }
+  body *:has(#waiver-copy) { margin: 0 !important; padding: 0 !important; }
+  #waiver-copy { color: #000; background: #fff; }
+  #waiver-copy button { display: none; }
+  #waiver-copy .waiver-print-signatures { display: block; }
+}
+</style>
+<script>
+(() => {
+  const details = [...document.querySelectorAll('#waiver-copy details')];
+  details.forEach(item => item.addEventListener('toggle', () => {
+    item.querySelector('summary').setAttribute('aria-expanded', String(item.open));
+  }));
+  let previous = [];
+  window.addEventListener('beforeprint', () => {
+    previous = details.map(item => item.open);
+    details.forEach(item => { item.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    details.forEach((item, index) => { item.open = previous[index]; });
+  });
+  document.getElementById('waiver-print').addEventListener('click', () => window.print());
+})();
+</script>
+
 <form action="https://formspree.io/f/mdkroajp" data-waiver-form="" method="POST">
 <div class="alert alert-info mb-4">
 <strong>Step 1 of 2 (required, about 2 minutes):</strong> Add your name and contact details. Name a person we can call in an emergency. Read the waiver. Ask Sandy about any part. Sign it before you train.
@@ -98,24 +162,7 @@ permalink: "/waiver.html"
 <h3 class="form-section-header"> 2. Waiver &amp; Release of Liability</h3>
 <p class="text-muted small mb-2">Please review and accept this agreement before training.</p>
 <p class="small mb-2"><strong>Summary:</strong> Brazilian Jiu-Jitsu is a contact activity with injury risk. Participation is voluntary, and this agreement includes assumption of risk and release terms.</p>
-<details class="ss-waiver-legal mb-3">
-<summary>Read the full waiver and release text</summary>
-<div class="legal-scroll-box">
-<p><strong>Sensei Sandy Brazilian Jiu-Jitsu Warning, Waiver, Release of Liability, Assumption of Risk and Agreement to Participate</strong></p>
-<p>In consideration of being allowed to participate in any way in the sanctioned events of Sensei Sandy Brazilian Jiu-Jitsu, I:</p>
-<ol>
-<li>Recognize and understand that martial arts training is a physical contact activity and that my participation might result in serious injury, including permanent disability or death, and severe social and economic loss.</li>
-<li>Recognize and understand that such risk may be due to not only my own actions, but also the action, inaction or negligence of others, the regulations of participation, or the conditions of the premises, or of any of the equipment used.</li>
-<li>Recognize that there may be other risks that are not known to me or to others or not reasonably foreseeable at this time.</li>
-<li>Agree to inspect the facilities, equipment and pairings prior to participation. I will immediately inform an instructor if I believe that anything is unsafe or beyond my skill and refuse to participate.</li>
-<li>Assume all of the foregoing risks and accept personal responsibility for any damages that may result from injury, permanent disability or death.</li>
-<li>Enter martial arts training and/or competition entirely of my own free will and understand the importance of following the rules of training and competition. I have been given a copy of the rules and regulations of Sensei Sandy Brazilian Jiu-Jitsu and agree to abide by the instructions given therein.</li>
-<li>Certify that I am in good physical condition, and have no disease, injury or other condition that would impair my performance or physical and mental well-being during intense training practice and/or competition.</li>
-<li>Grant permission in case of injury to have a doctor, nurse, athletic training or other emergency medical personnel provide me with medical assistance or treatment for such injury.</li>
-<li>Release, waive, discharge and covenant not to sue, Sensei Sandy Brazilian Jiu-Jitsu, its affiliated organizations and governing bodies... from any and all liability to the undersigned... for any and all claims, demands, losses and damages which may be sustained and suffered on account of injury, including death or damage to property, caused or alleged to be caused in whole or in part by the negligence of the releasees or otherwise.</li>
-</ol>
-</div>
-</details>
+
 <div class="form-check mb-4 ss-field">
 <input class="form-check-input" id="waiverCheck" name="waiver_agree" required="" type="checkbox"/>
 <label class="form-check-label fw-bold ss-label ss-consent-label" for="waiverCheck">
@@ -124,15 +171,7 @@ permalink: "/waiver.html"
 </div>
 <h3 class="form-section-header"> 3. Media Release</h3>
 <p class="small mb-2"><strong>Summary:</strong> This allows class photos/video use for gym marketing. You can decline below.</p>
-<details class="ss-waiver-legal mb-3">
-<summary>Read the full media release text</summary>
-<div class="legal-scroll-box">
-<p>For good and valuable consideration, the receipt and sufficiency of which are hereby acknowledged, I hereby grant to Sensei Sandy BJJ... an unrestricted, irrevocable, exclusive, royalty-free, world-wide... license to use, reproduce, edit, modify, publish and/or broadcast all or any part of the personal photograph(s), videotaped likeness and other information that I have provided to the Gym.</p>
-<p>I understand and agree that the Authorized Parties in their sole discretion may (i) reproduce, digitize, modify... and (ii) edit, delete and/or use some or all of Images and Likeness....</p>
-<p>I agree that in no event shall the Authorized Parties be liable for any damages whatsoever arising out of or related to my submission of the Images and Likeness....</p>
-<p>I represent that I am of full age and have the right to contract in my own name, and I have read the foregoing and fully understand the meaning and effect thereof.</p>
-</div>
-</details>
+
 <div class="form-check mb-3 ss-field">
 <input checked="" class="form-check-input" id="mediaYes" name="media_consent" type="radio" value="Agreed"/>
 <label class="form-check-label ss-label ss-consent-label" for="mediaYes">
@@ -149,6 +188,7 @@ permalink: "/waiver.html"
 <div class="alert alert-warning">
              By typing your name below, you are electronically signing this document.
         </div>
+<p>A parent or guardian signs for students under 18.</p>
 <div class="row g-3">
 <div class="col-md-8 ss-field">
 <label class="form-label ss-label" for="digital_signature">Type Full Name (Signature) <span class="required-star">*</span></label>
