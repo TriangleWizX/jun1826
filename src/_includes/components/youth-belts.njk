@@ -1,0 +1,39 @@
+{% from "components/belt-ladder.njk" import ladder %}
+{% set grey = "Holding positions and escaping pins." %}
+{% set yellow = "Guard games: holding, passing, and sweeping." %}
+{% set orange = "Mount, sidemount, and back control, with calm pressure." %}
+{% set green = "Putting it together: attacks, escapes, and smart choices in live rounds." %}
+{% set belts = [
+  ["White", "#fff", null, "Learning to move, fall safely, and work with a partner."],
+  ["Grey/White", "#808080", "#fff", grey],
+  ["Grey", "#808080", null, grey],
+  ["Grey/Black", "#808080", "#171717", grey],
+  ["Yellow/White", "#eac52b", "#fff", yellow],
+  ["Yellow", "#eac52b", null, yellow],
+  ["Yellow/Black", "#eac52b", "#171717", yellow],
+  ["Orange/White", "#e88225", "#fff", orange],
+  ["Orange", "#e88225", null, orange],
+  ["Orange/Black", "#e88225", "#171717", orange],
+  ["Green/White", "#2d8052", "#fff", green],
+  ["Green", "#2d8052", null, green],
+  ["Green/Black", "#2d8052", "#171717", green]
+] %}
+<section class="program-overview-section py-5" aria-labelledby="youth-belts-title">
+  <div class="container">
+    <h2 id="youth-belts-title">How belts and stripes work here</h2>
+    <p>Kids earn stripes for steady training, one stripe a month. Stripes add up to the next belt. Sandy awards every stripe and belt in class, and families hear about it from him.</p>
+    {{ ladder(belts, true) }}
+    <p>At 16, students move to the adult belts and keep training with the same coach.</p>
+    <p>Stripes come from steady training. A child who trains twice a week moves faster than a child who trains once a week, and that is fine. Every child moves at a healthy pace.</p>
+    <p>Training twice a week, a first stripe lands in about a month.</p>
+    <p>Promotions happen in class, with family welcome to watch.</p>
+    <details class="mb-2">
+      <summary>How fast will my child earn a stripe?</summary>
+      <p>Kids earn one stripe a month with steady training. Sandy awards stripes in class and tells families when one is earned.</p>
+    </details>
+    <details>
+      <summary>What if we miss a month?</summary>
+      <p>Your child picks up right where they left off. Stripes come from training, and every class counts.</p>
+    </details>
+  </div>
+</section>
