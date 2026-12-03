@@ -520,3 +520,26 @@ describe('Belt and stripe explainers', () => {
     }
   });
 });
+
+describe('Guide release', () => {
+  it('builds the guide form, the three PDFs, and both articles with FAQs', async () => {
+    const hub = pageCache.get('guides/index.html')?.content;
+    assert.ok(hub, 'Missing built /guides');
+    const form = hub.match(/<form\b[^>]*aria-labelledby="guide-form-title"[^>]*>[\s\S]*?<\/form>/)?.[0];
+    assert.ok(form, 'Missing guide request form');
+    for (const name of ['guide', 'name', 'phone', 'email']) {
+      assert.ok(form.includes(`name="${name}"`), `Missing form field: ${name}`);
+    }
+    for (const filename of ['parents-guide-ssbjj-6-things.pdf', 'teens-guide-ssbjj-5-things.pdf', 'adults-guide-ssbjj-7-things.pdf']) {
+      const asset = `assets/guides/${filename}`;
+      assert.ok(hub.includes(`/${asset}`), `Missing guide link: ${asset}`);
+      const pdf = await fs.readFile(path.join(DIST, asset));
+      assert.equal(pdf.subarray(0, 5).toString(), '%PDF-', `Invalid PDF: ${asset}`);
+    }
+    for (const slug of ['what-age-can-my-child-start-jiu-jitsu', 'is-jiu-jitsu-safe-for-kids']) {
+      const article = pageCache.get(`blog/${slug}/index.html`)?.content;
+      assert.ok(article?.includes('aria-label="Quick Answer"'), `Missing article or quick answer: ${slug}`);
+      assert.match(article, /"@type"\s*:\s*"FAQPage"/, `Missing FAQPage: ${slug}`);
+    }
+  });
+});

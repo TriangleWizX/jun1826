@@ -1,0 +1,53 @@
+---json
+{
+  "layout": "layouts/article.njk",
+  "title": "What Age Can My Child Start Jiu Jitsu?",
+  "description": "Kids can start at age 4. See how Cubs, kids, and teens learn in one class.",
+  "canonicalUrl": "https://senseisandy.com/blog/what-age-can-my-child-start-jiu-jitsu",
+  "bodyClass": "page-blog",
+  "permalink": "/blog/what-age-can-my-child-start-jiu-jitsu/index.html",
+  "author": "Sandy Jose Nunez",
+  "faqItems": [
+    {
+      "question": "What is the youngest age?",
+      "answer": "Kids can start at age 4 in Warrior Cubs."
+    },
+    {
+      "question": "What if my child is shy?",
+      "answer": "Your child can watch and join a game when ready."
+    },
+    {
+      "question": "What should my child wear?",
+      "answer": "Wear soft gym clothes. We lend a gi for the first class."
+    }
+  ]
+}
+---
+<div class="ss-article-shell"><div class="ss-article-main"><article class="ss-prose ss-stack">
+<nav aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog">Blog</a></nav>
+<header><h1>What Age Can My Child Start Jiu Jitsu?</h1><p>By <a href="/bio" rel="author">Sandy Jose Nunez</a></p></header>
+<aside class="alert alert-light border" aria-label="Quick Answer"><h2>Quick Answer</h2><p>Kids can start at age 4. Warrior Cubs, ages 4 to 6, learn with short games. Kids ages 7 to 12 try each part of class. Teens ages 13 to 17 study Jiu Jitsu step by step.</p></aside>
+<section><h2>Ages 4 to 6</h2><p>Cubs play short games. They learn to listen, take turns, and help a friend.</p></section>
+<section><h2>Ages 7 to 12</h2><p>Kids learn where to hold and how to get free. They try short rounds with a coach.</p></section>
+<section><h2>Ages 13 to 17</h2><p>Teens work on balance. They learn how to move with a partner and make space.</p></section>
+<section><h2>One class for all three age groups</h2><p>Warrior Wildcats share one class. Older kids help the young ones. Sandy pairs kids by size and skill. Check the <a href="/schedule">class times</a>.</p></section>
+{% for review in reviews.reviews %}
+{% if review.author == "Hannah Haworth" %}
+<figure><blockquote>{{ review.quote | escape }}</blockquote><figcaption>{{ review.author | escape }} · Google review</figcaption></figure>
+{% endif %}{% endfor %}
+<section class="ss-faq-section"><h2>Questions parents ask</h2>
+{% for faq in faqItems %}<details class="mb-2"><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>{% endfor %}</section>
+<section><h2>Pick a class for your child</h2>
+<p><strong><a href="/bjj-classes/warrior-cubs-ages-4-6">Warrior Cubs ages 4 to 6</a></strong></p>
+<ul>
+<li><a href="/bjj-classes/kids-ages-7-12">Kids ages 7 to 12</a></li>
+<li><a href="/bjj-classes/teens-tannersville-ny">Teens ages 13 to 17</a></li>
+</ul>
+<p><a class="btn btn-primary" href="/free-bjj-intro-tannersville-ny#booking-flow">Reserve Free Intro</a></p>
+<p><a href="/guides">Get the free parent guide</a>.</p></section>
+<section><h2>Read more</h2><ul>
+<li><a href="/blog/bjj-vs-karate-for-kids-catskills">BJJ or karate for kids</a></li>
+<li><a href="/blog/bully-proof-jiu-jitsu-stories-catskills">Stories from local families</a></li>
+<li><a href="/blog/bjj-belts-stripes-promotions">Belts and stripes</a></li>
+<li><a href="/blog/how-to-pick-a-bjj-school-in-the-catskills">How to pick a BJJ school</a></li>
+</ul></section></article></div></div>

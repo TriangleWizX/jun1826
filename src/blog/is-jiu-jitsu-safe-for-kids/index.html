@@ -1,0 +1,52 @@
+---json
+{
+  "layout": "layouts/article.njk",
+  "title": "Is Jiu Jitsu Safe for Kids? What Parents Ask First",
+  "description": "See the class rules and partner games kids use to learn with care.",
+  "canonicalUrl": "https://senseisandy.com/blog/is-jiu-jitsu-safe-for-kids",
+  "bodyClass": "page-blog",
+  "permalink": "/blog/is-jiu-jitsu-safe-for-kids/index.html",
+  "author": "Sandy Jose Nunez",
+  "faqItems": [
+    {
+      "question": "Can kids get hurt?",
+      "answer": "Like other sports, Jiu Jitsu has risks. Sandy shows kids how to fall and tap."
+    },
+    {
+      "question": "What if a partner gets rough?",
+      "answer": "Your child can tap, speak up, or ask Sandy for help. Sandy can change the pair or the task."
+    },
+    {
+      "question": "What if my child feels shy on day one?",
+      "answer": "Your child can meet Sandy and watch a game first. They can join when ready."
+    }
+  ]
+}
+---
+<div class="ss-article-shell"><div class="ss-article-main"><article class="ss-prose ss-stack">
+<nav aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog">Blog</a></nav>
+<header><h1>Is Jiu Jitsu Safe for Kids? What Parents Ask First</h1><p>By <a href="/bio" rel="author">Sandy Jose Nunez</a></p></header>
+<aside class="alert alert-light border" aria-label="Quick Answer"><h2>Quick Answer</h2><p>Classes cap at 12. Sandy leads each class. Kids tap or speak up to end a round. They learn through calm, coached games in pairs.</p></aside>
+<section><h2>How class works</h2><p>Sandy shows the rules first. Kids warm up, play one game at a time, and try short rounds. Jiu Jitsu here is grappling with a coach. See <a href="/how-class-works">how class works</a>.</p></section>
+<section><h2>What kids practice</h2><p>Kids learn to fall with care, hold a spot, and get free. They learn to tap and speak up. Their partner lets go right away.</p></section>
+<section><h2>What parents see</h2><p>Kids work on skills and gain trust in their own moves as they train. Families share what they see at home. Read <a href="/reviews">their reviews</a>.</p></section>
+{% for review in reviews.reviews %}
+{% if review.author == "Holly Velez" %}
+<figure><blockquote>{{ review.quote | escape }}</blockquote><figcaption>{{ review.author | escape }} · Google review</figcaption></figure>
+{% endif %}{% endfor %}
+<section class="ss-faq-section"><h2>Questions parents ask</h2>
+{% for faq in faqItems %}<details class="mb-2"><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>{% endfor %}</section>
+<section><h2>Pick a class for your child</h2>
+<p><strong><a href="/bjj-classes/kids-ages-7-12">Kids ages 7 to 12</a></strong></p>
+<ul>
+<li><a href="/bjj-classes/warrior-cubs-ages-4-6">Warrior Cubs ages 4 to 6</a></li>
+<li><a href="/bjj-classes/teens-tannersville-ny">Teens ages 13 to 17</a></li>
+</ul>
+<p><a class="btn btn-primary" href="/free-bjj-intro-tannersville-ny#booking-flow">Reserve Free Intro</a></p>
+<p><a href="/guides">Get the free parent guide</a>.</p></section>
+<section><h2>Read more</h2><ul>
+<li><a href="/blog/bjj-vs-karate-for-kids-catskills">BJJ or karate for kids</a></li>
+<li><a href="/blog/bully-proof-jiu-jitsu-stories-catskills">Stories from local families</a></li>
+<li><a href="/blog/bjj-belts-stripes-promotions">Belts and stripes</a></li>
+<li><a href="/blog/how-to-pick-a-bjj-school-in-the-catskills">How to pick a BJJ school</a></li>
+</ul></section></article></div></div>
