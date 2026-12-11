@@ -15,8 +15,8 @@
 
 {% macro schema(review, businessId) %}
 {
-  "@type": "Review",
-  "itemReviewed": { "@id": {{ businessId | json | safe }} },
+  "@type": "Review",{% if businessId %}
+  "itemReviewed": { "@id": {{ businessId | json | safe }} },{% endif %}
   "author": { "@type": "Person", "name": {{ review.author | json | safe }} },
   "reviewRating": { "@type": "Rating", "ratingValue": 5, "bestRating": 5 },
   "reviewBody": {{ review.quote | json | safe }}
