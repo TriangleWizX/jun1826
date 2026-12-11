@@ -295,12 +295,12 @@ describe('Contract & Governance Suite', () => {
     assert.equal(breadcrumbFailures.length, 0, `BreadcrumbList schema gaps:\n${breadcrumbFailures.join('\n')}`);
   });
 
-  it('canonical schedule defines 11 BJJ classes and validates approved bootcamp entries', async () => {
+  it('canonical schedule defines 13 BJJ/Open Mat classes and validates approved bootcamp entries', async () => {
     const scheduleData = JSON.parse(await fs.readFile(path.join(ROOT, 'src/_data/schedule.json'), 'utf8'));
     const active = scheduleData.groupClasses.filter((item) => item.active);
     const bjjClasses = active.filter((item) => item.format !== 'Bootcamp');
     const bootcamps = active.filter((item) => item.format === 'Bootcamp');
-    assert.equal(bjjClasses.length, 11, 'Canonical schedule must have exactly 11 active recurring BJJ classes');
+    assert.equal(bjjClasses.length, 13, 'Canonical schedule must have exactly 13 active recurring BJJ/Open Mat classes');
     assert.ok([0, 2].includes(bootcamps.length), 'Canonical schedule may contain zero or exactly two bootcamp entries');
     if (bootcamps.length) {
       const expectedBootcamps = [
@@ -335,11 +335,13 @@ describe('Contract & Governance Suite', () => {
       ['Wednesday', 'Adult', '6:00 PM', 'Gi'],
       ['Thursday', 'Adult', '6:00 PM', 'Gi'],
       ['Friday', 'Adult', '6:00 PM', 'Gi'],
-      ['Saturday', 'Adult', '10:30 AM', 'No-Gi']
+      ['Saturday', 'Adult', '9:00 AM', 'No-Gi'],
+      ['Saturday', 'Women', '10:15 AM', 'No-Gi'],
+      ['Saturday', 'Adult', '11:00 AM', 'Open Mat']
     ];
 
     for (const [day, audience, time, format] of expected) {
-      const match = active.find((item) => item.day === day && item.audience === audience);
+      const match = active.find((item) => item.day === day && item.audience === audience && item.format === format);
       assert.ok(match, `Missing canonical class: ${day} ${audience}`);
       assert.equal(match.time, time, `Time mismatch for ${day} ${audience}`);
       assert.equal(match.format, format, `Format mismatch for ${day} ${audience}`);

@@ -20,16 +20,18 @@ function checkCanonicalSchedule() {
     ['Thursday', 'Adult', '6:00 PM', 'Gi'],
     ['Friday', 'Youth/Teen', '5:00 PM', 'Gi'],
     ['Friday', 'Adult', '6:00 PM', 'Gi'],
-    ['Saturday', 'Adult', '10:30 AM', 'No-Gi']
+    ['Saturday', 'Adult', '9:00 AM', 'No-Gi'],
+    ['Saturday', 'Women', '10:15 AM', 'No-Gi'],
+    ['Saturday', 'Adult', '11:00 AM', 'Open Mat']
   ];
   for (const [day, audience, time, format] of expected) {
-    const match = activeGroupClasses.find((entry) => entry.day === day && entry.audience === audience);
+    const match = activeGroupClasses.find((entry) => entry.day === day && entry.audience === audience && entry.format === format);
     if (!match || match.time !== time || match.format !== format) {
       return [`Canonical schedule mismatch: ${day} ${audience} ${time} ${format}`];
     }
   }
-  const EXPECTED_RECURRING_CLASSES = 13; // 11 BJJ classes + 2 Alley Bootcamp sessions (owner-approved Oct 20, 2026)
-  if (activeGroupClasses.length !== EXPECTED_RECURRING_CLASSES) return ['Canonical schedule must contain exactly eleven recurring classes.'];
+  const EXPECTED_RECURRING_CLASSES = 15; // 13 BJJ/Open Mat classes + 2 Alley Bootcamp sessions (WS-71)
+  if (activeGroupClasses.length !== EXPECTED_RECURRING_CLASSES) return ['Canonical schedule must contain exactly fifteen recurring classes.'];
   const foundations = activeGroupClasses.filter((entry) => entry.publicLabel === 'White Belt Foundations');
   if (foundations.length !== 2 || foundations.some((entry) => !['Tuesday', 'Thursday'].includes(entry.day) || entry.time !== '6:00 PM' || entry.programUrl !== '/white-belt-foundations/')) return ['White Belt Foundations must label only the Tuesday and Thursday 6 PM adult classes.'];
   const datedWomen = data.datedClasses || [];
@@ -59,9 +61,9 @@ function checkCanonicalSchedule() {
   const dayNames = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday' };
   const runtimeErrors = assertSameSlots('Runtime JSON', runtimeData.slots.filter((slot) => slot.active && slot.type === 'group').map((slot) => ({
     day: dayNames[slot.day],
-    audience: slot.ageLane === 'youth' ? 'Youth/Teen' : 'Adult',
-    time: `${slot.startTime} ${slot.startTime === '10:30' ? 'AM' : 'PM'}`,
-    format: slot.giNoGi === 'no-gi' ? 'No-Gi' : 'Gi'
+    audience: slot.ageLane === 'youth' ? 'Youth/Teen' : slot.ageLane === 'women' ? 'Women' : 'Adult',
+    time: `${slot.startTime} ${['9:00', '10:15', '11:00'].includes(slot.startTime) ? 'AM' : 'PM'}`,
+    format: slot.giNoGi === 'no-gi' ? 'No-Gi' : slot.giNoGi === 'open-mat' ? 'Open Mat' : 'Gi'
   })));
   if (runtimeErrors.length) return runtimeErrors;
 
@@ -105,7 +107,7 @@ function checkCanonicalSchedule() {
       ['Wednesday', '5:00–6:00 PM', 'Small-Group Class', 'Ages 5–17 No-Gi', '6:00–7:00 PM', 'Adult Small-Group Class, Ages 18+, Gi'],
       ['Thursday', '5:00–6:00 PM', 'Small-Group Class', 'Ages 5–17 Gi', '6:00–7:00 PM', 'Adult Small-Group Class, Ages 18+, Gi'],
       ['Friday', '5:00–6:00 PM', 'Small-Group Class', 'Ages 5–17 Gi', '6:00–7:00 PM', 'Adult Small-Group Class, Ages 18+, Gi'],
-      ['Saturday', '10:30–11:30 AM', 'Adult No-Gi', null, null, null]
+      ['Saturday', '9:00–10:00 AM', 'Saturday Start', '10:15–11:00 AM', '11:00–11:45 AM', 'Coffee Open Mat']
     ];
     const youthLinksAfterTime = (time) => rendered.includes(
       `${time} <a href="/bjj-classes/kids-tannersville-ny">Kids</a> + <a href="/bjj-classes/teens-tannersville-ny">Teens</a>`
