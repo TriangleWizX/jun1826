@@ -91,7 +91,7 @@
     if (closed) return [{ ...closed, label: `${closed.label} · Closed`, time: '' }];
     const special = schedule.specialEvents.filter((item) => item.date === key);
     if (special.length) return special.map((item) => ({ ...item, time: item.time || 'Text Sandy for time' }));
-    const regular = key >= schedule.season.effectiveDate ? schedule.groupClasses.filter((item) => item.active && item.dayOrder === date.getUTCDay()) : [];
+    const regular = key >= schedule.season.effectiveDate ? schedule.groupClasses.filter((item) => item.active && item.dayOrder === date.getUTCDay() && (!item.effectiveFrom || key >= item.effectiveFrom)) : [];
     const slots = [...regular, ...schedule.datedClasses.filter((item) => item.date === key)].sort((a, b) => {
       const minutes = (item) => { const match = item.time.match(/(\d+):(\d+)\s*(AM|PM)/); return match ? (+match[1] % 12 + (match[3] === 'PM' ? 12 : 0)) * 60 + +match[2] : 0; };
       return minutes(a) - minutes(b);
@@ -242,6 +242,9 @@
     const slots = classes(date);
     const cardFragment = document.createDocumentFragment();
     if (!slots.length) cardFragment.append(make('p', '', 'Rest day. Pick a class date above.'));
+    if (date.getUTCDay() === 6 && dateKey >= '2027-01-09' && slots.length) {
+      cardFragment.append(make('p', 'small text-muted mb-2', 'Doors open 8:45 AM. Coffee is on.'));
+    }
     for (const slot of slots) {
       const card = make('article', `ss-selected-class is-${kind(slot)}`);
       card.append(make('strong', '', slot.endTime ? `${slot.time}–${slot.endTime}` : slot.time), className(slot));

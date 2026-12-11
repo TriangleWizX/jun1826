@@ -18,11 +18,13 @@ const expected = [
   ["Wednesday", "Adult", "6:00 PM", "Gi"],
   ["Thursday", "Adult", "6:00 PM", "Gi"],
   ["Friday", "Adult", "6:00 PM", "Gi"],
-  ["Saturday", "Adult", "10:30 AM", "No-Gi"]
+  ["Saturday", "Adult", "9:00 AM", "No-Gi"],
+  ["Saturday", "Women", "10:15 AM", "No-Gi"],
+  ["Saturday", "Adult", "11:00 AM", "Open Mat"]
 ];
 const active = canonical.groupClasses.filter((item) => item.active);
 for (const [day, audience, time, format] of expected) {
-  const match = active.find((item) => item.day === day && item.audience === audience);
+  const match = active.find((item) => item.day === day && item.audience === audience && item.format === format);
   if (!match || match.time !== time || match.format !== format) fail(`canonical schedule mismatch: ${day} ${audience}`);
   if (match && !match.id) fail(`canonical class is missing an id: ${day} ${audience}`);
 }
@@ -75,16 +77,33 @@ for (const file of files) {
   const scanBody = file === "src/giveaway-rules.html"
     ? body.replace("Thursday, November 19, 2026 at 7:30 AM ET", "GIVEAWAY_OPENING_TIME")
     : file === "src/_data/schedule.json"
-    ? body.replace(/("id": "(?:tuesday|thursday)-alley-bootcamp"[\s\S]*?"active": true)/g, (entry) =>
-        entry.replace(/"(?:time|endTime)": "(?:6:30 AM|7:10 AM)"/g, '"time": "BOOTCAMP_TIME"'))
+    ? body
+        .replace(/("id": "(?:tuesday|thursday)-alley-bootcamp"[\s\S]*?"active": true)/g, (entry) =>
+          entry.replace(/"(?:time|endTime)": "(?:6:30 AM|7:10 AM)"/g, '"time": "BOOTCAMP_TIME"'))
+        .replace(/("id": "saturday-adult-nogi"[\s\S]*?"active": true)/g, (entry) =>
+          entry.replace(/"endTime": "10:00 AM"/g, '"endTime": "SATURDAY_START_END"'))
     : file === "dist/schedule/index.html"
-      ? body.replace(/&quot;id&quot;:&quot;(?:tuesday|thursday)-alley-bootcamp&quot;,[^}]*?&quot;active&quot;:true/g, (entry) =>
-          entry.replace(/&quot;(?:time|endTime)&quot;:&quot;(?:6:30 AM|7:10 AM)&quot;/g, "&quot;time&quot;:&quot;BOOTCAMP_TIME&quot;"))
+      ? body
+          .replace(/&quot;id&quot;:&quot;(?:tuesday|thursday)-alley-bootcamp&quot;,[^}]*?&quot;active&quot;:true/g, (entry) =>
+            entry.replace(/&quot;(?:time|endTime)&quot;:&quot;(?:6:30 AM|7:10 AM)&quot;/g, "&quot;time&quot;:&quot;BOOTCAMP_TIME&quot;"))
+          .replace(/&quot;id&quot;:&quot;saturday-adult-nogi&quot;,[^}]*?&quot;active&quot;:true/g, (entry) =>
+            entry.replace(/&quot;endTime&quot;:&quot;10:00 AM&quot;/g, "&quot;endTime&quot;:&quot;SATURDAY_START_END&quot;"))
+          .replaceAll("9:00–10:00 AM", "SATURDAY_START_RANGE")
+      .replaceAll("9:00-10:00 AM", "SATURDAY_START_RANGE")
+          .replaceAll("9:00 to 10:00 AM", "SATURDAY_START_RANGE")
       : body
       // These exact rendered labels are permitted only after the canonical rows above pass.
       .replaceAll("Tue + Thu, 6:30 AM", "BOOTCAMP_TIME")
       .replaceAll("Tuesday 6:30 AM Bootcamp", "BOOTCAMP_TIME")
-      .replaceAll("Thursday 6:30 AM Bootcamp", "BOOTCAMP_TIME");
+      .replaceAll("Thursday 6:30 AM Bootcamp", "BOOTCAMP_TIME")
+      .replaceAll("9:00–10:00 AM", "SATURDAY_START_RANGE")
+      .replaceAll("9:00-10:00 AM", "SATURDAY_START_RANGE")
+      .replaceAll("9:00 AM–10:00 AM", "SATURDAY_START_RANGE")
+      .replaceAll("9:00 AM – 10:00 AM", "SATURDAY_START_RANGE")
+      .replaceAll("9:00 to 10:00 AM", "SATURDAY_START_RANGE")
+      .replaceAll('"end": "10:00 AM"', '"end": "SATURDAY_START_END"')
+      .replaceAll('"end_time": "10:00 AM"', '"end_time": "SATURDAY_START_END"')
+      .replaceAll('"endTime": "10:00"', '"endTime": "SATURDAY_START_END"');
   for (const rule of banned) if (rule.test(scanBody)) fail(`${file}: contains banned volatile fact or legacy term ${rule}`);
 }
 

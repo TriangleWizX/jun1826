@@ -44,7 +44,7 @@
             {% set h = slot.time24.split(":")[0] | int %}
             {% set m = slot.time24.split(":")[1] %}
             {% set endH = h + 1 %}
-            {% set endTime24 = ("0" ~ endH if endH < 10 else endH) ~ ":" ~ m %}
+            {% set endTime24 = slot.endTime24 or (("0" ~ endH if endH < 10 else endH) ~ ":" ~ m) %}
             {% if slot.day == "Saturday" %}
               {% if not satOpens or slot.time24 < satOpens %}{% set satOpens = slot.time24 %}{% endif %}
               {% if not satCloses or endTime24 > satCloses %}{% set satCloses = endTime24 %}{% endif %}

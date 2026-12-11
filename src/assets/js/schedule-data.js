@@ -73,15 +73,39 @@ window.SSBJJ_SCHEDULE = {
       "format": "Gi"
     },
     {
-      "id": "saturday-adult-nogi-1030",
+      "id": "saturday-adult-nogi",
       "days": [
         "Saturday"
       ],
-      "start": "10:30 AM",
-      "end": "11:30 AM",
+      "start": "9:00 AM",
+      "end": "10:00 AM",
       "audience": "Adult",
       "format": "No-Gi",
+      "publicLabel": "Saturday Start",
       "note": "Youth and teens require Sandy's approval."
+    },
+    {
+      "id": "saturday-womens-foundations",
+      "days": [
+        "Saturday"
+      ],
+      "start": "10:15 AM",
+      "end": "11:00 AM",
+      "audience": "Women",
+      "format": "No-Gi",
+      "publicLabel": "Women's Foundations"
+    },
+    {
+      "id": "saturday-coffee-open-mat",
+      "days": [
+        "Saturday"
+      ],
+      "start": "11:00 AM",
+      "end": "11:45 AM",
+      "audience": "Adult",
+      "format": "Open Mat",
+      "publicLabel": "Coffee Open Mat",
+      "note": "All members welcome. Visitors on Day Pass or Ski Season Pass. Youth and teens require Sandy's approval."
     }
   ],
   "privateCoaching": [
