@@ -102,7 +102,7 @@
     const festivitiesFocus = key.startsWith('2026-12-') ? festivities.get(format(date, { month: 'short', day: 'numeric' })) : undefined;
     if (!introFocus && !warriorCubsFocus && !festivitiesFocus) return slots;
     return slots.map((slot) => {
-      if (festivitiesFocus && slot.audience === 'Adult' && slot.format !== 'Bootcamp') {
+      if (festivitiesFocus && slot.audience === 'Adult' && slot.format !== 'Bootcamp' && slot.format !== 'Open Mat') {
         const timing = date.getUTCDay() === 6 ? root.dataset.festivusSaturdayTime : root.dataset.festivusAdultTime;
         const parts = timing?.match(/^(\d{1,2})(?::(\d{2}))? to (\d{1,2})(?::(\d{2}))? (AM|PM)$/);
         const time = parts ? `${parts[1]}:${parts[2] || '00'} ${parts[5]}` : slot.time;
@@ -242,10 +242,8 @@
     const slots = classes(date);
     const cardFragment = document.createDocumentFragment();
     if (!slots.length) cardFragment.append(make('p', '', 'Rest day. Pick a class date above.'));
-    if (date.getUTCDay() === 6 && dateKey >= '2027-01-09' && slots.length) {
+    if (date.getUTCDay() === 6 && dateKey >= '2026-12-12' && slots.length) {
       cardFragment.append(make('p', 'small text-muted mb-2', 'Doors open 8:45 AM. Coffee is on.'));
-    } else if ((dateKey === '2026-12-12' || dateKey === '2026-12-19') && slots.length) {
-      cardFragment.append(make('p', 'small text-muted mb-2', 'Doors open 8:50 AM. Coffee is on.'));
     }
     for (const slot of slots) {
       const card = make('article', `ss-selected-class is-${kind(slot)}`);
