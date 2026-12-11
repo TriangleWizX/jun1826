@@ -44,6 +44,12 @@ extraCss:
   .wbf-page .wbf-safe-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.5rem; max-width: 760px; margin: 1.5rem auto 0; padding: 0; list-style: none; }
   .wbf-page .wbf-safe-list li { padding: .75rem; }
   .wbf-page .wbf-cta { max-width: 900px; margin-inline: auto; padding: clamp(2rem, 5vw, 4rem); background: var(--wbf-paper); border: 7px solid #e8ede7; border-radius: 28px; }
+  .wbf-page .wbf-skill-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; list-style: none; padding: 0; margin: 1.25rem auto 1rem; max-width: 720px; }
+  .wbf-page .wbf-skill-chips li { padding: .35rem .85rem; border-radius: 999px; background: #fff; border: 1px solid rgba(54, 43, 36, .16); font-size: .85rem; font-weight: 600; color: var(--wbf-ink); }
+  .wbf-page .wbf-next-badge { display: inline-block; margin-left: .45rem; padding: .1rem .5rem; border-radius: 999px; background: var(--wbf-green); color: #fff; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; vertical-align: middle; }
+  .wbf-page .wbf-archive { max-width: 1080px; margin: 0 auto; text-align: left; background: var(--wbf-paper); border: 4px solid #e8ede7; border-radius: 22px; padding: 1.25rem 1.5rem; }
+  .wbf-page .wbf-archive summary { cursor: pointer; font-weight: 600; color: var(--wbf-ink); font-size: 1.05rem; }
+  .wbf-page .wbf-archive .wbf-syllabus { text-align: center; }
   .wbf-page a:focus-visible { outline: 3px solid var(--wbf-green); outline-offset: 5px; }
   @media (max-width: 900px) { .wbf-page .wbf-syllabus { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 767px) { .wbf-page .container { width: min(100% - 2rem, 1080px); } .wbf-page .wbf-facts, .wbf-page .wbf-stages, .wbf-page .wbf-safe-list, .wbf-page .wbf-syllabus { grid-template-columns: 1fr; } .wbf-page .wbf-fact:last-child { grid-column: auto; } }
@@ -88,7 +94,7 @@ extraCss:
         <li>Tue Jan 26: Attacking and escaping turtle position</li>
         <li>Thu Jan 28: Attacking and defending half guard</li>
       </ul>
-      <p>For people who never visited. One missed session can be made up in the next White Belt Foundations class. After the 4 weeks, step into Core Culture. Your gi is already yours.</p>
+      <p>For people who never visited. One missed session can be made up in the next White Belt Foundations class. After the final Intro week (Jan 26 and 28), <a href="#foundations-syllabus-title">February Foundations</a> resumes Tue Feb 2 as your next step into Core Culture. Your gi is already yours.</p>
       <p>Training with your child? Warrior Cubs runs at 5 PM the same nights, for ages 4 to 6. <a href="/bjj-classes/kids-tannersville-ny/#warrior-cubs-title">See Warrior Cubs</a>.</p>
       <div class="wbf-actions">
         <a class="btn-premium btn-premium--primary" href="{{ contact.smsHref }}"><span>Text INTRO to save your spot</span></a>
@@ -103,56 +109,52 @@ extraCss:
       <div class="wbf-facts">
         <article class="wbf-fact"><h3>For adults 18+</h3><p>Learn the first skills one step at a time.</p></article>
         <article class="wbf-fact"><h3>Tuesday and Thursday</h3><p>Class starts at 6 PM. Tuesdays Gi, Thursdays No-Gi. See the <a href="/schedule">current schedule</a>.</p></article>
-        <article class="wbf-fact"><h3>24 lessons</h3><p>Class one is October 13. Class 24 is February 2.</p></article>
+        <article class="wbf-fact"><h3>24 lessons</h3><p>2027 cycle resumes Tue Feb 2 with Lesson 24, then Lesson 1 onward.</p></article>
       </div>
     </div>
   </section>
 
   <section class="wbf-section wbf-section--tint" aria-labelledby="foundations-syllabus-title">
     <div class="container ss-container">
-      <span class="ss-eyebrow">The 24-class path</span>
+      <span class="ss-eyebrow">2027 Foundations cycle</span>
       <h2 id="foundations-syllabus-title">Six skills, then start again.</h2>
-      <p class="wbf-lede">Each six-class round has one of each skill type.</p>
-      <div class="wbf-syllabus" role="list" aria-label="24 dated White Belt Foundations lessons">
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-10-13">Lesson 1 · Tue, Oct 13</time><h3>Escape: side and headlock</h3><p>Make space. Find guard. Free your head.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Turn in and find guard.</p><p><strong>Chest to back:</strong> Face your partner and free your head.</p><p><strong>Neutral guard:</strong> Make space and stand up.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-10-15">Lesson 2 · Thu, Oct 15</time><h3>Takedown: body lock trip</h3><p>Trip the near or far leg.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Hold close and turn to the side.</p><p><strong>Chest to back:</strong> Turn, step behind, and hold.</p><p><strong>Neutral guard:</strong> Step in and reach for one leg.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-10-20">Lesson 3 · Tue, Oct 20</time><h3>Submit: armbar from guard</h3><p>Use your legs to hold the arm.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Frame, turn, and find guard.</p><p><strong>Chest to back:</strong> Turn in and clear the arm.</p><p><strong>Neutral guard:</strong> Set up the armbar with control.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-10-22">Lesson 4 · Thu, Oct 22</time><h3>Sweep: hip bump to Kimura</h3><p>Tip your partner, then hold the arm.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Make space, then sit up.</p><p><strong>Chest to back:</strong> Turn in and face your partner.</p><p><strong>Neutral guard:</strong> Sit up and tip your partner.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-10-27">Lesson 5 · Tue, Oct 27</time><h3>Guard pass: X-pass</h3><p>Open the guard and move past the legs.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Hold side control as they turn in.</p><p><strong>Chest to back:</strong> Follow as they turn to their side.</p><p><strong>Neutral guard:</strong> Open guard and move past the legs.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-10-29">Lesson 6 · Thu, Oct 29</time><h3>Guard attack: arm drag</h3><p>Pull the arm and take the back.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Make space and find guard.</p><p><strong>Chest to back:</strong> Keep hooks as your partner turns in.</p><p><strong>Neutral guard:</strong> Pull the arm and take the back.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-11-03">Lesson 7 · Tue, Nov 3</time><h3>Escape: mount</h3><p>Bridge or make space with your elbow.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Bridge, turn, and find guard.</p><p><strong>Chest to back:</strong> Turn your shoulders to the mat.</p><p><strong>Neutral guard:</strong> Frame and stand up.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-11-05">Lesson 8 · Thu, Nov 5</time><h3>Takedown: hip throws</h3><p>Turn your hips for o-goshi and uki-goshi.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Hold close and turn your hips.</p><p><strong>Chest to back:</strong> Turn to face your partner.</p><p><strong>Neutral guard:</strong> Step in and turn for the throw.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-11-10">Lesson 9 · Tue, Nov 10</time><h3>Submit: triangle</h3><p>Block the arm and use your legs.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Frame and turn to guard.</p><p><strong>Chest to back:</strong> Turn in and face your partner.</p><p><strong>Neutral guard:</strong> Block the arm and set your legs.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-11-12">Lesson 10 · Thu, Nov 12</time><h3>Sweep: old-school roll</h3><p>Tip your partner and roll through.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Frame, turn, and find guard.</p><p><strong>Chest to back:</strong> Turn under and face your partner.</p><p><strong>Neutral guard:</strong> Pull the leg and roll through.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-11-17">Lesson 11 · Tue, Nov 17</time><h3>Guard pass: stack pass</h3><p>Open the guard with your knee in.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Hold close as they frame.</p><p><strong>Chest to back:</strong> Follow their turn to the side.</p><p><strong>Neutral guard:</strong> Open the guard and move past.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-11-19">Lesson 12 · Thu, Nov 19</time><h3>Guard attack: knee shield</h3><p>Use an arm drag to take the back.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Make space with your knee shield.</p><p><strong>Chest to back:</strong> Keep your back hooks as they turn.</p><p><strong>Neutral guard:</strong> Frame, arm drag, and take the back.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-11-24">Lesson 13 · Tue, Nov 24</time><h3>Escape: back control</h3><p>Turn your shoulders to the mat.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Turn in and face your partner.</p><p><strong>Chest to back:</strong> Clear a hook and turn to the mat.</p><p><strong>Neutral guard:</strong> Frame, make space, and stand.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-12-01">Lesson 14 · Tue, Dec 1</time><h3>Takedown: ankle pick</h3><p>Move your partner, then take the ankle.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Keep a close hold and turn.</p><p><strong>Chest to back:</strong> Turn to face and clear the hold.</p><p><strong>Neutral guard:</strong> Move them, then reach for the ankle.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-12-03">Lesson 15 · Thu, Dec 3</time><h3>Submit: back choke</h3><p>Hold the back with hooks. Learn a safe finish.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Turn in and find a safe frame.</p><p><strong>Chest to back:</strong> Keep hooks as your partner clears them.</p><p><strong>Neutral guard:</strong> Pull the arm and set your hooks.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-12-08">Lesson 16 · Tue, Dec 8</time><h3>Sweep: butterfly hook</h3><p>Lift with a hook and tip your partner.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Make space and sit up.</p><p><strong>Chest to back:</strong> Turn in and face your partner.</p><p><strong>Neutral guard:</strong> Lift with a hook and tip them.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-12-10">Lesson 17 · Thu, Dec 10</time><h3>Guard pass: half guard</h3><p>Open the guard and pin one leg.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Hold side control as they turn.</p><p><strong>Chest to back:</strong> Follow their turn and hold.</p><p><strong>Neutral guard:</strong> Pin one leg and move past.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-12-15">Lesson 18 · Tue, Dec 15</time><h3>Guard attack: butterfly</h3><p>Use an arm drag to take the back.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Make space and sit up.</p><p><strong>Chest to back:</strong> Keep hooks as they turn in.</p><p><strong>Neutral guard:</strong> Arm drag, then take the back.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-12-17">Lesson 19 · Thu, Dec 17</time><h3>Escape: standing headlock</h3><p>Learn what to do early and late.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Turn in and make space.</p><p><strong>Chest to back:</strong> Turn to face and clear the hold.</p><p><strong>Neutral guard:</strong> Keep your base and free your head.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-12-22">Lesson 20 · Tue, Dec 22</time><h3>Takedown: collar or arm drag</h3><p>Pull, step in, and take one leg.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Keep your base as they turn.</p><p><strong>Chest to back:</strong> Turn in and face your partner.</p><p><strong>Neutral guard:</strong> Drag the arm and take one leg.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-12-24">Lesson 21 · Thu, Dec 24</time><h3>Submit: Americana and Kimura</h3><p>Learn arm holds from top and side.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Frame and turn to your side.</p><p><strong>Chest to back:</strong> Turn in and clear the arm.</p><p><strong>Neutral guard:</strong> Hold the arm and keep your base.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-12-29">Lesson 22 · Tue, Dec 29</time><h3>Sweep: review both sweeps</h3><p>Practice the hip bump and hook sweep.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Make space and sit up.</p><p><strong>Chest to back:</strong> Turn in and face your partner.</p><p><strong>Neutral guard:</strong> Tip your partner with either sweep.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2026-12-31">Lesson 23 · Thu, Dec 31</time><h3>Guard pass: kneeling over pass</h3><p>Open the guard and move past the legs.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Hold the top as they frame.</p><p><strong>Chest to back:</strong> Follow their turn and hold.</p><p><strong>Neutral guard:</strong> Open the guard and pass.</p></div></article>
-        <article class="wbf-lesson" role="listitem"><time datetime="2027-02-02">Lesson 24 · Tue, Feb 2</time><h3>Guard attack: punch block</h3><p>Block the arm and use your legs.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Frame, make space, and find guard.</p><p><strong>Chest to back:</strong> Keep hooks as they turn in.</p><p><strong>Neutral guard:</strong> Block the arm and set your legs.</p></div></article>
-      </div>
-      <h3>January: Intro to BJJ</h3>
-      <p class="wbf-lede">Jan 5 opens the Intro course. New beginners start here.</p>
-      <ul class="wbf-safe-list">
-        <li>Tue Jan 5: Attacking from closed guard</li>
-        <li>Thu Jan 7: Opening and passing closed guard</li>
-        <li>Tue Jan 12: Escaping pins</li>
-        <li>Thu Jan 14: Finishing from the back</li>
-        <li>Tue Jan 19: Maintaining mount</li>
-        <li>Thu Jan 21: Maintaining sidemount</li>
-        <li>Tue Jan 26: Attacking and escaping turtle position</li>
-        <li>Thu Jan 28: Attacking and defending half guard</li>
+      <p class="wbf-lede">Foundations resumes Tue Feb 2, 2027 with Lesson 24, then rolls straight into Lesson 1 so students mid-cycle keep their place.</p>
+      <ul class="wbf-skill-chips" aria-label="Six-skill loop">
+        <li>Escape</li>
+        <li>Takedown</li>
+        <li>Submit</li>
+        <li>Sweep</li>
+        <li>Guard pass</li>
+        <li>Guard attack</li>
       </ul>
-      <p><a href="#intro-january-title">See the Intro to BJJ course</a>.</p>
-      <p class="wbf-rolling-note">This group rolls on. After lesson 24, the same six skills start again. You can take a class you missed then. New in January? Start with <a href="#intro-january-title">Intro to BJJ, Jan 5 to 28</a>.</p>
+      <p class="wbf-rolling-note">Miss a lesson? Catch it next cycle. The six skills repeat every six classes.</p>
+      <div class="wbf-syllabus" role="list" aria-label="2027 White Belt Foundations lessons" data-wbf-2027-list>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-02-02"><time datetime="2027-02-02">Lesson 24 · Tue, Feb 2</time><h3>Guard attack: punch block</h3><p>Block the arm and use your legs.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Frame, make space, and find guard.</p><p><strong>Chest to back:</strong> Keep hooks as they turn in.</p><p><strong>Neutral guard:</strong> Block the arm and set your legs.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-02-04"><time datetime="2027-02-04">Lesson 1 · Thu, Feb 4</time><h3>Escape: side and headlock</h3><p>Make space. Find guard. Free your head.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Turn in and find guard.</p><p><strong>Chest to back:</strong> Face your partner and free your head.</p><p><strong>Neutral guard:</strong> Make space and stand up.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-02-09"><time datetime="2027-02-09">Lesson 2 · Tue, Feb 9</time><h3>Takedown: body lock trip</h3><p>Trip the near or far leg.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Hold close and turn to the side.</p><p><strong>Chest to back:</strong> Turn, step behind, and hold.</p><p><strong>Neutral guard:</strong> Step in and reach for one leg.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-02-11"><time datetime="2027-02-11">Lesson 3 · Thu, Feb 11</time><h3>Submit: armbar from guard</h3><p>Use your legs to hold the arm.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Frame, turn, and find guard.</p><p><strong>Chest to back:</strong> Turn in and clear the arm.</p><p><strong>Neutral guard:</strong> Set up the armbar with control.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-02-16"><time datetime="2027-02-16">Lesson 4 · Tue, Feb 16</time><h3>Sweep: hip bump to Kimura</h3><p>Tip your partner, then hold the arm.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Make space, then sit up.</p><p><strong>Chest to back:</strong> Turn in and face your partner.</p><p><strong>Neutral guard:</strong> Sit up and tip your partner.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-02-18"><time datetime="2027-02-18">Lesson 5 · Thu, Feb 18</time><h3>Guard pass: X-pass</h3><p>Open the guard and move past the legs.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Hold side control as they turn in.</p><p><strong>Chest to back:</strong> Follow as they turn to their side.</p><p><strong>Neutral guard:</strong> Open guard and move past the legs.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-02-23"><time datetime="2027-02-23">Lesson 6 · Tue, Feb 23</time><h3>Guard attack: arm drag</h3><p>Pull the arm and take the back.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Make space and find guard.</p><p><strong>Chest to back:</strong> Keep hooks as your partner turns in.</p><p><strong>Neutral guard:</strong> Pull the arm and take the back.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-02-25"><time datetime="2027-02-25">Lesson 7 · Thu, Feb 25</time><h3>Escape: mount</h3><p>Bridge or make space with your elbow.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Bridge, turn, and find guard.</p><p><strong>Chest to back:</strong> Turn your shoulders to the mat.</p><p><strong>Neutral guard:</strong> Frame and stand up.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-03-02"><time datetime="2027-03-02">Lesson 8 · Tue, Mar 2</time><h3>Takedown: hip throws</h3><p>Turn your hips for o-goshi and uki-goshi.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Hold close and turn your hips.</p><p><strong>Chest to back:</strong> Turn to face your partner.</p><p><strong>Neutral guard:</strong> Step in and turn for the throw.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-03-04"><time datetime="2027-03-04">Lesson 9 · Thu, Mar 4</time><h3>Submit: triangle</h3><p>Block the arm and use your legs.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Frame and turn to guard.</p><p><strong>Chest to back:</strong> Turn in and face your partner.</p><p><strong>Neutral guard:</strong> Block the arm and set your legs.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-03-09"><time datetime="2027-03-09">Lesson 10 · Tue, Mar 9</time><h3>Sweep: old-school roll</h3><p>Tip your partner and roll through.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Frame, turn, and find guard.</p><p><strong>Chest to back:</strong> Turn under and face your partner.</p><p><strong>Neutral guard:</strong> Pull the leg and roll through.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-03-11"><time datetime="2027-03-11">Lesson 11 · Thu, Mar 11</time><h3>Guard pass: stack pass</h3><p>Open the guard with your knee in.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Hold close as they frame.</p><p><strong>Chest to back:</strong> Follow their turn to the side.</p><p><strong>Neutral guard:</strong> Open the guard and move past.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-03-16"><time datetime="2027-03-16">Lesson 12 · Tue, Mar 16</time><h3>Guard attack: knee shield</h3><p>Use an arm drag to take the back.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Make space with your knee shield.</p><p><strong>Chest to back:</strong> Keep your back hooks as they turn.</p><p><strong>Neutral guard:</strong> Frame, arm drag, and take the back.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-03-18"><time datetime="2027-03-18">Lesson 13 · Thu, Mar 18</time><h3>Escape: back control</h3><p>Turn your shoulders to the mat.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Turn in and face your partner.</p><p><strong>Chest to back:</strong> Clear a hook and turn to the mat.</p><p><strong>Neutral guard:</strong> Frame, make space, and stand.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-03-23"><time datetime="2027-03-23">Lesson 14 · Tue, Mar 23</time><h3>Takedown: ankle pick</h3><p>Move your partner, then take the ankle.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Keep a close hold and turn.</p><p><strong>Chest to back:</strong> Turn to face and clear the hold.</p><p><strong>Neutral guard:</strong> Move them, then reach for the ankle.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-03-25"><time datetime="2027-03-25">Lesson 15 · Thu, Mar 25</time><h3>Submit: back choke</h3><p>Hold the back with hooks. Learn a safe finish.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Turn in and find a safe frame.</p><p><strong>Chest to back:</strong> Keep hooks as your partner clears them.</p><p><strong>Neutral guard:</strong> Pull the arm and set your hooks.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-03-30"><time datetime="2027-03-30">Lesson 16 · Tue, Mar 30</time><h3>Sweep: butterfly hook</h3><p>Lift with a hook and tip your partner.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Make space and sit up.</p><p><strong>Chest to back:</strong> Turn in and face your partner.</p><p><strong>Neutral guard:</strong> Lift with a hook and tip them.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-04-01"><time datetime="2027-04-01">Lesson 17 · Thu, Apr 1</time><h3>Guard pass: half guard</h3><p>Open the guard and pin one leg.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Hold side control as they turn.</p><p><strong>Chest to back:</strong> Follow their turn and hold.</p><p><strong>Neutral guard:</strong> Pin one leg and move past.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-04-06"><time datetime="2027-04-06">Lesson 18 · Tue, Apr 6</time><h3>Guard attack: butterfly</h3><p>Use an arm drag to take the back.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Make space and sit up.</p><p><strong>Chest to back:</strong> Keep hooks as they turn in.</p><p><strong>Neutral guard:</strong> Arm drag, then take the back.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-04-08"><time datetime="2027-04-08">Lesson 19 · Thu, Apr 8</time><h3>Escape: standing headlock</h3><p>Learn what to do early and late.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Turn in and make space.</p><p><strong>Chest to back:</strong> Turn to face and clear the hold.</p><p><strong>Neutral guard:</strong> Keep your base and free your head.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-04-13"><time datetime="2027-04-13">Lesson 20 · Tue, Apr 13</time><h3>Takedown: collar or arm drag</h3><p>Pull, step in, and take one leg.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Keep your base as they turn.</p><p><strong>Chest to back:</strong> Turn in and face your partner.</p><p><strong>Neutral guard:</strong> Drag the arm and take one leg.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-04-15"><time datetime="2027-04-15">Lesson 21 · Thu, Apr 15</time><h3>Submit: Americana and Kimura</h3><p>Learn arm holds from top and side.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Frame and turn to your side.</p><p><strong>Chest to back:</strong> Turn in and clear the arm.</p><p><strong>Neutral guard:</strong> Hold the arm and keep your base.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-04-20"><time datetime="2027-04-20">Lesson 22 · Tue, Apr 20</time><h3>Sweep: review both sweeps</h3><p>Practice the hip bump and hook sweep.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Make space and sit up.</p><p><strong>Chest to back:</strong> Turn in and face your partner.</p><p><strong>Neutral guard:</strong> Tip your partner with either sweep.</p></div></article>
+        <article class="wbf-lesson" role="listitem" data-lesson-date="2027-04-22"><time datetime="2027-04-22">Lesson 23 · Thu, Apr 22</time><h3>Guard pass: kneeling over pass</h3><p>Open the guard and move past the legs.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Hold the top as they frame.</p><p><strong>Chest to back:</strong> Follow their turn and hold.</p><p><strong>Neutral guard:</strong> Open the guard and pass.</p></div></article>
+      </div>
+      <p class="wbf-rolling-note">New in January? Start with <a href="#intro-january-title">Intro to BJJ, Jan 5 to 28</a>, then continue into February Foundations on Tue Feb 2.</p>
     </div>
   </section>
 
@@ -202,4 +204,85 @@ extraCss:
       <p class="small text-muted mt-4 mb-0">{{ contact.addressLine1 }}, {{ contact.cityStateZip }} · <a href="{{ contact.phoneHref }}">{{ contact.phoneDisplay }}</a></p>
     </div>
   </section>
+
+  <section class="wbf-section" aria-label="2026 cycle archive">
+    <div class="container ss-container">
+      <details id="wbf-archive-2026" class="wbf-archive">
+        <summary>2026 cycle · 23 lessons taught · Oct to Dec</summary>
+        <p class="small text-muted mt-3 mb-0">Lessons 1 to 23 taught from October through December 2026.</p>
+        <div class="wbf-syllabus" role="list" aria-label="2026 archived White Belt Foundations lessons">
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-10-13">Lesson 1 · Tue, Oct 13</time><h3>Escape: side and headlock</h3><p>Make space. Find guard. Free your head.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Turn in and find guard.</p><p><strong>Chest to back:</strong> Face your partner and free your head.</p><p><strong>Neutral guard:</strong> Make space and stand up.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-10-15">Lesson 2 · Thu, Oct 15</time><h3>Takedown: body lock trip</h3><p>Trip the near or far leg.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Hold close and turn to the side.</p><p><strong>Chest to back:</strong> Turn, step behind, and hold.</p><p><strong>Neutral guard:</strong> Step in and reach for one leg.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-10-20">Lesson 3 · Tue, Oct 20</time><h3>Submit: armbar from guard</h3><p>Use your legs to hold the arm.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Frame, turn, and find guard.</p><p><strong>Chest to back:</strong> Turn in and clear the arm.</p><p><strong>Neutral guard:</strong> Set up the armbar with control.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-10-22">Lesson 4 · Thu, Oct 22</time><h3>Sweep: hip bump to Kimura</h3><p>Tip your partner, then hold the arm.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Make space, then sit up.</p><p><strong>Chest to back:</strong> Turn in and face your partner.</p><p><strong>Neutral guard:</strong> Sit up and tip your partner.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-10-27">Lesson 5 · Tue, Oct 27</time><h3>Guard pass: X-pass</h3><p>Open the guard and move past the legs.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Hold side control as they turn in.</p><p><strong>Chest to back:</strong> Follow as they turn to their side.</p><p><strong>Neutral guard:</strong> Open guard and move past the legs.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-10-29">Lesson 6 · Thu, Oct 29</time><h3>Guard attack: arm drag</h3><p>Pull the arm and take the back.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Make space and find guard.</p><p><strong>Chest to back:</strong> Keep hooks as your partner turns in.</p><p><strong>Neutral guard:</strong> Pull the arm and take the back.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-11-03">Lesson 7 · Tue, Nov 3</time><h3>Escape: mount</h3><p>Bridge or make space with your elbow.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Bridge, turn, and find guard.</p><p><strong>Chest to back:</strong> Turn your shoulders to the mat.</p><p><strong>Neutral guard:</strong> Frame and stand up.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-11-05">Lesson 8 · Thu, Nov 5</time><h3>Takedown: hip throws</h3><p>Turn your hips for o-goshi and uki-goshi.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Hold close and turn your hips.</p><p><strong>Chest to back:</strong> Turn to face your partner.</p><p><strong>Neutral guard:</strong> Step in and turn for the throw.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-11-10">Lesson 9 · Tue, Nov 10</time><h3>Submit: triangle</h3><p>Block the arm and use your legs.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Frame and turn to guard.</p><p><strong>Chest to back:</strong> Turn in and face your partner.</p><p><strong>Neutral guard:</strong> Block the arm and set your legs.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-11-12">Lesson 10 · Thu, Nov 12</time><h3>Sweep: old-school roll</h3><p>Tip your partner and roll through.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Frame, turn, and find guard.</p><p><strong>Chest to back:</strong> Turn under and face your partner.</p><p><strong>Neutral guard:</strong> Pull the leg and roll through.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-11-17">Lesson 11 · Tue, Nov 17</time><h3>Guard pass: stack pass</h3><p>Open the guard with your knee in.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Hold close as they frame.</p><p><strong>Chest to back:</strong> Follow their turn to the side.</p><p><strong>Neutral guard:</strong> Open the guard and move past.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-11-19">Lesson 12 · Thu, Nov 19</time><h3>Guard attack: knee shield</h3><p>Use an arm drag to take the back.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Make space with your knee shield.</p><p><strong>Chest to back:</strong> Keep your back hooks as they turn.</p><p><strong>Neutral guard:</strong> Frame, arm drag, and take the back.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-11-24">Lesson 13 · Tue, Nov 24</time><h3>Escape: back control</h3><p>Turn your shoulders to the mat.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Turn in and face your partner.</p><p><strong>Chest to back:</strong> Clear a hook and turn to the mat.</p><p><strong>Neutral guard:</strong> Frame, make space, and stand.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-12-01">Lesson 14 · Tue, Dec 1</time><h3>Takedown: ankle pick</h3><p>Move your partner, then take the ankle.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Keep a close hold and turn.</p><p><strong>Chest to back:</strong> Turn to face and clear the hold.</p><p><strong>Neutral guard:</strong> Move them, then reach for the ankle.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-12-03">Lesson 15 · Thu, Dec 3</time><h3>Submit: back choke</h3><p>Hold the back with hooks. Learn a safe finish.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Turn in and find a safe frame.</p><p><strong>Chest to back:</strong> Keep hooks as your partner clears them.</p><p><strong>Neutral guard:</strong> Pull the arm and set your hooks.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-12-08">Lesson 16 · Tue, Dec 8</time><h3>Sweep: butterfly hook</h3><p>Lift with a hook and tip your partner.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Make space and sit up.</p><p><strong>Chest to back:</strong> Turn in and face your partner.</p><p><strong>Neutral guard:</strong> Lift with a hook and tip them.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-12-10">Lesson 17 · Thu, Dec 10</time><h3>Guard pass: half guard</h3><p>Open the guard and pin one leg.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Hold side control as they turn.</p><p><strong>Chest to back:</strong> Follow their turn and hold.</p><p><strong>Neutral guard:</strong> Pin one leg and move past.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-12-15">Lesson 18 · Tue, Dec 15</time><h3>Guard attack: butterfly</h3><p>Use an arm drag to take the back.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Make space and sit up.</p><p><strong>Chest to back:</strong> Keep hooks as they turn in.</p><p><strong>Neutral guard:</strong> Arm drag, then take the back.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-12-17">Lesson 19 · Thu, Dec 17</time><h3>Escape: standing headlock</h3><p>Learn what to do early and late.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Turn in and make space.</p><p><strong>Chest to back:</strong> Turn to face and clear the hold.</p><p><strong>Neutral guard:</strong> Keep your base and free your head.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-12-22">Lesson 20 · Tue, Dec 22</time><h3>Takedown: collar or arm drag</h3><p>Pull, step in, and take one leg.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Keep your base as they turn.</p><p><strong>Chest to back:</strong> Turn in and face your partner.</p><p><strong>Neutral guard:</strong> Drag the arm and take one leg.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-12-24">Lesson 21 · Thu, Dec 24</time><h3>Submit: Americana and Kimura</h3><p>Learn arm holds from top and side.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Frame and turn to your side.</p><p><strong>Chest to back:</strong> Turn in and clear the arm.</p><p><strong>Neutral guard:</strong> Hold the arm and keep your base.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-12-29">Lesson 22 · Tue, Dec 29</time><h3>Sweep: review both sweeps</h3><p>Practice the hip bump and hook sweep.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Make space and sit up.</p><p><strong>Chest to back:</strong> Turn in and face your partner.</p><p><strong>Neutral guard:</strong> Tip your partner with either sweep.</p></div></article>
+          <article class="wbf-lesson" role="listitem"><time datetime="2026-12-31">Lesson 23 · Thu, Dec 31</time><h3>Guard pass: kneeling over pass</h3><p>Open the guard and move past the legs.</p><div class="wbf-games"><p><strong>Chest to chest:</strong> Hold the top as they frame.</p><p><strong>Chest to back:</strong> Follow their turn and hold.</p><p><strong>Neutral guard:</strong> Open the guard and pass.</p></div></article>
+        </div>
+      </details>
+    </div>
+  </section>
 </main>
+<script>
+(function () {
+  var list = document.querySelector("[data-wbf-2027-list]");
+  if (!list) return;
+  var today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  var cards = list.querySelectorAll("[data-lesson-date]");
+  for (var i = 0; i < cards.length; i++) {
+    if (cards[i].getAttribute("data-lesson-date") >= today) {
+      var timeEl = cards[i].querySelector("time");
+      if (timeEl) {
+        var badge = document.createElement("span");
+        badge.className = "wbf-next-badge";
+        badge.textContent = "Next class";
+        timeEl.appendChild(badge);
+      }
+      break;
+    }
+  }
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "White Belt Foundations",
+  "description": "24-lesson beginner Brazilian Jiu-Jitsu curriculum for adults at Sensei Sandy BJJ in Tannersville, NY.",
+  "provider": { "@id": "https://senseisandy.com/#business" },
+  "hasCourseInstance": [
+    {
+      "@type": "CourseInstance",
+      "name": "Intro to BJJ (January 2027)",
+      "courseMode": "onsite",
+      "startDate": "2027-01-05",
+      "endDate": "2027-01-28",
+      "location": { "@id": "https://senseisandy.com/#business" }
+    },
+    {
+      "@type": "CourseInstance",
+      "name": "White Belt Foundations (2027 Cycle)",
+      "courseMode": "onsite",
+      "startDate": "2027-02-02",
+      "endDate": "2027-04-22",
+      "location": { "@id": "https://senseisandy.com/#business" }
+    }
+  ]
+}
+</script>
