@@ -639,3 +639,29 @@ describe('Intro January schedule alignment guard (WS-73)', () => {
     assert.ok(!wbfHtml.includes('Class 24 is January 5'), 'Fact card must not place Class 24 on January 5');
   });
 });
+
+describe('White Belt Foundations 2027 focus & 2026 archive guard (WS-74)', () => {
+  it('forbids 2026-dated lessons above the collapsed archive and verifies 2027 cycle, chips, bridge, and Course JSON-LD', () => {
+    const wbfHtml = pageCache.get('white-belt-foundations/index.html')?.content;
+    assert.ok(wbfHtml, 'Missing built /white-belt-foundations');
+    const archiveIdx = wbfHtml.indexOf('<details id="wbf-archive-2026"');
+    assert.ok(archiveIdx > 0, 'Missing collapsed 2026 archive <details id="wbf-archive-2026">');
+    const aboveArchive = wbfHtml.slice(0, archiveIdx);
+    const archiveSection = wbfHtml.slice(archiveIdx);
+
+    assert.ok(!/datetime="2026-\d{2}-\d{2}"/.test(aboveArchive), 'Past-dated 2026 lesson found above the archive section');
+    assert.ok(!/<details id="wbf-archive-2026"[^>]*\bopen\b/.test(archiveSection), '2026 archive must be collapsed by default');
+    assert.ok(archiveSection.includes('2026 cycle') && archiveSection.includes('23 lessons taught') && archiveSection.includes('Oct to Dec'), 'Archive header missing proof stats');
+    assert.equal((archiveSection.match(/datetime="2026-\d{2}-\d{2}"/g) || []).length, 23, '2026 archive must preserve all 23 taught lessons');
+
+    const cycle2027Dates = aboveArchive.match(/datetime="2027-\d{2}-\d{2}"/g) || [];
+    assert.equal(cycle2027Dates.length, 24, '2027 cycle must render all 24 forward-dated lessons');
+    assert.ok(aboveArchive.includes('datetime="2027-02-02">Lesson 24'), '2027 cycle must open with Lesson 24 on Tue, Feb 2');
+    assert.ok(aboveArchive.includes('datetime="2027-02-04">Lesson 1'), '2027 cycle must continue with Lesson 1 on Thu, Feb 4');
+    assert.ok(aboveArchive.includes('Core Culture'), 'Missing Intro graduates bridge to Core Culture');
+    for (const skill of ['Escape', 'Takedown', 'Submit', 'Sweep', 'Guard pass', 'Guard attack']) {
+      assert.ok(aboveArchive.includes(skill), `Missing six-skill chip: ${skill}`);
+    }
+    assert.ok(wbfHtml.includes('"@type": "Course"') && wbfHtml.includes('"startDate": "2027-02-02"'), 'Missing 2027 Course structured data');
+  });
+});
