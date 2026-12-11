@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: "Winter Armor 2027 | Sensei Sandy BJJ"
-description: "Winter Armor 2027 academy gear in Tannersville. See Cyber Monday prices, gear sizes, and ways to pick up or ship your order."
+description: "Winter Armor 2027 rush orders through Tuesday Dec 15, plus branded academy gis and the Grappler Gift List in Tannersville, NY."
 canonicalUrl: "https://senseisandy.com/winter-armor-2027"
 bodyClass: "page-winter-armor"
 extraCss:
@@ -32,24 +32,24 @@ eleventyComputed:
     }
     </script>
 ---
-{% set sale = winterArmor.cyberMonday %}
+{% set sale = winterArmor.rushReopen %}
 {% set tannersville = sale.tiers[0] %}
 {% set kingston = sale.tiers[1] %}
 {% set guest = sale.tiers[2] %}
 {% set heroPhoto = winterArmor.kits[0].image %}
-<main id="main-content" class="wa-page" data-open="{{ sale.openDate }}" data-close="{{ sale.closeDate }}">
-  <div class="wa-banner" role="status" data-live hidden>Cyber Monday. Winter Armor 2027 is open again. Closes Sunday, December 6.</div>
+<main id="main-content" class="wa-page" data-open="{{ sale.openDate }}" data-close="{% if sale.rushOpen %}{{ sale.closeDate }}{% else %}2026-12-06{% endif %}">
+  <div class="wa-banner" role="status" data-live hidden>Rush orders through Tuesday Dec 15. Gift-ready academy gear, pickup at the studio through Dec 23.</div>
   <section class="wa-hero" aria-labelledby="wa-title">
     <div class="wa-hero-copy">
       <p class="wa-kicker">Sensei Sandy BJJ · Tannersville, NY</p>
       <h1 id="wa-title">Winter Armor 2027.</h1>
-      <p class="wa-lead">Built for the mats. Warm for the mountain.</p>
-      <p data-live hidden>Cyber Monday week. Open through December 6, then the vault closes.</p>
+      <p class="wa-lead">Built for the mats. Warm for the mountain. Ready to gift.</p>
+      <p data-live hidden>Rush orders open through Tuesday, Dec 15. {{ sale.mailNote }}</p>
       <p>Our print shop is in Kingston, NY.</p>
-      <p class="wa-state" data-before hidden>Orders open Friday, November 27.</p>
-      <p class="wa-state" data-live hidden>Printing starts Dec 7. Sandy texts you when your gear is ready.</p>
-      <p class="wa-state" data-after hidden>This drop has closed. Join the next drop list.</p>
-      <a class="wa-button" href="#wa-order" data-order-link hidden>Build My Pre-Order</a>
+      <p class="wa-state" data-before hidden>Rush orders open Friday, December 11.</p>
+      <p class="wa-state" data-live hidden>{{ sale.pickup }}</p>
+      <p class="wa-state" data-after hidden>This drop has closed. {{ sale.nextPrintRun }} Join the next drop list.</p>
+      <a class="wa-button" href="#wa-order" data-order-link hidden>Text START to Order</a>
       <a class="wa-button" href="#wa-list" data-list-link hidden>Join Next Drop List</a>
     </div>
     <figure class="wa-hero-media">
@@ -67,6 +67,35 @@ eleventyComputed:
       {% if kit.image %}<figure class="wa-card-media"><img src="{{ kit.image.src }}" alt="{{ kit.image.alt }}" width="{{ kit.image.width }}" height="{{ kit.image.height }}" loading="lazy" decoding="async"><figcaption>{{ kit.image.caption }}</figcaption></figure>{% endif %}
       <div class="wa-card-copy"><h3>{{ kit.name }}</h3><p>{{ kit.parts }}</p><p class="wa-price">${{ kit.price }}</p><p class="wa-fit">{{ winterArmor.youthSizes }} · {{ winterArmor.adultSizes }}</p></div>
     </article>{% endfor %}</div>
+  </section>
+
+  <section class="wa-section wa-section--kits" id="academy-gis" aria-labelledby="wa-gis-title">
+    <div class="wa-section-head">
+      <p class="wa-eyebrow">Holiday gift add-on</p>
+      <h2 id="wa-gis-title">Branded Academy Gis</h2>
+      <p>Belt included. Shipped from FUJI in New Jersey with same-day shipping on orders placed by noon.</p>
+    </div>
+    <div class="wa-grid wa-grid--kits">
+      <article class="wa-card wa-card--kit">
+        <div class="wa-card-copy">
+          <h3>Adult Academy Gi</h3>
+          <p>Branded Sensei Sandy BJJ gi with belt included. Shipped from FUJI in New Jersey.</p>
+          <p class="wa-price">{{ pricing.optionalAddOns.adultGi.displayPrice }}</p>
+          <p class="wa-fit">Text START with height and weight. Sandy sizes the gi and places your FUJI order by hand.</p>
+          <a class="wa-button" href="sms:+19177368649?body=START%20Adult%20Academy%20Gi%20-%20Height%3A%20%20Weight%3A%20">Text START for Adult Gi</a>
+        </div>
+      </article>
+      <article class="wa-card wa-card--kit">
+        <div class="wa-card-copy">
+          <h3>Youth Academy Gi</h3>
+          <p>Branded Sensei Sandy BJJ youth gi with belt included. Shipped from FUJI in New Jersey.</p>
+          <p class="wa-price">{{ pricing.optionalAddOns.youthGi.displayPrice }}</p>
+          <p class="wa-fit">Text START with height and weight. Sandy sizes the gi and places your FUJI order by hand.</p>
+          <a class="wa-button" href="sms:+19177368649?body=START%20Youth%20Academy%20Gi%20-%20Height%3A%20%20Weight%3A%20">Text START for Youth Gi</a>
+        </div>
+      </article>
+    </div>
+    <p class="mt-3 mb-0"><strong>Complete gift idea:</strong> Pair a Branded Academy Gi with the Stay Spicy Kit (hoodie + tee) for mats and mountain days.</p>
   </section>
   <section class="wa-section wa-section--items" aria-labelledby="wa-items">
     <div class="wa-section-head"><p class="wa-eyebrow">Make it yours</p><h2 id="wa-items">Shop each piece</h2><p>Pick one piece or build a full set.</p></div>
@@ -107,17 +136,17 @@ eleventyComputed:
     <ol class="wa-steps">
       <li>Pick your gear. Add the size, color, and count. For a tee or hoodie, pick the back print.</li>
       <li>Tell Sandy where you train or say you shop as a guest.</li>
-      <li>Pay by Sunday, December 6. Your sizes lock when you pay.</li>
-      <li>We print each paid order.</li>
-      <li>Set up pickup or shipping by text. Pick up at the studio or at Ascension if you train there. Guest orders of {{ guest.freeDeliveryThreshold | usd }} or more ship free.</li>
+      <li>Pay by Tuesday, December 15. Your sizes lock when you pay.</li>
+      <li>We print and pack Dec 16. Mailed orders ship Dec 17 inside the USPS First-Class window.</li>
+      <li>Pick up at the studio through Dec 23 and watch a round at open mat during pickup. Guest orders of {{ guest.freeDeliveryThreshold | usd }} or more ship free.</li>
     </ol>
   </section>
 
   <section class="wa-section wa-section--order wa-order" id="wa-order" aria-labelledby="wa-order-title" hidden>
-    <h2 id="wa-order-title">Build My Pre-Order</h2>
-    <p>Tap to start a text. Fill in your picks and send it to Sandy.</p>
-    <a class="wa-button" href="sms:+19177368649?body=Hi%20Sandy%2C%20my%20Winter%20Armor%20order%3A%0AI%20train%20at%3A%20%5BSensei%20Sandy%20BJJ%20%2F%20Ascension%20Kingston%20%2F%20not%20a%20student%5D%0AItem%3A%20%0ASize%3A%20%0AColor%3A%20%0AQuantity%3A%20%0ABack%20print%20%28STAY%20SPICY%20or%20plain%29%3A%20%0AShip%20to%3A%20%5Baddress%5D%20%2F%20Pick%20up%20at%3A%20%5Bstudio%20%2F%20Ascension%5D">Text My Pre-Order</a>
-    <p>Closes Sunday, December 6. Printing starts Dec 7. Sandy texts you when your gear is ready.</p>
+    <h2 id="wa-order-title">Text START to Order</h2>
+    <p>Tap to start a text. Fill in your picks and send START to Sandy.</p>
+    <a class="wa-button" href="sms:+19177368649?body=START%20Winter%20Armor%20rush%20order%3A%0AI%20train%20at%3A%20%5BSensei%20Sandy%20BJJ%20%2F%20Ascension%20Kingston%20%2F%20guest%5D%0AItem%3A%20%0ASize%20%28or%20height%2Fweight%20for%20gi%29%3A%20%0AColor%3A%20%0AQuantity%3A%20%0ABack%20print%20%28STAY%20SPICY%20or%20plain%29%3A%20%0AShip%20to%3A%20%5Baddress%5D%20%2F%20Pick%20up%20at%20studio">Text START to Sandy</a>
+    <p>Rush orders close Tuesday, December 15. {{ sale.mailNote }} {{ sale.pickup }}</p>
   </section>
 
   <section class="wa-section wa-section--order" id="wa-list" aria-labelledby="wa-list-title"><h2 id="wa-list-title">Join Next Drop List</h2>
@@ -134,7 +163,7 @@ eleventyComputed:
   <section class="wa-section wa-section--kits" id="grappler-gift-list" aria-labelledby="wa-gift-list-title">
     <div class="wa-section-head">
       <h2 id="wa-gift-list-title">Sensei Sandy&#x27;s Grappler Gift List</h2>
-      <p>These are the things I use and tell my students to get. Each one helps you train, recover, and feel good on the mats. Pick one for your grappler, or pick one for you.</p>
+      <p><strong>Still time to order for the holidays.</strong> These are the things I use and tell my students to get. Each one helps you train, recover, and feel good on the mats. Pick one for your grappler, or pick one for you.</p>
     </div>
     <section class="mb-4" aria-labelledby="wa-gifts-train">
       <h3 id="wa-gifts-train">Train</h3>
@@ -330,14 +359,14 @@ eleventyComputed:
   <section class="wa-section wa-section--faq" aria-labelledby="wa-faq" data-live hidden>
     <div class="wa-section-head"><h2 id="wa-faq">Your questions</h2></div>
     <div class="wa-faq">
-      <div><h3>When can I order?</h3><p>November 27 through December 6, 2026.</p></div>
-      <div><h3>How do I get {{ (kingston.discount * 100) }}% off at Ascension Kingston?</h3><p>Text Sandy. He teaches there and knows the team. He can check with Pedro if he needs help.</p></div>
+      <div><h3>When can I order?</h3><p>Rush orders run Friday, December 11 through Tuesday, December 15, 2026.</p></div>
+      <div><h3>How do I get {{ (kingston.discount * 100) }}% off at Ascension Kingston?</h3><p>Text START to Sandy. He teaches there and knows the team. He can check with Pedro if he needs help.</p></div>
       <div><h3>Can I use my student deal and get free delivery?</h3><p>Each order gets one tier. If you use the student deal, pick up your gear. Guest orders of {{ guest.freeDeliveryThreshold | usd }} or more ship free.</p></div>
       <div><h3>What if my order is under {{ guest.freeDeliveryThreshold | usd }}?</h3><p>Guest orders under {{ guest.freeDeliveryThreshold | usd }} ship for a flat {{ sale.flatShippingFeeUnder50 | usd }} fee.</p></div>
-      <div><h3>When do I get my gear?</h3><p>Printing starts Dec 7. Sandy texts you when your gear is ready for pickup or delivery.</p></div>
-      <div><h3>How do I pick a size?</h3><p>Text Sandy for help. Your size locks when you pay.</p></div>
+      <div><h3>When do I get my gear?</h3><p>Mailed orders pack Dec 16 and ship Dec 17. Studio pickup runs through Dec 23. Watch a round at open mat during pickup.</p></div>
+      <div><h3>How do I pick a size?</h3><p>Text START with your height and weight for an academy gi, or text Sandy for help with any Winter Armor size. Your size locks when you pay.</p></div>
       <div><h3>Can I get my rank color?</h3><p>Yes. Check the youth and adult rank colors above. You can pick pink, too.</p></div>
-      <div><h3>How do I pay?</h3><p>Text Sandy your list. He will tell you how to pay by December 6.</p></div>
+      <div><h3>How do I pay?</h3><p>Text START with your list. Sandy will tell you how to pay by Tuesday, December 15.</p></div>
     </div>
   </section>
 </main>
