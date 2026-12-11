@@ -82,15 +82,20 @@ for (const file of files) {
           entry.replace(/"(?:time|endTime)": "(?:6:30 AM|7:10 AM)"/g, '"time": "BOOTCAMP_TIME"'))
         .replace(/("id": "saturday-adult-nogi"[\s\S]*?"active": true)/g, (entry) =>
           entry.replace(/"endTime": "10:00 AM"/g, '"endTime": "SATURDAY_START_END"'))
+        .replace(/"endTime":"10:00 AM"/g, '"endTime":"WOMEN_END"')
     : file === "dist/schedule/index.html"
       ? body
           .replace(/&quot;id&quot;:&quot;(?:tuesday|thursday)-alley-bootcamp&quot;,[^}]*?&quot;active&quot;:true/g, (entry) =>
             entry.replace(/&quot;(?:time|endTime)&quot;:&quot;(?:6:30 AM|7:10 AM)&quot;/g, "&quot;time&quot;:&quot;BOOTCAMP_TIME&quot;"))
           .replace(/&quot;id&quot;:&quot;saturday-adult-nogi&quot;,[^}]*?&quot;active&quot;:true/g, (entry) =>
             entry.replace(/&quot;endTime&quot;:&quot;10:00 AM&quot;/g, "&quot;endTime&quot;:&quot;SATURDAY_START_END&quot;"))
+          .replaceAll('&quot;endTime&quot;:&quot;10:00 AM&quot;', '&quot;endTime&quot;:&quot;WOMEN_END&quot;')
           .replaceAll("9:00–10:00 AM", "SATURDAY_START_RANGE")
       .replaceAll("9:00-10:00 AM", "SATURDAY_START_RANGE")
           .replaceAll("9:00 to 10:00 AM", "SATURDAY_START_RANGE")
+          .replaceAll("10:00–11:30 AM", "FESTIVUS_SAT_SPLIT")
+          .replaceAll("10:00-11:30 AM", "FESTIVUS_SAT_SPLIT")
+          .replaceAll("10 to 11:30 AM", "FESTIVUS_SAT_SPLIT")
       : body
       // These exact rendered labels are permitted only after the canonical rows above pass.
       .replaceAll("Tue + Thu, 6:30 AM", "BOOTCAMP_TIME")
@@ -101,6 +106,9 @@ for (const file of files) {
       .replaceAll("9:00 AM–10:00 AM", "SATURDAY_START_RANGE")
       .replaceAll("9:00 AM – 10:00 AM", "SATURDAY_START_RANGE")
       .replaceAll("9:00 to 10:00 AM", "SATURDAY_START_RANGE")
+      .replaceAll("10:00–11:30 AM", "FESTIVUS_SAT_SPLIT")
+      .replaceAll("10:00-11:30 AM", "FESTIVUS_SAT_SPLIT")
+      .replaceAll("10 to 11:30 AM", "FESTIVUS_SAT_SPLIT")
       .replaceAll('"end": "10:00 AM"', '"end": "SATURDAY_START_END"')
       .replaceAll('"end_time": "10:00 AM"', '"end_time": "SATURDAY_START_END"')
       .replaceAll('"endTime": "10:00"', '"endTime": "SATURDAY_START_END"');
