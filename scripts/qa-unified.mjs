@@ -608,3 +608,34 @@ describe('Review structured data guard (WS-70)', () => {
     assert.ok(reviewsTopLevelCount > 0, '/reviews must emit top-level Review nodes with itemReviewed');
   });
 });
+
+describe('Intro January schedule alignment guard (WS-73)', () => {
+  it('keeps Intro, Warrior Cubs, /schedule, and /white-belt-foundations aligned for January 2027', async () => {
+    const winterOffers = JSON.parse(await fs.readFile(path.join(ROOT, 'src/_data/winterOffers.json'), 'utf8'));
+    const introDays = winterOffers.intro?.days || [];
+    const cubsDays = winterOffers.warriorCubs?.days || [];
+    const festivusDays = winterOffers.festivus?.days || [];
+    const expectedDates = ['Jan 5', 'Jan 7', 'Jan 12', 'Jan 14', 'Jan 19', 'Jan 21', 'Jan 26', 'Jan 28'];
+
+    assert.deepEqual(introDays.map((d) => d.date), expectedDates, 'Intro must cover the 8 Tue/Thu dates Jan 5 to Jan 28');
+    assert.deepEqual(cubsDays.map((d) => d.date), expectedDates, 'Warrior Cubs must cover the same 8 Tue/Thu dates Jan 5 to Jan 28');
+    assert.deepEqual(
+      introDays.map((d) => d.focus),
+      festivusDays.slice(0, 8).map((d) => d.focus),
+      'Intro themes must match the first 8 Festivus focuses in order'
+    );
+
+    const scheduleHtml = pageCache.get('schedule/index.html')?.content;
+    assert.ok(scheduleHtml, 'Missing built /schedule');
+    for (const { focus } of introDays) {
+      assert.ok(scheduleHtml.includes(focus), `/schedule missing Intro theme: ${focus}`);
+    }
+    assert.ok(scheduleHtml.includes('February Foundations') && scheduleHtml.includes('Core Culture'), '/schedule missing February bridge line');
+
+    const wbfHtml = pageCache.get('white-belt-foundations/index.html')?.content;
+    assert.ok(wbfHtml, 'Missing built /white-belt-foundations');
+    assert.ok(wbfHtml.includes('datetime="2027-02-02">Lesson 24'), 'Lesson 24 must be dated Tue, Feb 2 (2027-02-02)');
+    assert.ok(!wbfHtml.includes('datetime="2027-01-05">Lesson 24'), 'Lesson 24 must not remain on Jan 5');
+    assert.ok(!wbfHtml.includes('Class 24 is January 5'), 'Fact card must not place Class 24 on January 5');
+  });
+});
