@@ -18,7 +18,7 @@ const expected = [
   ["Wednesday", "Adult", "6:00 PM", "Gi"],
   ["Thursday", "Adult", "6:00 PM", "Gi"],
   ["Friday", "Adult", "6:00 PM", "Gi"],
-  ["Saturday", "Adult", "10:30 AM", "No-Gi"]
+["Saturday", "Adult", "9:00 AM", "No-Gi"]
 ];
 const active = canonical.groupClasses.filter((item) => item.active);
 for (const [day, audience, time, format] of expected) {
@@ -40,8 +40,11 @@ for (const [id, day, focus] of bootcampExpected) {
 }
 const foundationsClasses = active.filter((item) => item.publicLabel === "White Belt Foundations");
 if (foundationsClasses.length !== 2 || foundationsClasses.some((item) => !["Tuesday", "Thursday"].includes(item.day) || item.time !== "6:00 PM")) fail("White Belt Foundations must be listed only Tuesday and Thursday at 6 PM.");
-const womensDates = canonical.datedClasses || [];
-if (womensDates.length > 0 && (womensDates.length !== 6 || womensDates.some((item) => item.time !== "9:00 AM" || item.audience !== "Women" || item.ages !== "18+"))) fail("Women’s Foundations must list six approved Saturday sessions at 9 AM for adults when active.");
+const womensDates = (canonical.datedClasses || []).filter((item) => item.audience === "Women");
+if (womensDates.length > 0 && (womensDates.length !== 6 || womensDates.some((item) => {
+  const expectedTime = item.date >= "2026-12-12" ? "10:15 AM" : "9:00 AM";
+  return item.time !== expectedTime || item.ages !== "18+";
+}))) fail("Women’s Foundations must list six approved Saturday sessions (9:00 AM through Dec 5; 10:15 AM from Dec 12) for adults when active.");
 if (womensDates.some((item) => item.date === "2026-11-28")) fail("Women’s Foundations must skip November 28.");
 
 const scheduleJs = read("data/schedule.js");
@@ -49,7 +52,7 @@ if (!scheduleJs.includes('scheduling: "by_request"') || !scheduleJs.includes("pu
 if (!read("src/blog/bjj-schedule-windham-ny/index.html").includes('href="/schedule"')) fail("Windham schedule guide does not link to /schedule");
 
 const allowHistorical = new Set(["src/holiday-schedule.html", "dist/holiday-schedule.html"]);
-const banned = [/semi[- ]private/i, /book free goal mapping/i, /free goal mapping/i, /30-day confidence guarantee/i, /6:30\s*AM/i, /6:30AM/i, /10:00\s*AM/i, /\b10\s*AM\b/i];
+const banned = [/semi[- ]private/i, /book free goal mapping/i, /free goal mapping/i, /30-day confidence guarantee/i, /6:30\s*AM/i, /6:30AM/i, /\b10\s*AM\b/i];
 const files = [];
 function walk(dir) {
   if (!fs.existsSync(dir)) return;
