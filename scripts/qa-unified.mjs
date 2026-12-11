@@ -567,3 +567,44 @@ describe('Guide release', () => {
     }
   });
 });
+
+describe('Review structured data guard (WS-70)', () => {
+  it('forbids nested itemReviewed on any built HTML page and preserves top-level Review itemReviewed on /reviews', () => {
+    const violations = [];
+    const checkNested = (node, pagePath, jsonPath, isTopLevel) => {
+      if (!node || typeof node !== 'object') return;
+      if (Array.isArray(node)) {
+        node.forEach((item, idx) => checkNested(item, pagePath, `${jsonPath}[${idx}]`, isTopLevel));
+        return;
+      }
+      if (!isTopLevel && Object.prototype.hasOwnProperty.call(node, 'itemReviewed')) {
+        violations.push(`${pagePath} (${jsonPath})`);
+      }
+      for (const [key, value] of Object.entries(node)) {
+        if (isTopLevel && key === '@graph' && Array.isArray(value)) {
+          value.forEach((item, idx) => checkNested(item, pagePath, `@graph[${idx}]`, true));
+        } else {
+          checkNested(value, pagePath, `${jsonPath}.${key}`, false);
+        }
+      }
+    };
+
+    let reviewsTopLevelCount = 0;
+    for (const [relPath, { content }] of pageCache.entries()) {
+      const scripts = [...content.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+      for (const match of scripts) {
+        let parsed;
+        try { parsed = JSON.parse(match[1]); } catch { continue; }
+        checkNested(parsed, relPath, '$', true);
+        if (relPath === 'reviews.html' && Array.isArray(parsed['@graph'])) {
+          reviewsTopLevelCount += parsed['@graph'].filter(
+            (n) => n && n['@type'] === 'Review' && n.itemReviewed && n.itemReviewed['@id'] === 'https://senseisandy.com/#business'
+          ).length;
+        }
+      }
+    }
+
+    assert.equal(violations.length, 0, `Nested itemReviewed found in JSON-LD:\n${violations.join('\n')}`);
+    assert.ok(reviewsTopLevelCount > 0, '/reviews must emit top-level Review nodes with itemReviewed');
+  });
+});

@@ -76,7 +76,7 @@
       "review": [
         {% for author in ["Richard Scarponi", "Kelly Chan", "Jessie Moriarty"] %}
           {% for review in reviews.reviews %}
-            {% if review.author == author %}{{ schema(review, "https://senseisandy.com/#business") }}{% endif %}
+            {% if review.author == author %}{{ schema(review) }}{% endif %}
           {% endfor %}
           {% if not loop.last %},{% endif %}
         {% endfor %}

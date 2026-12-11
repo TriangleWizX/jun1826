@@ -73,3 +73,8 @@ The homepage carries two visible questions in its FAQ accordion. Both qualify. R
 | `/scribners-jiu-jitsu` | 5 | Wire page wording. [Fuller FAQ](/bjj-faqs#what-to-wear-first-class). |
 | `/updates` | 4 | Wire page wording. |
 | `/year-on-the-mats` | 8 | Wire page wording. |
+
+## Structured-data incident log
+
+- **2026-12-03 (GSC Review snippets — non-critical):** Google Search Console flagged *"a nested '<parent_node>' object can't contain the 'itemReviewed' field — remove 'itemReviewed' to avoid directional conflict"* on `senseisandy.com`. Root cause: `src/_includes/components/structured-data.njk` called `review-card.njk`'s `schema(review, businessId)` inside `LocalBusiness.review[]`, emitting `itemReviewed` on nested `Review` nodes across all public pages.
+- **2026-12-10 (WS-70 fix):** Made `itemReviewed` optional in `review-card.njk` (`schema(review, businessId)`), omitted `businessId` for nested `LocalBusiness.review[]` in `structured-data.njk`, kept top-level `Review.itemReviewed` on `/reviews`, and added a repo-wide JSON-LD build guard in `scripts/qa-unified.mjs`.
