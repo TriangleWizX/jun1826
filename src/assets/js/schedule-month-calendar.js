@@ -110,7 +110,7 @@
         return { ...slot, label: 'Festivus open mat', programUrl: '/festivus', focus: festivitiesFocus, time, endTime };
       }
       if (introFocus && slot.audience === 'Adult' && slot.format !== 'Bootcamp') {
-        return { ...slot, focus: introFocus, publicLabel: 'Intro to BJJ', programUrl: '/white-belt-foundations/#intro-january-title', time: '6:00 PM', endTime: '7:00 PM' };
+        return { ...slot, focus: introFocus, format: date.getUTCDay() === 4 ? 'No-Gi' : 'Gi', publicLabel: 'Intro to BJJ', programUrl: '/white-belt-foundations/#intro-january-title', time: '6:00 PM', endTime: '7:00 PM' };
       }
       if (warriorCubsFocus && slot.audience === 'Youth/Teen') {
         return { ...slot, focus: warriorCubsFocus, programUrl: '/bjj-classes/kids-tannersville-ny/#warrior-cubs-title' };
