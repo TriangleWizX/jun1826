@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  {% set isArticlePage = (layout == "layouts/article.njk") or ("page-article" in (bodyClass or "")) or ("page-bjj-glossary" in (bodyClass or "")) or (page.url and (page.url.startsWith("/blog/") or page.url.startsWith("/bjj-glossary") or page.url.startsWith("/sources/") or page.url.startsWith("/research/") or page.url.startsWith("/athlete-cross-training/evidence") or page.url in ["/how-class-works.html", "/how-class-works/", "/parent-resources.html", "/parent-resources/", "/success-stories.html", "/success-stories/", "/parents-guide-kids-bjj", "/parents-guide-kids-bjj.html", "/parents-guide-kids-bjj/", "/bjj-stretches.html", "/bjj-stretches/", "/evidence", "/evidence/", "/evidence.html", "/athlete-cross-training", "/athlete-cross-training/", "/athlete-cross-training.html"])) %}
+  {% set gitDates = articleDates[page.inputPath] if (articleDates and page.inputPath) else null %}
+  {% set fallbackDate = page.date.toISOString() if (page and page.date and page.date.toISOString) else "2025-01-01T00:00:00Z" %}
+  {% set articleDatePublished = datePublished or (gitDates.published if gitDates else null) or fallbackDate %}
+  {% set articleDateModified = dateModified or (gitDates.modified if gitDates else null) or fallbackDate %}
   {% include "components/head-metadata.njk" %}
   {% if headExtra %}
     {{ headExtra | safe }}
   {% endif %}
-  {% set isArticlePage = (layout == "layouts/article.njk") or ("page-article" in (bodyClass or "")) or ("page-bjj-glossary" in (bodyClass or "")) or (page.url and (page.url.startsWith("/blog/") or page.url.startsWith("/bjj-glossary") or page.url.startsWith("/sources/") or page.url.startsWith("/research/") or page.url.startsWith("/athlete-cross-training/evidence") or page.url in ["/how-class-works.html", "/how-class-works/", "/parent-resources.html", "/parent-resources/", "/success-stories.html", "/success-stories/", "/parents-guide-kids-bjj.html", "/parents-guide-kids-bjj/", "/bjj-stretches.html", "/bjj-stretches/"])) %}
   {% if isArticlePage and ('"@type": "Article"' not in content) and ('"@type":"Article"' not in content) %}
   <script type="application/ld+json">
   {
@@ -13,6 +17,8 @@
     "@type": "Article",
     "headline": {{ (title or "Sensei Sandy BJJ") | dump | safe }},
     "description": {{ (description or "") | dump | safe }},
+    "datePublished": {{ articleDatePublished | dump | safe }},
+    "dateModified": {{ articleDateModified | dump | safe }},
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": {{ (canonicalUrl or ("https://senseisandy.com" + (page.url or "/"))) | dump | safe }}

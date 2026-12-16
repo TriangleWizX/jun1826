@@ -20,7 +20,13 @@
 <meta content="{{ effectiveRobots }}" name="robots"/>
 <meta content="{{ ogTitle or title or "Confidence, Strength & Skill | Sensei Sandy BJJ" }}" property="og:title"/>
 <meta content="{{ ogDescription or description or "Beginner-friendly Brazilian Jiu-Jitsu in Tannersville, NY. Build confidence, strength, and skill through calm, guided BJJ classes for kids and adults." }}" property="og:description"/>
+{% if isArticlePage %}
+<meta content="article" property="og:type"/>
+<meta content="{{ articleDatePublished }}" property="article:published_time"/>
+<meta content="{{ articleDateModified }}" property="article:modified_time"/>
+{% else %}
 <meta content="website" property="og:type"/>
+{% endif %}
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="{{ twitterTitle or title or "Confidence, Strength & Skill | Sensei Sandy BJJ" }}" name="twitter:title"/>
 <meta content="{{ twitterDescription or description or "Beginner-friendly Brazilian Jiu-Jitsu in Tannersville, NY. Build confidence, strength, and skill through calm, guided BJJ classes for kids and adults." }}" name="twitter:description"/>
