@@ -1249,6 +1249,11 @@ def main():
                     candidate = DIST_ROOT / rel
                     if candidate.is_file() and rel in allowed:
                         files.append((candidate, rel))
+        if not files:
+            for rel in args.only:
+                candidate = DIST_ROOT / rel
+                if candidate.is_file():
+                    files.append((candidate, rel))
             files = sorted(set(files), key=lambda item: (1 if item[1].endswith('.html') else 0, item[1]))
     print(f'payload_files={len(files)} commit={args.commit}')
     for _, rel in files: print(rel)
