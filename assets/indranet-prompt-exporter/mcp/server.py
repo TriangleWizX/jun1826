@@ -15,6 +15,7 @@ BASE_DIR = Path(__file__).parent.parent.resolve()
 sys.path.insert(0, str(BASE_DIR))
 
 from mcp.lib.prompt_catalog import PromptCatalog
+from mcp.lib.persona_quick import build_result, _resolve_llm_payload, _format_emitted_prompt
 
 catalog = PromptCatalog()
 
@@ -63,6 +64,14 @@ def render_prompt_template(identifier: str, variables: dict):
         return {"error": f"Prompt '{identifier}' not found."}
     return {"identifier": identifier, "rendered_prompt": rendered}
 
+def route_persona_llm(task: str, mode: str = "plan", persona_uuid: str = None, instruction_uuid: str = None, emit_prompt: bool = False):
+    exports_dir = BASE_DIR / "exports"
+    result = build_result(task, exports_dir, mode=mode, persona_uuid=persona_uuid, instruction_uuid=instruction_uuid)
+    payload = _resolve_llm_payload(result, exports_dir)
+    if emit_prompt:
+        payload["emitted_prompt"] = _format_emitted_prompt(payload)
+    return payload
+
 def handle_rpc_call(method: str, params: dict):
     if method == "search_indranet_prompts":
         return search_indranet_prompts(**params)
@@ -74,6 +83,8 @@ def handle_rpc_call(method: str, params: dict):
         return read_prompt_attachment(**params)
     elif method == "render_prompt_template":
         return render_prompt_template(**params)
+    elif method == "route_persona_llm":
+        return route_persona_llm(**params)
     else:
         return {"error": f"Unknown method: {method}"}
 

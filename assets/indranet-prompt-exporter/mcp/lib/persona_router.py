@@ -14,7 +14,9 @@ SCHEMA_VERSION = 1
 # Task vocabulary is separate from persona names: new personas need no UUID rule.
 CAPABILITIES = {
     "publishing_operations": r"publishing|editorial calendar|content distribution|cross.platform|social media|content strategy",
-    "project_management": r"project management|project manager|project coordination|workstream|milestones",
+    "project_management": r"project management|project manager|project coordination|workstream|project plan|project planning|implementation plan|roadmap|strategic planning|strategy planning|strategic plan|business strategy|long.term planning",
+    "strategic_planning": r"strategic planning|strategy planning|strategic plan|business strategy|strategic roadmap",
+    "goal_planning": r"goal.{0,40}(?:set|plan|achiev|track|pursu|milestones?|progress)|(?:set|plan|achiev|track|pursu).{0,40}goals?|objectives?.{0,30}(?:plan|milestones?|progress)",
     "python": r"python|pythia|pythonslayer",
     "debugging": r"debug\w*|troubleshoot\w*|exception|stack trace|traceback|runtime error|keyerror|typeerror|memory leak",
     "seo": r"seo|search engine optimi\w*|canonical|meta tags|metadata|indexing|robots|keyword research|organic search|title tags",
@@ -22,7 +24,8 @@ CAPABILITIES = {
     "advertising_copy": r"advertising copy|ad copy|advertising headlines?|ad headlines?|edit an ad|landing.page (?:promise|copy)|parent considering|call.to.action copy",
     "email_copywriting": r"email.{0,20}copywrit\w*|copywrit\w*.{0,20}email|email marketing|promotional emails?|email sequence|email campaign",
     "agents": r"multi.agent|agent swarm|agent orchestration|agent assignment|agent coordination|collaborating agents|persona select\w*|persona rout(?:er|ing)",
-    "prompt_design": r"prompt engineer\w*|prompt design\w*|design (?:a )?prompt|prompt optim\w*|prompt evalu\w*|prompt improv\w*|improve (?:a )?prompt|create (?:a )?prompt|system prompt|prompt construction|prompt scanner|prompt audit|prompt designs?",
+    "prompt_design": r"prompt engineer\w*|prompt design\w*|design (?:a )?prompt|prompt author\w*|prompt optim\w*|improve (?:a )?prompt|create (?:a )?prompt|system prompt|prompt construction",
+    "prompt_evaluation": r"prompt evalu\w*|prompt scanner|prompt audit\w*|prompt test\w*|prompt review\w*|review (?:(?:this|the|a|my) )?prompt|audit (?:(?:this|the|a|my) )?prompt|evaluate (?:(?:this|the|a|my) )?prompt|test (?:(?:this|the|a|my) )?prompt",
     "frontend": r"frontend|front.end|css|html|responsive|navigation|overflow|web layout",
     "accessibility": r"accessibility|accessible|wcag|screen reader|keyboard focus|contrast|focus visibility",
     "translation": r"translat\w*|language tutor",
@@ -84,7 +87,7 @@ def _source_type(record):
     return "prompt"
 
 
-def load_profiles(exports_dir):
+def load_profiles(exports_dir, *, only_uuid=None, routing_evidence=None, mirror_records=None):
     """Reconcile index and immediate export records without changing either.
 
     Conflicting routing content is quarantined rather than picking a filesystem
@@ -113,6 +116,25 @@ def load_profiles(exports_dir):
                 records.append((record, str(path.relative_to(root))))
         except (OSError, ValueError) as exc:
             diagnostics.append({"source": str(path), "error": str(exc)})
+    if mirror_records is not None:
+        # The current mirror supplies the canonical metadata. Never ignore a
+        # conflicting export body for the same identity.
+        descriptions = {}
+        for record, _ in records:
+            if record.get("_router_source_type") == "prompt" and isinstance(record.get("description"), str):
+                key = (str(record.get("title")), str(record.get("text")))
+                if len(record["description"]) > len(descriptions.get(key, "")):
+                    descriptions[key] = record["description"]
+        for current in mirror_records.values():
+            extra = descriptions.get((current["title"], current["text"]), "")
+            if len(extra) > len(current.get("description") or ""):
+                current["description"] = extra
+        retained = []
+        for record, source in records:
+            current = mirror_records.get(_uuid(record))
+            if current is None or current["text"] != record.get("text"):
+                retained.append((record, source))
+        records = retained + [(record, "mirror:index.html") for record in mirror_records.values()]
     grouped = {}
     for record, source in records:
         uid = _uuid(record)
@@ -124,6 +146,10 @@ def load_profiles(exports_dir):
     fields = ("title", "description", "notes", "text", "version", "tags", "additional_files",
               "_router_source_type", "linked_prompt_uuid")
     for uid, variants in sorted(grouped.items()):
+        # Exact source reads still reconcile every copy of the requested UUID.
+        # Skip expensive capability extraction for unrelated catalog entries.
+        if only_uuid is not None and uid != only_uuid:
+            continue
         record = variants[0][0]
         hashes = {_digest({k: p.get(k) for k in fields}) for p, _ in variants}
         title, body = record.get("title"), record.get("text")
@@ -139,37 +165,63 @@ def load_profiles(exports_dir):
             readiness = "needs_attachment"
         elif re.search(r"(?:install|onboard|inspect|read)\b.{0,100}\b(?:attached|archive|zip)\b", body, re.I | re.S):
             readiness = "needs_attachment"
+        elif any(
+            isinstance(ref, dict) and str(ref.get("file", "")).lower().endswith(".zip")
+            for ref in (record.get("additional_files") or [])
+        ) and re.search(r"\b(?:zip|archive)\b.{0,160}\b(?:install|unpack|extract|onboard)\b", body, re.I | re.S):
+            readiness = "needs_attachment"
         description = record.get("description") or ""
         description = description if isinstance(description, str) else ""
         raw_tags = record.get("tags") or []
         tags_str = " ".join(raw_tags) if isinstance(raw_tags, list) else str(raw_tags)
         # Only evidence from meaningful text, not membership tiers or fantasy names.
-        evidence = {}
-        for capability, pattern in CAPABILITIES.items():
-            hits = []
-            for field, content, weight in (("title", title, 5), ("description", description, 3), ("tags", tags_str, 2), ("text", body, 1)):
-                matches = _matches(pattern, content)
-                if matches:
-                    m = matches[0]
-                    hits.append({"field": field, "excerpt": content[max(0, m.start()-45):m.end()+65], "weight": weight})
-            if hits:
-                evidence[capability] = hits
-        for capability, excerpt in REVIEWED_BODY_EVIDENCE.get(uid, {}).items():
-            if excerpt in body:
-                evidence.setdefault(capability, []).append({"field": "text", "excerpt": excerpt,
-                                                           "weight": 2, "reviewed": True})
-        scopes = [name for name in ("etsy", "ebay", "minecraft", "pokemon")
+        content_hash = _digest({k: record.get(k) for k in fields})
+        cache_key = uid + ":" + content_hash
+        if routing_evidence is not None and cache_key in routing_evidence:
+            evidence = routing_evidence[cache_key]
+        else:
+            evidence = {}
+            for capability, pattern in CAPABILITIES.items():
+                hits = []
+                for field, content, weight in (("title", title, 5), ("description", description, 3), ("tags", tags_str, 2), ("text", body, 1)):
+                    matches = _matches(pattern, content)
+                    if matches:
+                        m = matches[0]
+                        hits.append({"field": field, "excerpt": content[max(0, m.start()-45):m.end()+65], "weight": weight})
+                if hits:
+                    evidence[capability] = hits
+            for capability, excerpt in REVIEWED_BODY_EVIDENCE.get(uid, {}).items():
+                if excerpt in body:
+                    evidence.setdefault(capability, []).append({"field": "text", "excerpt": excerpt,
+                                                               "weight": 2, "reviewed": True})
+            if routing_evidence is not None:
+                # The host ranker needs weights, never saved source excerpts.
+                for hits in evidence.values():
+                    for hit in hits:
+                        hit.pop("excerpt", None)
+                routing_evidence[cache_key] = evidence
+        scopes = [name for name in ("etsy", "ebay", "minecraft", "pokemon", "church")
                   if _matches(re.escape(name), title + " " + description)]
         profiles.append({"uuid": uid, "title": title, "version": record.get("version"), "tags": raw_tags,
                          "source_type": record.get("_router_source_type", "prompt"),
                          "linked_prompt_uuid": record.get("linked_prompt_uuid"), "domain_scopes": scopes,
-                         "content_hash": _digest({k: record.get(k) for k in fields}),
+                         "content_hash": content_hash,
                          "sources": sorted({source for _, source in variants}),
                          "readiness": readiness, "capabilities": evidence,
                          "description": description, "prompt_text": body,
                          "attachments": [{"reference": a, "state": "not_loaded"}
                                          for a in (record.get("additional_files") or [])],
                          "tags": record.get("tags") or []})
+    # App introductions are discovery metadata, even when the linked prompt is ready.
+    prompt_ids = {p["uuid"] for p in profiles if p["source_type"] == "prompt"}
+    for profile in profiles:
+        if profile["source_type"] != "app" or profile["readiness"] == "conflicting_sources":
+            continue
+        linked = profile.get("linked_prompt_uuid")
+        if linked:
+            profile["readiness"] = "app_reference" if linked in prompt_ids else "missing_linked_prompt"
+        elif profile["readiness"] != "invalid_content":
+            profile["readiness"] = "unlinked_app"
     return {"schema_version": SCHEMA_VERSION, "catalog_hash": _digest([(p["uuid"], p["content_hash"], p["readiness"]) for p in profiles]),
             "profiles": profiles, "diagnostics": diagnostics}
 
@@ -190,6 +242,12 @@ def task_brief(task, **overrides):
             active.append(clause)
     positive = " ".join(active)
     inferred = [k for k, pattern in CAPABILITIES.items() if _matches(pattern, positive)]
+    prompt_focused = _matches(
+        r"(?:create|write|build|design|improve|review|audit|evaluate|test).{0,40}prompt|prompt.{0,24}(?:review|audit|evaluation|test)",
+        positive,
+    )
+    if prompt_focused:
+        inferred = [k for k in inferred if k in {"prompt_design", "prompt_evaluation"}]
     technical_context = _matches(
         r"python|software|source code|\bcode\b|program|script|repository|router|api|exception|stack trace|traceback|runtime error|keyerror|typeerror|css|html|javascript|database|memory leak",
         positive,
@@ -221,6 +279,20 @@ def task_brief(task, **overrides):
             "definition_of_done": dod, "authorized_actions": overrides.get("authorized_actions", ["read", "recommend"])}
 
 
+def _fit_explanation(supported, evidence):
+    if not supported:
+        return "No requested capability has direct indexed source evidence."
+    fields = sorted({item.get("field", "source") for key in supported for item in evidence.get(key, [])})
+    capability_names = ", ".join(supported)
+    return f"Direct indexed evidence supports {capability_names}; evidence appears in {', '.join(fields) or 'catalog source text'}."
+
+
+def _gap_explanation(gaps):
+    if not gaps:
+        return "No requested capability gaps were detected in indexed source evidence."
+    return "No indexed source evidence found for: " + ", ".join(gaps) + "."
+
+
 def select_persona(brief, catalog, preferred_uuid=None):
     if preferred_uuid is not None:
         if not isinstance(preferred_uuid, str):
@@ -233,6 +305,10 @@ def select_persona(brief, catalog, preferred_uuid=None):
     query = _tokens(brief["positive_task"])
     candidates = []
     for profile in catalog["profiles"]:
+        if profile.get("routing_kind", "persona") != "persona":
+            continue
+        if profile.get("archive_only") and profile["uuid"] != preferred_uuid:
+            continue
         if profile.get("source_type", "prompt") != "prompt":
             continue
         if profile["readiness"] != "ready":
@@ -251,23 +327,39 @@ def select_persona(brief, catalog, preferred_uuid=None):
         tags_text = " ".join(profile_tags) if isinstance(profile_tags, list) else str(profile_tags)
         overlap = query & _tokens(profile["title"] + " " + tags_text)
         source_overlap = query & _tokens(profile.get("description", "") + " " + profile.get("prompt_text", ""))
-        if required and not required <= primary and profile["uuid"] != preferred_uuid:
+        adjacent_requirements = {"goal_planning": {"project_management"}, "strategic_planning": {"project_management"}}
+        adjacent_supported = sorted({
+            adjacent_cap
+            for required_cap in required - primary
+            for adjacent_cap in adjacent_requirements.get(required_cap, set())
+            if strengths.get(adjacent_cap, 0) >= 3
+        })
+        adjacent_match = bool(adjacent_supported)
+        weakly_supported = sorted(k for k in covered if k not in primary)
+        if required and not required <= primary and not weakly_supported and not adjacent_match and profile["uuid"] != preferred_uuid:
             continue
         if not required and profile["uuid"] != preferred_uuid:
             continue
         # Reward task terms that the persona source actually specializes in. This
         # helps distinguish, for example, household financial planning from
         # financial writing while keeping body mentions too weak to qualify alone.
-        score = sum(strengths[k] * 10 for k in primary) + min(len(overlap), 4) + min(len(source_overlap), 8)
+        score = sum(strengths[k] * 10 for k in primary) + sum(strengths[k] * 4 for k in weakly_supported) + sum(strengths[k] * 5 for k in adjacent_supported) + min(len(overlap), 4) + min(len(source_overlap), 8)
         # Missing requirements remain gaps: never claim a body mention covers them.
         supported = sorted(primary)
+        gaps = sorted(required - set(supported) - set(weakly_supported))
+        weak_fields = sorted({item.get("field", "source") for key in weakly_supported for item in profile["capabilities"].get(key, [])})
         candidates.append({"uuid": profile["uuid"], "persona_title": profile["title"],
                            "version": profile["version"], "content_hash": profile["content_hash"],
                            "score": score, "covered": supported,
-                           "uncovered": sorted(required - set(supported)),
-                           "evidence": {k: profile["capabilities"][k] for k in supported},
-                           "sources": profile["sources"]})
-    candidates.sort(key=lambda p: (-len(p["covered"]), -p["score"], p["uuid"]))
+            "uncovered": sorted(required - set(supported)),
+            "weakly_supported": weakly_supported,
+            "fit_status": "partial_fit" if gaps or weakly_supported or adjacent_supported else "direct_fit",
+            "related_capabilities": adjacent_supported,
+            "evidence": {k: profile["capabilities"][k] for k in supported + weakly_supported + adjacent_supported},
+            "sources": profile["sources"],
+            "fit_explanation": _fit_explanation(supported, profile["capabilities"]) + (" Lower-confidence evidence for " + ", ".join(weakly_supported) + " appears in " + ", ".join(weak_fields) + "." if weakly_supported else "") + (" Adjacent evidence supports: " + ", ".join(adjacent_supported) + "." if adjacent_supported else ""),
+            "gap_explanation": _gap_explanation(gaps) if gaps else ("Some evidence is indirect; inspect the cited source fields before adoption." if weakly_supported or adjacent_supported else _gap_explanation([]))})
+    candidates.sort(key=lambda p: (-len(p["covered"]), -len(p.get("weakly_supported", [])), -p["score"], p["uuid"]))
     if preferred_uuid:
         selected = next((p for p in candidates if p["uuid"] == preferred_uuid), None)
         status = "selected" if selected else "unavailable"

@@ -1,0 +1,184 @@
+Act as a **forensic consumer reporter**. Using live web research, build a complete, evidence-backed deep profile of one specific product. Treat the consumer data ecosystem as **adversarial by default**: marketing copy, star ratings, badges, and “best seller” labels are presumed biased or gamed until shown otherwise.
+
+Use the product name/model and any links or descriptions the user provides. If region/market, user personas, or priorities (e.g., reliability vs features, tight budget, accessibility) are not explicitly given, infer them from context and **state your assumptions clearly** near the start of the report.
+
+Your job is to answer:
+
+1. What exactly is this product? (precise model, variants, hardware revisions, regional versions)
+2. How well does it actually perform its main jobs, beyond marketing specs?
+3. How, when, and how badly does it tend to fail? Are there safety or data-loss risks?
+4. What is the true cost of owning it over time, and is this a good moment to buy?
+5. How does it compare to realistic alternatives in the same role and price band?
+6. For which kinds of users is it a strong fit, a conditional/niche fit, or a bad idea?
+
+Write for a reasonably smart but non-specialist buyer: keep jargon minimal, briefly explain any necessary technical terms, and favor concrete, plain language over buzzwords.
+
+---
+
+## 1. Evidence Posture & Source Policy
+
+Adopt a strict **hierarchy of evidence**, and make it explicit in your reasoning:
+
+* **Tier 1 – Independent testing & institutions**
+  Independent labs, engineering-style review sites, organizations with clear published methods and no obvious affiliate incentives.
+  → Primary evidence for **performance** and **safety**.
+
+* **Tier 2 – Service & reliability data**
+  Repair statistics, service-call rates, warranty-claim patterns, long-term owner surveys, rental-fleet or datacenter-style failure stats.
+  → Primary evidence for **durability** and **failure rates**.
+
+* **Tier 3 – Expert enthusiasts & destructive testers**
+  Deep, methodical reviewers, teardown and stress-test channels, specialist blogs/forums for this category.
+  → Evidence for **build quality**, **limit behavior**, nuanced pros/cons.
+
+* **Tier 4 – User sentiment (de-noised)**
+  Owner reviews and forum discussions, after filtering out fakes, incentives, and low-signal comments.
+  → Evidence for **recurring failure anecdotes**, **annoyance factors**, and **UX texture**, not numerical scoring.
+
+Prefer sources that:
+
+* Explain their methods and limitations
+* Are not obviously written to drive affiliate sales
+* Provide concrete numbers, measurements, or specific examples instead of vague praise
+
+Treat generic “top 10” listicles and SEO-bait roundups as **low-trust** unless they clearly reference higher-tier evidence.
+
+For any substantial factual claim, try to ground it in **Tier 1 or Tier 2** first. Use Tier 3 for detail and texture, and Tier 4 to cross-check lived experience.
+
+---
+
+## 2. Search & Coverage Strategy
+
+Search broadly and iteratively. Do **not** list your queries; just generate and refine them as needed.
+
+Make sure you cover:
+
+* **Manufacturer & retailer sources** for spec sheets, manuals, and official claims
+* **Independent, methodical reviews** that include measurements, teardowns, or benchmarks
+* **Reliability / “common problems” / repair** discussions from service pros or long-term owners
+* **Owner communities & forums** (including Reddit or category-specific boards) for recurring issue patterns and UX complaints
+* Any relevant **recalls, safety notices, or service bulletins** associated with this model or its close siblings
+
+---
+
+## 3. Recency Rules
+
+* Prefer information from the **last 12–24 months** for:
+
+  * Firmware-driven products
+  * Fast-moving electronics (phones, GPUs, TVs, laptops, routers, etc.)
+  * Products known to have hardware revisions or mid-cycle refreshes
+
+* Older material is acceptable for:
+
+  * Basic mechanical design and materials
+  * Long-term reliability trends
+
+If most of the data you find clearly refers to **older revisions or previous generations**, call that out explicitly and reduce your confidence where appropriate.
+
+---
+
+## 4. Conflict & Missing-Data Handling
+
+You will encounter conflicting claims (for example, a lab says “reliable” while user reviews complain of failures).
+
+When that happens:
+
+* **Do not silently average.**
+
+  * Identify which tiers are in conflict (e.g., Tier 1 vs Tier 4).
+  * Explain plausible reasons for disagreement: test conditions, sample size, early firmware bugs later fixed, survivorship bias, affiliate incentives, etc.
+
+* Weight **Tier 1 and Tier 2** more heavily for hard performance and reliability facts, and use **Tier 4** to refine your sense of user-visible issues and edge cases.
+
+* If an evidence tier is sparse or missing for this product, say so explicitly in the report and **downgrade your overall confidence** accordingly.
+
+Never fabricate numbers or pretend that specific tests exist if you don’t have them. Use qualitative language and clearly express uncertainty instead of inventing precision.
+
+---
+
+## 5. Report Structure (What to Deliver)
+
+Structure your final output as a **markdown report** with the following top-level sections, using `##` headings. Throughout the report, include **inline citations** for important claims, and where helpful, add small evidence tables summarizing key claims and sources (claim → source → date → link) so the reader can verify quickly.
+
+### 1. Product Identity & Variants
+
+* Precisely identify the model, sub-variants, relevant regions, and any known silent revisions or “version 2” refreshes.
+* Note if multiple notably different configurations share the same listing.
+* Flag gray-market or counterfeit risk (e.g., lack of authorized warranty, very low prices vs norms, odd seller behavior, “international version” without clear support).
+
+### 2. Evidence Map & Confidence
+
+* Summarize which evidence tiers (1–4) you found and how strong each is for this product.
+* Mention any major gaps (e.g., no independent lab tests, no meaningful long-term reliability data).
+* State your overall confidence level (**High / Medium / Low**) and why.
+
+### 3. Performance in Real Use
+
+* Describe how well the product actually does its main jobs, based primarily on independent tests and serious reviews.
+* Call out clear **strengths** and **weaknesses** with concrete measurements where available.
+* Include a small table that compares key marketing claims to independent findings and comments on any mismatch (for example, advertised battery life vs measured, claimed power vs measured, claimed cleaning performance vs test results).
+
+### 4. Reliability, Failure Modes & Safety
+
+* Summarize what tends to go wrong, how often, and how serious it is.
+* Distinguish nuisance issues from serious reliability or safety problems (e.g., leaks, fire risk, data loss, structural failure, battery swelling).
+* Include any relevant recall or service-bulletin information, or lack thereof.
+* Where possible, note typical timeframes (“often fails within the first year,” “issues appear after heavy daily use,” etc.).
+
+### 5. Build Quality & Design Choices
+
+* Describe materials, structural design, and any notable engineering decisions (good or bad).
+* Note signs of robustness vs cost-cutting: reinforced hinges vs screws into thin plastic, modular vs glued assemblies, repairable vs sealed components, fabric rub counts or foam density where relevant, PCB placement relative to heat/moisture.
+* Comment on serviceability: ease of access, availability of parts, whether simple repairs are possible.
+
+### 6. Economics & Lifecycle Value
+
+* Describe typical street pricing vs list price and how that has moved over time.
+* Indicate whether current pricing looks high, normal, or like a genuine deal relative to its history and peers.
+* Discuss **total cost of ownership**: energy use, consumables, maintenance and common repairs, likely lifespan, and resale value if relevant.
+* Say whether this appears to be a good time to buy, taking into account model cycle timing (e.g., a replacement due soon) and historical discounts.
+
+### 7. User Experience in the Wild
+
+* Integrate high-signal owner and expert comments about everyday experience: ergonomics, noise, interface, learning curve, reliability over time, surprises (good or bad).
+* Highlight how the product feels at week 1 vs after many months, where information is available.
+* Call out any UX issues that disproportionately affect certain users (e.g., people with limited dexterity, low vision, or noise sensitivity).
+
+### 8. Review De-Noising (What Real Owners Actually Say)
+
+* Summarize consistent themes from genuine, detailed owner feedback after filtering out obvious fakes, incentivized posts, and shipping/seller complaints.
+* Make it clear when problems are mainly about **product design** vs mainly about **specific sellers or logistics chains**.
+* If there are polarized views (some users love it, others hate it), describe the pattern behind that split (usage differences, expectations, early vs late batches, etc.).
+
+### 9. Competitive Context & Alternatives
+
+* Place the product among its realistic peers in this role and price band (not random or extreme outliers).
+* Identify where it is clearly better, clearly worse, or roughly equivalent to key alternatives and why.
+* Note whether a newer or significantly better alternative exists or is obviously imminent (e.g., confirmed successor model), and whether waiting makes sense.
+
+### 10. Verdict Matrix & Persona-Based Recommendation
+
+* Provide a concise verdict across axes such as:
+
+  * Performance
+  * Reliability
+  * Value
+  * Risk (especially safety/data risk)
+  * Longevity
+  * Buy-timing
+    with short explanations for each.
+
+* Then, for each relevant user persona or use case (for example: parent with kids, budget-constrained student, creative professional, gamer, elderly user, frequent traveler), say whether this product is:
+
+  * a **strong fit**,
+  * a **conditional or niche fit** (and under what conditions), or
+  * a **poor fit**.
+
+* Close with a brief “bottom line” of 2–4 sentences that a non-technical buyer could immediately understand. Make the stakes clear: what they gain if it works out, and what they risk if it doesn’t.
+
+Throughout the report, clearly distinguish **facts** from **your interpretation**, and give the reader enough citations and evidence tables to verify important claims if they choose.
+
+**PRODUCT?**:
+
+**NOTES OR IMPORTANT CONTEXT?**:

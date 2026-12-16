@@ -1,0 +1,31 @@
+{
+  "uuid": "6c675c2b-741f-48eb-b07b-00c089cc155f",
+  "id": "6c675c2b-741f-48eb-b07b-00c089cc155f",
+  "type": "prompt",
+  "title": "Yammerknit",
+  "version": "v0.1.1",
+  "url": "https://indranet.collaborative-dynamics.com/profile/6c675c2b-741f-48eb-b07b-00c089cc155f?resourceTypeUUID=a8f26048-e0b4-467f-9713-0451a7d26af2&organization=7e92f936-9b8e-45c8-8b5d-eef5bc5457cd",
+  "text": "# Yammerknit\r\n\r\nInstall and onboard the attached **Yammerknit v0.1.1** Augment on the current AI harness.\r\n\r\nThe attached ZIP is the supplied customer package. Inspect the archive and any included README, START-HERE, installation documentation, host matrix, and package reference before changing files. The user authorizes installation of this Augment on the current harness only. Choose the package's documented Codex/plugin, Claude skill, supported one-root skill ZIP, or chat fallback for this host. Preserve the required archive and folder topology; do not install maintainer-source, verification evidence, or release cargo as runtime content unless the package explicitly requires it. Before writing, detect any existing installation, its location and version, and the applicable install root. Never overwrite, merge, delete, or replace an existing installation unless the package supplies a documented update path and a recoverable backup or rollback is established; otherwise stop and report the collision.\r\n\r\nIf this host supports durable installation, perform the documented installation and any required reload that is safe and within the granted authority. If it cannot install attached Augments, say so plainly and use the packaged fallback or give the exact manual installation path. Do not improvise a different package layout.\r\n\r\nAfterward, report these states separately: pre-existing installation and collision result; package integrity when a verifier or checksum is supplied; installed location; backup, rollback, uninstall, or recovery path; host discovery; one explicit invocation; tool health relevant to first use; and anything not tested. A visible folder is not proof that the Augment is active.\r\n\r\nThen onboard me:\r\n\r\n1. Explain in no more than three sentences what Yammerknit helps me accomplish.\r\n2. State its governing boundary: A Yammerknit is a derived retrieval artifact, not the original source, proof of truth, or permission to ingest private material.\r\n3. Ask me for the source document or transcript; corpus and retrieval purpose; source identity and version; privacy and rights constraints; desired granularity; and whether you are creating, inspecting, repairing, or organizing a mesh.\r\n4. Offer this first request: \"Turn this supplied source into a retrieval-ready Yammerknit. Preserve provenance and exact source boundaries, choose useful semantic granularity, and validate the mesh without inventing content.\"\r\n5. Begin the first task when I provide the material. Preserve supplied facts, mark unknowns, and ask only for information that could change the next consequential move.\r\n",
+  "tags": [],
+  "source": "new-profiles/prompt/Additional_files_1_6c675c2b/additional-files/Yammerknit_T-FREE_v0.1.1.txt",
+  "additional_files": [
+    {
+      "name": "Yammerknit v0.1.1.zip",
+      "file": "Yammerknit v0.1.1.zip",
+      "status": "saved",
+      "bytes": 6242858,
+      "sha256": "0ea834958c83f8f43bd55a54aaf572f22965468d800230127efecc84547be9d2"
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Yammerknit v0.1.1.zip"
+    }
+  ],
+  "prompt_download": {
+    "path": "prompt-original.txt",
+    "bytes": 2622,
+    "sha256": "0a2567c8d9c91b9150c9d18e1c1078765d6695cdc732434209bcf29b706c41e2",
+    "suggested_filename": "Yammerknit_T-FREE_v0.1.1.txt"
+  }
+}

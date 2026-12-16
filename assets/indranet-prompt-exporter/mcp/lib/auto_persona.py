@@ -3,6 +3,7 @@
 import argparse
 import json
 import sys
+import zipfile
 from pathlib import Path
 
 BASE_DIR = Path(__file__).parent.parent.parent.resolve()
@@ -26,6 +27,30 @@ def select_best_persona(task_description, exports_dir=None, persona_uuid=None):
                 guidance=compile_guidance(result, brief, catalog))
 
 
+def _attachment_audit(attachment, resolved):
+    """Report verified archive documentation without extracting or executing it."""
+    record = {**attachment, "integrity": resolved["integrity"]}
+    if resolved["integrity"] != "verified" or Path(resolved["path"]).suffix.lower() != ".zip":
+        return record
+    priority = ("start-here.md", "start_here.md", "install.md", "readme.md", "skill.md")
+    try:
+        with zipfile.ZipFile(resolved["path"]) as archive:
+            docs = [
+                info.filename for info in archive.infolist()
+                if not info.is_dir() and info.file_size and not info.flag_bits & 1
+                and Path(info.filename).name.lower() in priority
+                and not Path(info.filename).is_absolute() and ".." not in Path(info.filename).parts
+            ]
+    except (OSError, zipfile.BadZipFile):
+        record["archive_status"] = "unreadable"
+        return record
+    record["archive_status"] = "review_required" if docs else "no_entry_document"
+    record["archive_documents"] = sorted(
+        docs, key=lambda name: (name.count("/"), priority.index(Path(name).name.lower()), name)
+    )
+    return record
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", nargs="*")
@@ -43,6 +68,20 @@ def main(argv=None):
         if args.audit:
             output = {k: v for k, v in catalog.items() if k != "profiles"}
             output["profiles"] = [{k: v for k, v in p.items() if k not in ("prompt_text", "description", "capabilities")} for p in catalog["profiles"]]
+            # Verify file identity without reading prompt bodies into the report.
+            from mcp.lib.persona_quick import _resolve_attachments
+
+            root = args.exports_dir.resolve()
+            files = {}
+            for path in root.rglob("*"):
+                if path.is_file() and path.resolve().is_relative_to(root):
+                    files.setdefault(path.name, []).append(path)
+            for profile in output["profiles"]:
+                resolved = _resolve_attachments(profile, root, load_content=False, file_index=files)
+                profile["attachments"] = [
+                    _attachment_audit(attachment, result)
+                    for attachment, result in zip(profile["attachments"], resolved)
+                ]
         else:
             data = json.loads(args.brief.read_text()) if args.brief else {"task": " ".join(args.task)}
             if not isinstance(data, dict) or not data.get("task"):

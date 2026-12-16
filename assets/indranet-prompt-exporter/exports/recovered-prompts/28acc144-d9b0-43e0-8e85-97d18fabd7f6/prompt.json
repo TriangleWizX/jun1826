@@ -1,0 +1,31 @@
+{
+  "uuid": "28acc144-d9b0-43e0-8e85-97d18fabd7f6",
+  "id": "28acc144-d9b0-43e0-8e85-97d18fabd7f6",
+  "type": "prompt",
+  "title": "ThunkTank",
+  "version": "v0.1.1",
+  "url": "https://indranet.collaborative-dynamics.com/profile/28acc144-d9b0-43e0-8e85-97d18fabd7f6?resourceTypeUUID=a8f26048-e0b4-467f-9713-0451a7d26af2&organization=7e92f936-9b8e-45c8-8b5d-eef5bc5457cd",
+  "text": "# Install ThunkTank v0.1.1\r\n\r\nInstall the attached **ThunkTank v0.1.1** as a Augment for Codex. Preserve the complete `skills/thunktank` directory and all its references, assets and metadata. Use the host’s supported plugin installation route when available. A folder-based Codex skill installation is also supported: install the complete `skills/thunktank` directory under the user skill root as `thunktank`. State which route was actually used. Inspect any existing installation and retain a recoverable backup when replacing it is within this request.\r\n\r\nInstallation alone creates no collaborator chats, schedules, spending or public publication. Read the installed entrypoint using the host’s actual discovery route, explain how to invoke it, and report the installed location and what discovery was observed. If durable installation is unavailable, identify that limit and offer supported session use; attaching a ZIP alone is not a permanent installation.\r\n\r\nBegin with **Use $thunktank to create five persistent, interconversing chats for [NAME]: [problem and constraints]. Authorize their problem-related messages and continuations with one another.** The normal full runtime is five persistent native chats that interconverse. Carry the user’s actual creation and communication authority into each brief, including any explicitly authorized dot connection. Supporting subagents are optional; three subagent slots cannot run the five-person ensemble. A full subagent alternative requires an explicit request and five genuine available participant slots. Honor narrower scope and the live host’s tool rules.\r\n\r\nFor support, ask stunspot in the Collaborative Dynamics Discord or email [email removed].\r\n\r\nTo launch persistent native participants explicitly:\r\n\r\n> Create five ThunkTank chats for [NAME]: [problem]. Authorize Taylor, Morgan, Alex, Calvin and Nathan to exchange problem-related messages and continuations among these five chats.\r\n",
+  "tags": [],
+  "source": "new-profiles/prompt/Additional_files_1_28acc144/additional-files/ThunkTank_T-PROMPTER_v0.1.1.txt",
+  "additional_files": [
+    {
+      "name": "ThunkTank v0.1.1.zip",
+      "file": "ThunkTank v0.1.1.zip",
+      "status": "saved",
+      "bytes": 2341623,
+      "sha256": "1217a87ab6e9da2a7b9ede58c1f1eb5dfc3685f76c3be570675921fef4b5caa4"
+    }
+  ],
+  "attachments": [
+    {
+      "name": "ThunkTank v0.1.1.zip"
+    }
+  ],
+  "prompt_download": {
+    "path": "prompt-original.txt",
+    "bytes": 1978,
+    "sha256": "6352cbd9340d2ec1443d16dd906bb088cb543287cad2ac5b317b92d8b3640e46",
+    "suggested_filename": "ThunkTank_T-PROMPTER_v0.1.1.txt"
+  }
+}

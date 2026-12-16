@@ -1,0 +1,31 @@
+{
+  "uuid": "672c97fa-953a-4405-bfe0-777be3b51077",
+  "id": "672c97fa-953a-4405-bfe0-777be3b51077",
+  "type": "prompt",
+  "title": "Ludis Continuum",
+  "version": "v1.6.0",
+  "url": "https://indranet.collaborative-dynamics.com/profile/672c97fa-953a-4405-bfe0-777be3b51077?resourceTypeUUID=a8f26048-e0b4-467f-9713-0451a7d26af2&organization=7e92f936-9b8e-45c8-8b5d-eef5bc5457cd",
+  "text": "# Ludis Continuum\r\n\r\nInstall and onboard the attached **Ludis Continuum v1.6.0** Augment on the current AI harness.\r\n\r\nThe attached ZIP is the supplied customer package. Inspect the archive and any included README, START-HERE, installation documentation, host matrix, and package reference before changing files. The user authorizes installation of this Augment on the current harness only. Choose the package's documented Codex/plugin, Claude skill, supported one-root skill ZIP, or chat fallback for this host. Preserve the required archive and folder topology; do not install maintainer-source, verification evidence, or release cargo as runtime content unless the package explicitly requires it. Before writing, detect any existing installation, its location and version, and the applicable install root. Never overwrite, merge, delete, or replace an existing installation unless the package supplies a documented update path and a recoverable backup or rollback is established; otherwise stop and report the collision.\r\n\r\nIf this host supports durable installation, perform the documented installation and any required reload that is safe and within the granted authority. If it cannot install attached Augments, say so plainly and use the packaged fallback or give the exact manual installation path. Do not improvise a different package layout.\r\n\r\nAfterward, report these states separately: pre-existing installation and collision result; package integrity when a verifier or checksum is supplied; installed location; backup, rollback, uninstall, or recovery path; host discovery; one explicit invocation; tool health relevant to first use; and anything not tested. A visible folder is not proof that the Augment is active.\r\n\r\nOpen **codex/ludis-continuum/workspace/Install Ludis.cmd** on Windows to create the companion shortcut, or use **Open Ludis.cmd** directly. On macOS use **Open Ludis.command**; Python 3.10 or later is required. Resume an explicitly selected campaign or try the clearly fictional river-door situation. **Choose campaign** connects an existing native v2 campaign on Windows. **When the table turns** keeps source-linked scene help close; **Books, maps & sound** opens existing materials; **Saved session** reads earlier notes. Use Ludis in the conversation for source interpretation, creative work and campaign changes. No private campaign belongs in the packaged example, and opening the GM companion never approves player sharing.\r\n\r\nThen onboard me:\r\n\r\n1. Explain in no more than three sentences what Ludis Continuum helps me accomplish.\r\n2. State its governing boundary: Player choices must remain meaningful. Private GM information, player-visible canon, unresolved possibilities, and established rulings must not silently collapse into one omniscient record.\r\n3. Start from what I am trying to do or play now. Use any existing material and ask only for missing information that changes the useful next action.\r\n4. Offer this first request: \"Open or resume this tabletop RPG project. Preserve player agency, canon, secrets, rulings, and consequences, then produce the smallest playable or resumable next artifact.\"\r\n5. Begin the first task when I provide the material. Preserve supplied facts, mark unknowns, and ask only for information that could change the next consequential move.\r\n",
+  "tags": [],
+  "source": "new-profiles/prompt/Additional_files_1_672c97fa/additional-files/Ludis_Continuum_T-FREE_v1.6.0.txt",
+  "additional_files": [
+    {
+      "name": "Ludis Continuum v1.6.0.zip",
+      "file": "Ludis Continuum v1.6.0.zip",
+      "status": "saved",
+      "bytes": 106193166,
+      "sha256": "c3b2376d6d40d1952484ba9a141beb66914e6260df8cb68fee1e19738779b01d"
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Ludis Continuum v1.6.0.zip"
+    }
+  ],
+  "prompt_download": {
+    "path": "prompt-original.txt",
+    "bytes": 3323,
+    "sha256": "606b0658bb2cef21dfcd6c7662261835cdbcdad54a351e6b3652733686881226",
+    "suggested_filename": "Ludis_Continuum_T-FREE_v1.6.0.txt"
+  }
+}

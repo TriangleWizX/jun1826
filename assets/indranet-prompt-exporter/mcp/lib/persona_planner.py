@@ -5,6 +5,20 @@ from uuid import UUID
 
 INSTRUCTION_FALLBACK = "e144b81f-10ea-41a6-a06c-03d69dfb738f"
 
+INSTRUCTION_DOMAINS = [
+    (r"prompt engineer|prompt design|prompt writing|system prompt|prompt evalu|prompt audit|prompt review|create (?:a )?prompt|write (?:a )?prompt|build (?:a )?prompt|improve (?:a )?prompt|review (?:the )?prompt|audit (?:the )?prompt|evaluate (?:the )?prompt|test (?:the )?prompt", "33962f00-37d9-4ba4-946b-971468c45611", "prompt work"),
+    (r"python|refactor|debug|software|coding|persona routing|html|css", "25a8fe8a-c164-4e8e-8236-3a6585bfa165", "software and code"),
+    (r"video sales letter|video script|storyboard|produce.*video", "59b0d954-cf57-433a-b31f-d55dd5e1e226", "video scripting"),
+    (r"copy|content|headline|blog|article|editorial", "6e94db8f-e23d-4387-8cc6-bac209e890aa", "copy and content"),
+    (r"publishing|placement|ledger|business|operations|project management|project plan|goal setting|goal planning|milestones|roadmap|strategy|seo", "c3369696-d996-447e-8973-5f2cd73d33c9", "planning and operations"),
+]
+
+def _is_instruction(profile):
+    if "routing_kind" in profile:
+        return profile["routing_kind"] == "instruction"
+    return str(profile.get("title", "")).lower().startswith("instruction")
+
+
 def select_instruction_asset(task, catalog, preferred_uuid=None):
     """Select an instruction profile without importing the quick CLI."""
     if preferred_uuid is not None:
@@ -14,17 +28,21 @@ def select_instruction_asset(task, catalog, preferred_uuid=None):
             preferred_uuid = str(UUID(preferred_uuid))
         except ValueError as exc:
             raise ValueError("instruction_uuid must be a valid UUID") from exc
-    profiles = [p for p in catalog["profiles"] if str(p.get("title", "")).lower().startswith("instruction") and p.get("readiness") == "ready"]
+    profiles = [p for p in catalog["profiles"] if (preferred_uuid or not p.get("archive_only")) and _is_instruction(p) and p.get("readiness") == "ready"]
     if preferred_uuid:
         match = next((p for p in profiles if p.get("uuid") == preferred_uuid), None)
         if match is None:
             raise ValueError("requested instruction asset UUID is unavailable or not ready: " + preferred_uuid)
         return match
+    ranked = rank_instruction_assets(task, catalog, limit=1)
+    if ranked:
+        return ranked[0]
     positive = task_brief(task)["positive_task"]
     # Platform names alone do not establish a video-production task.
     domains = [
+        (r"prompt engineer|prompt design|prompt writing|system prompt|prompt evalu|prompt audit|prompt review", "33962f00-37d9-4ba4-946b-971468c45611"),
         (r"python|refactor|debug|software|coding|persona routing|html|css", "25a8fe8a-c164-4e8e-8236-3a6585bfa165"),
-        (r"publishing|placement|ledger|business|operations|project management|seo", "c3369696-d996-447e-8973-5f2cd73d33c9"),
+        (r"publishing|placement|ledger|business|operations|project management|project plan|goal setting|goal planning|milestones|roadmap|strategy|seo", "c3369696-d996-447e-8973-5f2cd73d33c9"),
         (r"video sales letter|video script|storyboard|produce.*video", "59b0d954-cf57-433a-b31f-d55dd5e1e226"),
         (r"copy|content|headline|blog|article|editorial", "6e94db8f-e23d-4387-8cc6-bac209e890aa"),
     ]
@@ -33,6 +51,36 @@ def select_instruction_asset(task, catalog, preferred_uuid=None):
     if match is None:
         raise ValueError("selected instruction asset is unavailable or not ready")
     return match
+
+
+def rank_instruction_assets(task, catalog, limit=5):
+    """Return ready instruction assets matching task families with explicit reasons."""
+    positive = task_brief(task)["positive_task"]
+    profiles = {
+        p["uuid"]: p for p in catalog["profiles"]
+        if not p.get("archive_only") and _is_instruction(p) and p.get("readiness") == "ready"
+    }
+    ranked = []
+    seen = set()
+    for priority, (pattern, uid, family) in enumerate(INSTRUCTION_DOMAINS):
+        if "mirror_records" in catalog:
+            uid = {"prompt work": "bfe0154d-b01b-4152-95a4-648902a52188",
+                   "planning and operations": "c2110eeb-36aa-4246-8462-d4c4d13e197b"}.get(family, uid)
+        if uid in seen or not re.search(r"\b(?:" + pattern + r")\b", positive, re.I):
+            continue
+        profile = profiles.get(uid)
+        if profile is None:
+            continue
+        seen.add(uid)
+        ranked.append({**profile, "rank_score": len(INSTRUCTION_DOMAINS) - priority,
+            "fit_explanation": f"Task terms match the {family} instruction route.",
+            "gap_explanation": "This ranking uses task-family terms; it does not claim the instruction source covers every task requirement."})
+    if not ranked and INSTRUCTION_FALLBACK in profiles:
+        profile = profiles[INSTRUCTION_FALLBACK]
+        ranked.append({**profile, "rank_score": 0,
+            "fit_explanation": "No specific instruction route matched; this is the general fallback.",
+            "gap_explanation": "No domain-specific instruction match was found."})
+    return ranked[:max(1, limit)]
 from pathlib import Path
 
 

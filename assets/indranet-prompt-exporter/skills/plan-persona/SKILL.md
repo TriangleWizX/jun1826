@@ -30,9 +30,9 @@ record the exact versioned path and UUID when chosen. Do not claim the router
 selected an unavailable version. Disclose a specialist fallback when necessary.
 
 1. **Select Persona Prompt & INSTRUCTIONS Asset**:
-   - For plans and contextual single inputs, run `python3 assets/indranet-prompt-exporter/mcp/lib/persona_quick.py --plan "<task_description>"` to obtain role and instruction candidates. Independently review both before adopting them; score and timing are not evidence of fit.
-   - If the user supplies `--persona-uuid UUID` or an equivalent exact ID, preserve it as an exact override. For a single input use `persona_quick.py --persona-uuid UUID`; for a plan add `--plan`. Add `--instruction-uuid UUID` to select the exact INSTRUCTIONS asset. Never silently replace an unavailable or unready ID with an automatic candidate.
-   - For goals, run `auto_persona.py --plan --brief <brief.json>`. The brief may set top-level `persona_uuid` and `instruction_uuid` for the coordinator; each workstream may set its own `persona_uuid` and `instruction_uuid`. CLI `--persona-uuid` and `--instruction-uuid` override the corresponding coordinator fields.
+   - In Codex, use the active `UserPromptSubmit` hook’s one precomputed plan pair. Review fit and read both full sources without calling another selector for the unchanged request. If the hook fails, call the local `persona_router_cli.py plan` once.
+   - Preserve exact UUID overrides. Use `persona_router_cli.py --persona-uuid UUID` and `--instruction-uuid UUID` for message or plan routing; report unavailable or unready pins instead of substituting automatically.
+   - For goals, validate the bounded workstream brief, then call `persona_router_cli.py goal` once. Pin the coordinator and workers with the corresponding UUID fields; do not run `auto_persona.py` as a second selector.
    - In ordinary prompts that do not invoke a selector function, treat a supplied exact UUID the same way: inspect that identity, report whether it is available and ready, and use it only if valid. Continue with an explicitly disclosed ordinary specialist fallback when it cannot be used.
 2. **Record the framework**:
    Add a `## Persona & Expert Framework` section to the plan or goal artifact with:

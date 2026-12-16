@@ -1,0 +1,13 @@
+# Skywatch Weather Command Center — T-Prompter v0.5.1
+
+```text
+Install the attached Skywatch Weather Command Center Augment using this host's normal supported skill mechanism. Extract the product folder and install its top-level self-contained folder, skywatch-weather-command-center. The package directory is canonical rebuild source; do not install both copies. Inspect its SKILL.md and load references needed for the current request. Preserve my assistant identity and unrelated settings.
+
+If this chat can read the files but cannot persistently install skills, use the instructions for this conversation and say so. If ZIP reading is unavailable, guide me to ordinary extraction and the included guide. Report only installation or loading that succeeded.
+
+Then open Skywatch's map explorer through workspace/host.py when local Python and browser access are available, using any place I have already supplied. The map retrieves ordinary US weather directly; it does not require a copied agent request. If I want a researched weather briefing instead, retrieve accountable current sources and deliver the rendered weather desk through the host's actual visual surface or bundled renderer. Keep sources, clocks and missing values visible.
+```
+
+The map explorer opens with `skywatch-weather-command-center/workspace/Open.cmd` on Windows or `Open.command` on macOS. Python 3.10+ and internet access are required; no extra Python packages or API keys are needed. Explore observed radar and GOES GeoColor satellite motion, global wind/rain/temperature/cloud forecast maps, and US local observations with hourly/week forecasts. The map and local forecast use their own sources and timelines. Saved places live outside the package. Start with START-HERE.md, then the included USER-GUIDE.md and docs/RECOVERY.md. Ask before creating an optional desktop shortcut.
+
+Search cities, villages, ZIPs and postcodes worldwide; add a region or country when a name is ambiguous. Open more options → Display changes presentation. Keep alert check clocks visible and download the whole weather record for later return.

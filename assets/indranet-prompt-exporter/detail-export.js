@@ -163,11 +163,12 @@ async function exportDetails(page, exportsRoot, downloadPrompt, renderMarkdown, 
     data.additional_files=[];
     for(const [i,attachment] of (data.attachments || []).entries()) {
       try {
-        const control = page.getByRole('link', { name: attachment.name })
-          .or(page.getByRole('button', { name: attachment.name }))
-          .or(page.locator(`a:has-text("${attachment.name}")`))
-          .first();
-        if (await control.count() > 0) {
+        const name = attachment.name.trim().replace(/\s+/g, ' ');
+        const control = page.getByRole('link', { name, exact: true })
+          .or(page.getByRole('button', { name, exact: true }));
+        const count = await control.count();
+        if (count > 1) throw Error('Ambiguous attachment name');
+        if (count === 1) {
           const [download] = await Promise.all([
             page.waitForEvent('download', { timeout: 15000 }).catch(() => null),
             control.click().catch(() => {})
@@ -175,6 +176,9 @@ async function exportDetails(page, exportsRoot, downloadPrompt, renderMarkdown, 
           if (download) {
             const failure = await download.failure();
             if (failure) throw Error(failure);
+            if (download.suggestedFilename().trim().replace(/\s+/g, ' ') !== name) {
+              throw Error('Unexpected attachment filename');
+            }
             const bytes = fs.readFileSync(await download.path());
             data.additional_files.push({
               ...attachment,
@@ -196,6 +200,7 @@ async function exportDetails(page, exportsRoot, downloadPrompt, renderMarkdown, 
             continue;
           }
         }
+        throw Error('Attachment download unavailable');
       } catch(e) {
         errors.push(`Attachment ${attachment.name}: ${e.message}`);
       }

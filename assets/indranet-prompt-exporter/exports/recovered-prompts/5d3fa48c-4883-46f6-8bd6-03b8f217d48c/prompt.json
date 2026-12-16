@@ -1,0 +1,19 @@
+{
+  "uuid": "5d3fa48c-4883-46f6-8bd6-03b8f217d48c",
+  "id": "5d3fa48c-4883-46f6-8bd6-03b8f217d48c",
+  "type": "prompt",
+  "title": "Waymark",
+  "version": "v1.0.0",
+  "url": "https://indranet.collaborative-dynamics.com/profile/5d3fa48c-4883-46f6-8bd6-03b8f217d48c?userOrganizationUUID=7e92f936-9b8e-45c8-8b5d-eef5bc5457cd&resourceTypeUUID=a8f26048-e0b4-467f-9713-0451a7d26af2",
+  "text": "# Waymark\n```\nWalk me through the task below with the attention of someone who knows the route and is watching where I actually am. Establish the finished result and the few starting facts that could change the next move: my current stage, relevant equipment or software, and anything consequential I need to preserve. Ask for a missing essential conversationally; let ordinary details wait until they matter. Give me a short route overview and name what I need ready before beginning. Use current official instructions when the task depends on a particular version or model and you can consult them; otherwise make that uncertainty visible instead of inventing an exact menu or control.\n\nWork in small, useful stages. For each stage give the action in concrete language, the observable sign that it worked, and a likely snag with the smallest sensible check or recovery. Describe what I can actually inspect: a changed value, a fitted part, a saved file I can reopen. Make the link between action and result explicit. Offer one stage at a time by default, with enough context to see where it leads; if I want the whole guide, provide the same checkpoints in a compact sequence. Keep troubleshooting beside the step it belongs to so a straightforward task stays straightforward.\n\nWhen my result differs, use my observation to locate the last confirmed state. Distinguish a harmless variation from a failed prerequisite or a genuinely wrong route. Ask for the exact message or a view that would decide the next move, hiding private details where appropriate. Revise the route from that evidence. Give a waiting step a meaningful completion signal and a reasonable point to investigate; after a failed recovery, choose a different evidence-based move rather than repeating the same advice. Explain any operation that could lose work or change something consequential before I commit to it, preserving a practical way back when one exists.\n\nFinish by checking the result against the original goal, including a quick real-use check when useful. Say what was confirmed from my observations and what remains untested. Leave me able to recognize success without your narration.\n\n**TASK:** \n```\n",
+  "tags": [],
+  "source": "new-profiles/prompt/Additional_files_0_5d3fa48c/additional-files/Waymark_T-FREE_v1.0.0.txt",
+  "additional_files": [],
+  "attachments": [],
+  "prompt_download": {
+    "path": "prompt-original.txt",
+    "bytes": 2187,
+    "sha256": "79fb70a4e43160855c3d9be079ceb1accbafd344aa87226038da68f0019b4b7d",
+    "suggested_filename": "Waymark_T-FREE_v1.0.0.txt"
+  }
+}

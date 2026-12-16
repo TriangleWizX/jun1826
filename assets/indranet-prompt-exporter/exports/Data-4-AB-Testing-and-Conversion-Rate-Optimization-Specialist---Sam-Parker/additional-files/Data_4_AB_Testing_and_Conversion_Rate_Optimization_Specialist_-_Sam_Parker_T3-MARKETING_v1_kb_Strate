@@ -1,0 +1,490 @@
+# **Strategic Experimentation Architecture \- High-Fidelity Conversion Optimization & Statistical Validation**
+
+## **1\. Executive Research Directive: The Causal Inference Imperative**
+
+The discipline of Conversion Rate Optimization (CRO) is currently undergoing a fundamental phase shift. It is transitioning from a marketing-centric practice—often characterized by surface-level "growth hacks," aesthetic adjustments, and reliance on "best practices"—to a rigorous engineering and data science discipline rooted in Causal Inference. For the elite practitioner, the objective is no longer merely to observe a lift in conversion rates but to isolate, quantify, and validate the causal mechanisms driving user behavior against a background of stochastic noise, seasonality, and platform volatility.
+
+This report serves as a comprehensive operational manual for this new era. It bypasses the rudimentary advice of changing button colors and anchors itself in the intersection of three high-fidelity pillars: Statistical Methodology, Behavioral Economics, and Technical Engineering. The intellectual posture of this document is one of extreme skepticism toward observational data and an unwavering commitment to experimental validation. In the modern digital ecosystem, where privacy regulations like ITP and GDPR degrade data fidelity and client-side volatility introduces measurement error, the ability to discern signal from noise is the primary competitive advantage.
+
+We will explore the mathematical foundations that differentiate a "lucky guess" from a reproducible win, dissect the psychological heuristics that govern human decision-making in digital interfaces, and architect the technical systems required to capture clean data. This analysis is designed for the specialist who must defend their decisions with mathematical proof rather than intuition.
+
+## ---
+
+**2\. Statistical Foundations & Inference Models**
+
+The engine of any experimentation program is its statistical inference model. This is the mathematical framework used to determine whether an observed difference between a Control and a Variant is a genuine effect of the intervention or a phantom created by random chance. A nuanced understanding of these models is critical, as the choice of model dictates not just the "correctness" of the result, but the speed of iteration and the nature of business risk accepted by the organization.
+
+### **A. The Schism: Frequentist vs. Bayesian Inference in Business Decision-Making**
+
+The industry is currently bifurcated between two dominant statistical philosophies: Frequentist inference (Null Hypothesis Significance Testing) and Bayesian inference. While often presented as a binary choice, elite teams must understand the mechanics of both to align their testing strategy with their organization's risk tolerance.
+
+#### **1\. Frequentist Inference: The Fixed Horizon Guarantee**
+
+The Frequentist approach, historically the standard in scientific research and available in platforms like Optimizely’s classic stats engine, frames the question in terms of error rates over the long run. It asks: *Assuming there is truly no difference between the Control and the Variant (the Null Hypothesis is true), what is the probability of observing data as extreme as what we have collected?*
+
+**The Theoretical Basis:**
+
+This method relies on the P-value. If we set a significance level (![][image1]) of 0.05, we are accepting a 5% risk that a reported "win" is actually a False Positive (Type I Error). The validity of this metric is entirely dependent on the sampling plan. Frequentist tests require a **Fixed Horizon**—a pre-calculated sample size that must be reached before any conclusion is drawn.
+
+**The Validation Metric:**
+
+* **P-Value:** A measure of evidence against the null hypothesis. It is *not* the probability that the variant is better. It is the probability of the data given the null.  
+* **Confidence Interval (CI):** A range of values derived from the sample that, if we repeated the experiment infinite times, would contain the true population parameter 95% of the time.1
+
+**Failure Mode: The Peeking Problem (P-Hacking)** The most critical failure mode in Frequentist testing is "Peeking"—checking the results before the pre-determined sample size is reached. In a simulation of A/A tests (where no difference exists), checking the P-value continuously raises the False Positive rate from 5% to over 20-30%.3 This occurs because the random walk of the data will inevitably cross the significance threshold by chance during the early stages of data collection. If a practitioner stops the test at that moment, they have "hacked" the P-value, invalidating the result.
+
+#### **2\. Bayesian Inference: Dynamic Belief Updating**
+
+The Bayesian approach, adopted by platforms like VWO and increasingly favored by agile teams, reframes the question to match the business intuition: *Given the data we have observed, what is the probability that the Variant is better than the Control?*
+
+**The Theoretical Basis:** Bayesian inference treats the conversion rate not as a fixed unknown constant, but as a random variable described by a probability distribution. We begin with a **Prior** distribution (our belief about the conversion rate before the test) and update it with observed data to form a **Posterior** distribution. This process typically uses a Beta-Bernoulli model for binary conversion data.4
+
+**The Technical Requirement:**
+
+* **Prior Selection:** Weakly informative priors are usually selected to allow the data to dominate the conclusion, avoiding bias from subjective optimism.  
+* **Posterior Calculation:** ![][image2].
+
+**The Validation Metric:**
+
+* **Probability to Be Best (PBB):** The area under the posterior curve of the variant that exceeds the control. A PBB of 95% means there is a 95% chance the variant is the winner.2  
+* **Credible Interval:** A range within which the true parameter falls with a specified probability (e.g., 95%). Unlike the Frequentist CI, this *does* tell you where the true value likely lies.6
+
+**Strategic Advantage:** Bayesian methods allow for **Optional Stopping**. Because the inference is valid at any sample size (provided the prior is reasonable), practitioners can "peek" and stop a test early if the Probability to Be Best hits a threshold (e.g., 99%) or drops below a viability floor. This maximizes testing velocity and minimizes the opportunity cost of running losing variations.4
+
+#### **3\. Strategic Conflict Resolution Heuristic**
+
+When choosing between these models, do not average their outputs. Use the following heuristic based on the **Business Risk Profile**:
+
+| Decision Context | Recommended Model | Rationale |
+| :---- | :---- | :---- |
+| **Structural/Architectural Changes** | **Frequentist (Fixed Horizon)** | High cost of implementation and reversal. Requires strict control of False Positives (Type I Error) to prevent deploying "fake" wins that degrade infrastructure long-term. |
+| **Marketing/Copy Optimization** | **Bayesian** | Low cost of reversal. Opportunity cost of *time* is high. Prioritizes speed and minimizing "Regret" (the loss incurred by not deploying a winner sooner). |
+| **Medical/Safety Critical** | **Frequentist (Sequential)** | Strict regulatory requirements for error rate control (Alpha Spend) are paramount over speed. |
+
+### **B. Statistical Power and the Minimum Detectable Effect (MDE)**
+
+A sophisticated experimentation program is defined not just by what it tests, but by what it *declines* to test. The concept of Minimum Detectable Effect (MDE) is the primary filter for feasibility.
+
+**The Theoretical Basis:** Statistical Power (![][image3]) is the probability of detecting an effect *if it actually exists*. The industry standard is 80%, meaning we accept a 20% risk of a Type II Error (False Negative)—failing to identify a winning variation. The MDE is the magnitude of lift (e.g., \+5%) required to trigger statistical significance at a given sample size and power level.1
+
+**The Technical Requirement:**
+
+Before every test, an MDE calculation must be performed using the formula:
+
+![][image4]  
+Where ![][image5] is the sample size, ![][image6] is the variance, and ![][image7] is the MDE. This inverse-square relationship means that to detect an effect that is half as large (e.g., 5% vs 10%), you need *four times* the sample size.9
+
+**Failure Mode: Underpowered Testing**
+
+Running a test with insufficient traffic for the target MDE is a "Silent Failure." If a team launches a test on a low-traffic page seeking a 2% lift but the math requires a 10% lift to be visible, the test will almost certainly yield an "Inconclusive" result. The team will interpret this as "the idea didn't work," when in reality, the *test* didn't work. The signal was lost in the noise.
+
+### **C. Validation Hazards: The Winner's Curse and Regression to the Mean**
+
+In high-variance environments, the "significant" results we observe are often systematically biased. Elite practitioners apply correction factors to account for this.
+
+#### **1\. The Winner's Curse (Type M Error)**
+
+The Winner's Curse states that the estimated effect size of a statistically significant result is almost always an overestimate of the true effect size.
+
+* **The Mechanism:** An experiment reaches significance only when the signal (true lift) and the noise (random variance) align in the same direction. If the noise opposes the signal, the result is suppressed and deemed "Inconclusive." Therefore, the "winners" we deploy are the ones where luck inflated the numbers.11  
+* **Mitigation:** Apply **Gelman’s Shrinkage Factor**. If a test shows a \+10% lift with a P-value of 0.04 (barely significant), assume the true lift is closer to \+2% to \+5%. Do not project revenue based on the raw \+10% figure.13
+
+#### **2\. Regression to the Mean**
+
+This hazard occurs when users are targeted based on extreme historical behavior (e.g., "Users who abandoned cart 5 times").
+
+* **The Mechanism:** Extreme outliers are often the result of temporary, non-systematic factors. On subsequent measurements, these users will naturally drift back toward the population mean, regardless of any intervention.  
+* **Failure Mode:** A targeted campaign to "re-engage" these users may appear wildly successful simply because the users were statistically destined to return to normal behavior anyway.14  
+* **Technical Requirement:** Always verify effects against a strictly randomized Control group drawn from the *same* outlier population at the *same* time. Never use a "pre-test" baseline as the control.
+
+#### **3\. Sample Ratio Mismatch (SRM)**
+
+SRM is the single most important data quality check in A/B testing. It occurs when the traffic split between variants deviates from the expected ratio (e.g., 50/50).
+
+**The Technical Requirement (SRM Check):**
+
+Use a **Chi-Square Goodness of Fit Test**:
+
+![][image8]  
+Where ![][image9] is Observed traffic and ![][image10] is Expected traffic.
+
+* **Threshold:** If the P-value of the Chi-Square test is ![][image11], a severe SRM exists.  
+* **Implication:** If SRM is present, the randomization mechanism has failed. The users in Variation B are not comparable to Variation A (e.g., users with slow devices may have timed out before loading Variation B). **The experiment must be discarded immediately**. Do not attempt to "adjust" the data.16
+
+## ---
+
+**3\. Behavioral Economics & The Conversion Heuristic**
+
+While statistics provide the validation framework, they do not generate the hypotheses. The quality of an experiment is bounded by the quality of the insight driving it. To move beyond "guessing," we employ rigorous behavioral frameworks to deconstruct user motivation and friction.
+
+### **A. The MECLABS Conversion Heuristic**
+
+Developed by Flint McGlaughlin, the MECLABS heuristic is not a mathematical equation to be solved, but a cognitive framework for auditing digital interfaces. It helps practitioners identify *where* the leverage points are in a funnel.19
+
+**The Formula:**
+
+**![][image12]**
+
+#### **1\. Motivation (![][image13]) \- The Multiplier (Coefficient: 4\)**
+
+Motivation represents the user's pre-existing desire and intent. It has the highest coefficient because no amount of optimization can convert a user with zero motivation.
+
+* **The Theoretical Basis:** Motivation is intrinsic. Marketing does not create motivation; it aligns the product with existing motivation.  
+* **Technical Implication:** Segmentation is critical. A user arriving from a branded search term (High ![][image13]) behaves fundamentally differently from a user arriving from a display ad (Low ![][image13]). Experiments must be segmented by *Source* to account for this heterogeneity.21
+
+#### **2\. Value Proposition (![][image14]) \- The Force (Coefficient: 3\)**
+
+This is the clarity and strength of the offer. It answers the question: "Why should I buy from you rather than any competitor?"
+
+* **Failure Mode:** Confusing a "slogan" with a value proposition. A slogan is "Just Do It." A value proposition is "The only CRM that integrates with your legacy ERP in under 5 minutes." Clarity trumps persuasion.
+
+#### **3\. Friction (![][image15]) \- The Resistance (Coefficient: \-2)**
+
+Friction is the psychological or physical resistance to the conversion goal. It is subtracted from the probability.
+
+* **Anatomy of Friction:**  
+  * **Length Friction:** The objective duration or number of steps (e.g., 10 fields in a form).  
+  * **Difficulty Friction:** The cognitive load required to process the steps (e.g., asking for "Account Number" when the user doesn't have it handy).  
+* **Validation:** Use session recording tools (Microsoft Clarity, Hotjar) to identify "Rage Clicks" or "Dead Clicks," which are behavioral markers of friction.22
+
+#### **4\. Anxiety (![][image16]) \- The Psychological Brake (Coefficient: \-2)**
+
+Anxiety is the psychological concern stimulated by the process. Unlike friction (which is about effort), anxiety is about *risk*.
+
+* **Anatomy of Anxiety:** "Is my credit card safe?" "Will they spam me?" "Is this the best price?"  
+* **The Technical Requirement (Corrective Measures):**  
+  1. **Specificity:** Address the exact fear (e.g., "We use 256-bit AES encryption" vs. "Secure").  
+  2. **Proximity:** The reassurance must be placed *spatially adjacent* to the anxiety source (e.g., the security badge must be *inside* or *touching* the credit card field).  
+  3. **Intensity:** The correction must be proportional to the threat.22
+
+### **B. System 1 vs. System 2 Thinking: The Neuro-UX Framework**
+
+Daniel Kahneman’s dual-system theory provides the neurological basis for understanding how users interact with interfaces.25
+
+#### **1\. System 1 (Fast, Intuitive, Emotional)**
+
+* **Characteristics:** Automatic, requires low energy, relies on heuristics and prototypes.  
+* **Digital Application:** 95% of browsing happens in System 1\. Users do not "read" pages; they scan them for pattern matches (e.g., "Logo top left," "Blue button means action").  
+* **Optimization Directive:** Maintain "Cognitive Ease." Do not force the user to think. Adhere to standard UI patterns (Jacob’s Law) to keep the user in System 1 flow.
+
+#### **2\. System 2 (Slow, Deliberate, Logical)**
+
+* **Characteristics:** Effortful, calculating, high energy consumption. Triggered by confusion, math, or high-risk decisions.  
+* **Digital Application:** System 2 wakes up when the user hits a price comparison table, a complex shipping calculator, or a checkout confirmation.  
+* **Optimization Directive:** While we generally want to avoid System 2 (friction), we can strategically invoke it to induce trust in high-stakes transactions (e.g., adding a "Review your Order" step can actually *increase* conversion by reassuring the System 2 brain that no mistakes were made).
+
+### **C. Cognitive Biases & Ethical Boundaries**
+
+Elite practitioners deploy cognitive biases to nudge behavior, but must navigate the fine line between persuasion and manipulation (Dark Patterns).
+
+#### **1\. Social Proof**
+
+* **Mechanism:** The Bandwagon Effect. In uncertain situations, humans look to the behavior of others to determine correct action.  
+* **Validation Metric:** Test **Specific Proof** ("12,403 marketers joined this week") vs. **Generic Proof** ("Join our community"). Specificity increases credibility.  
+* **Failure Mode (Negative Social Proof):** Displaying low numbers (e.g., "0 shares," "15 followers") inadvertently signals that the product is undesirable. If the numbers are low, remove the counter.27
+
+#### **2\. Scarcity & Loss Aversion**
+
+* **Mechanism:** Humans are loss-averse; the pain of losing is roughly twice as potent as the pleasure of gaining (Prospect Theory). Scarcity ("Only 2 left") triggers this fear of loss.  
+* **Technical Implementation:** Use real-time inventory lookups to display accurate stock levels.  
+* **Ethical Boundary (The Backfire Effect):** **Fake Scarcity** is a catastrophic failure mode. If a countdown timer resets when the user refreshes the page, the user’s System 2 detects the deception. This destroys trust, increases long-term churn, and can lead to brand damage. Validation must include "Repeat Visitor" analysis to ensure scarcity tactics aren't alienating loyalists.29
+
+#### **3\. Hyperbolic Discounting**
+
+* **Mechanism:** People value immediate rewards disproportionately higher than future rewards.  
+* **Application:** Offer "Instant Access" or "Immediate Download" bonuses. In SaaS, framing a discount as "Get 2 months free now" is often less effective than "Pay $0 today" (deferred billing), as the latter removes immediate pain.31
+
+## ---
+
+**4\. The Experimentation Lifecycle & Operations**
+
+Operational rigor is the differentiator between a team that "runs tests" and a team that generates causal knowledge. This lifecycle encompasses prioritization, quality assurance, and post-test analysis.
+
+### **A. Prioritization Logic: Beyond Subjectivity**
+
+Traditional frameworks like PIE (Potential, Importance, Ease) suffer from extreme subjectivity. A "High Potential" rating is often just a HiPPO (Highest Paid Person's Opinion) in disguise.
+
+#### **1\. The PXL Framework (CXL Model)**
+
+The PXL framework replaces subjective scores with binary, objective questions to force data-driven prioritization.32
+
+**The Technical Requirement (Scoring Matrix):**
+
+* *Is the change above the fold?* (Yes/No)  
+* *Is the change noticeable in under 5 seconds?* (Yes/No)  
+* *Does it run on pages with \>100k views?* (Yes/No)  
+* *Does it address a specific friction point discovered in user research?* (Yes/No)  
+* *Is it a functional change (not just copy)?* (Yes/No)
+
+This binary scoring system removes opinion. An idea either meets the criteria or it doesn't.
+
+#### **2\. ICE (Impact, Confidence, Ease)**
+
+While popular, ICE is often misused.
+
+* **Failure Mode:** The "Confidence" score is usually arbitrary.  
+* **Correction:** Confidence must be calculated based on **Evidence Strength**:  
+  * *Self-Conviction (0.1)*  
+  * *Thematic Analysis/Best Practice (1.0)*  
+  * *Qualitative Data/User Testing (3.0)*  
+  * *Quantitative Data/Analytics (5.0)* Only ideas supported by hard data should receive high Confidence scores.34
+
+### **B. QA & Technical Integrity Protocols**
+
+A "leaking" experiment—where the isolation between Control and Variant is breached—is a scientific disaster. It corrupts the data pool and renders analysis impossible.
+
+#### **1\. Cross-Device & Cross-Browser QA**
+
+* **The Protocol:** Never assume a visual editor renders correctly across the fragmentation of the web.  
+* **Checklist:**  
+  * **Functional:** Does the "Add to Cart" button work on the Variant in Safari (iOS), Chrome (Android), and Edge (Desktop)?  
+  * **Visual:** Is the layout broken on iPhone SE (small screen) vs. iPhone Pro Max?  
+  * **Performance:** Did the Variant introduce significant layout shift (CLS)?.35
+
+#### **2\. Leaking & Interaction Effects**
+
+* **The Phenomenon:** Users seeing Variation A on their phone and Variation B on their desktop creates data pollution.  
+* **Mitigation:** Implementation of **User-ID based persistence** (Server-side) rather than Cookie-based persistence.  
+* **Interference (The Marketplace Problem):** In two-sided marketplaces (e.g., Airbnb, Uber), treating one set of users (e.g., Drivers) can affect the Control group (e.g., by changing supply availability). Standard A/B testing fails here.  
+  * **Solution:** Use **Cluster Randomization** (randomizing by City) or **Switchback Testing** (randomizing by Time Slot: 9:00-9:30 is Control, 9:30-10:00 is Variant) to isolate these network effects.37
+
+### **C. Post-Test Segmentation & The Averaging Error**
+
+The "Average User" does not exist. A flat experiment result (0% lift) often hides a significant winner in one segment and a significant loser in another.
+
+#### **1\. The Averaging Error**
+
+* **Scenario:** A new high-resolution image increases conversion by 15% on Desktop (High Bandwidth) but decreases conversion by 15% on Mobile (Slow Load Time). The aggregate result is 0%.  
+* **Diagnostic:** Always segment results by **Device Category**, **Traffic Source** (New vs. Returning), and **Browser**.
+
+#### **2\. The Multiple Comparison Problem (Bonferroni Correction)**
+
+* **Validation Hazard:** If you slice your data into 20 segments (Browser x Source x Device), you have a statistically high probability of finding a "significant" result purely by chance (False Positive).  
+* **The Technical Requirement:** Apply the **Bonferroni Correction**. Divide your Significance Level (![][image17]) by the number of hypotheses/segments tested. If testing 10 segments, a result is only significant if ![][image18]. Failing to do this is "Data Dredging".39
+
+## ---
+
+**5\. Ecosystem & Technical Architecture**
+
+The integrity of the data is only as good as the pipe it travels through. Modern CRO requires a sophisticated stack that handles privacy constraints, event schema complexity, and performance latency.
+
+### **A. Client-Side vs. Server-Side Experimentation**
+
+The industry is moving toward a hybrid model, but understanding the trade-offs is essential for architectural decisions.
+
+#### **1\. Client-Side (e.g., Optimizely Web, VWO Visual Editor)**
+
+* **Mechanism:** JavaScript injected into the browser manipulates the DOM *after* the initial HTML load.  
+* **Pros:** Marketer-friendly, rapid deployment, no code releases required.  
+* **Cons & Failure Modes:**  
+  * **FOOC (Flash of Original Content):** Users see the Control for milliseconds before the Variant snaps in. This "flicker" causes cognitive dissonance and can negatively impact conversion, biasing the test.  
+  * **Performance:** Large JS snippets block the main thread, hurting Core Web Vitals (INP/LCP).  
+  * **Ad Blockers:** Client-side scripts are easily blocked by uBlock Origin or Brave browser.41
+
+#### **2\. Server-Side (e.g., Optimizely Feature Experimentation, LaunchDarkly)**
+
+* **Mechanism:** The variant is decided and rendered on the server *before* the HTML is sent to the client.  
+* **Pros:** Zero flicker, immune to ad blockers, higher performance, omni-channel (works on Mobile Apps, IoT, Email).  
+* **Cons:** Requires engineering resources for every test. Slower iteration cycles.  
+* **Strategic Use Case:** Use Server-side for **Pricing Tests**, **Algorithm Changes**, and **Checkout Flows**. Use Client-side for **Copy**, **Images**, and **UI Tweaks**.43
+
+### **B. Privacy, ITP, and Cookie Persistence**
+
+Apple’s Intelligent Tracking Prevention (ITP) has decimated the reliability of client-side cookies, fundamentally altering how we track users over time.
+
+#### **1\. ITP 2.1 \- 2.3 Impact (The 7-Day Cap)**
+
+* **The Constraint:** Cookies set via client-side JavaScript (document.cookie) are capped at **7 days** of storage in Safari. If a user clicks an ad with tracking parameters, this can be capped at **24 hours**.  
+* **The Experimentation Hazard:** If an experiment runs for 14 days, a Safari user returning on Day 8 is seen as a **New User** (cookie expired). They may be re-bucketed into the opposing variant.  
+  * *Result:* **Data Pollution**. The "Time to Convert" metric is truncated. Attribution is severed.  
+* **The Technical Requirement:** Move visitor identity to **Server-Side Cookies** (HttpOnly). Cookies set via the HTTP Response Header (Set-Cookie) from a first-party server are *not* subject to the 7-day cap. Platforms like Optimizely offer "Bring Your Own ID" (BYOID) features to facilitate this.45
+
+#### **2\. GDPR & CCPA (2025 Landscape)**
+
+* **Consent Gating:** Under GDPR, experimentation scripts cannot fire until explicit consent is granted. This creates **Selection Bias**—the test population consists only of "Consenters," who may be more compliant or tech-savvy than the general population.  
+* **CCPA 2025/CPRA:** New regulations regarding "Automated Decision-Making Technology" (ADMT) require businesses to offer opt-outs for profiling. This impacts personalization engines that use experiment data to target users.  
+* **Operational Protocol:** Ensure your CMP (Consent Management Platform) integrates with your experimentation tool to suppress tracking *before* assignment occurs, to prevent SRM caused by post-assignment suppression.48
+
+### **C. GA4 & BigQuery: The Analytical Backbone**
+
+Google Analytics 4 (GA4) has shifted the industry to an event-based model. However, the GA4 interface applies "Thresholding" (hiding data rows to prevent user identification), which renders it useless for granular A/B test analysis. The **BigQuery Export** is mandatory for rigorous analysis.
+
+#### **1\. The Schema Challenge**
+
+GA4 data in BigQuery uses a nested schema. event\_params is a REPEATED RECORD field. You cannot simply query SELECT experiment\_variant. You must UNNEST the table.
+
+#### **2\. SQL Pattern for Causality Analysis**
+
+To rigorously analyze an A/B test in BigQuery, you must join the **Assignment Event** with the **Conversion Event** while enforcing strict temporal causality (Conversion must happen *after* Assignment).50
+
+**Technical SQL Template:**
+
+SQL
+
+WITH experiment\_assignments AS (  
+  SELECT  
+    user\_pseudo\_id,  
+    event\_timestamp AS assignment\_ts,  
+    (SELECT value.string\_value FROM UNNEST(event\_params) WHERE key \= 'experiment\_id') AS exp\_id,  
+    (SELECT value.string\_value FROM UNNEST(event\_params) WHERE key \= 'variant\_id') AS variant  
+  FROM \`project.dataset.events\_\*\`  
+  WHERE event\_name \= 'experiment\_impression'  
+),  
+conversions AS (  
+  SELECT  
+    user\_pseudo\_id,  
+    event\_timestamp AS conversion\_ts,  
+    (SELECT value.int\_value FROM UNNEST(event\_params) WHERE key \= 'value') AS revenue  
+  FROM \`project.dataset.events\_\*\`  
+  WHERE event\_name \= 'purchase'  
+)  
+SELECT  
+  e.variant,  
+  COUNT(DISTINCT e.user\_pseudo\_id) AS participants,  
+  COUNT(DISTINCT c.user\_pseudo\_id) AS converters,  
+  SUM(c.revenue) AS total\_revenue  
+FROM experiment\_assignments e  
+LEFT JOIN conversions c  
+  ON e.user\_pseudo\_id \= c.user\_pseudo\_id  
+  AND c.conversion\_ts \> e.assignment\_ts \-- CAUSALITY CHECK  
+GROUP BY 1
+
+**Why This Matters:**
+
+Standard reporting often ignores the timestamp. If a user converts at 9:00 AM and enters the experiment at 10:00 AM, a naive report might credit the experiment. The SQL clause c.conversion\_ts \> e.assignment\_ts filters out these acausal errors.
+
+### **D. Microsoft Clarity & Qualitative Validation**
+
+While quantitative tools tell you *what* happened, qualitative tools tell you *why*. Microsoft Clarity serves as a behavioral validation layer.
+
+* **Heatmaps:** Validate "Attention" (MECLABS). Are users seeing the Value Prop? (Scroll maps).  
+* **Session Recordings:** Validate "Friction" (MECLABS). Watch sessions of users who *failed* to convert. Look for "Rage Clicks" (rapid clicking on an element) or "Dead Clicks" (clicking on non-interactive elements).  
+* **Integration:** Clarity can filter recordings by "Experiment Variant." Watching 10 sessions of users in Variant B who dropped off can reveal bugs that data misses (e.g., a modal overlay blocking the checkout button on mobile).52
+
+## ---
+
+**6\. Strategic Synthesis & Diagnostic Framework**
+
+To operationalize this research, we synthesize the pillars into a diagnostic framework. This table serves as the strategic advisor for every proposed experiment, ensuring no variable is left to chance.
+
+### **A. The Diagnostic Output Template**
+
+| Concept | The Theoretical Basis (Why) | The Technical Requirement (How) | The Validation Metric (Proof) | Failure Mode (How it Breaks) |
+| :---- | :---- | :---- | :---- | :---- |
+| **Statistical Model** | **Frequentist:** Error control for structural changes. **Bayesian:** Velocity for optimization. | **Frequentist:** Fixed Sample Size. **Bayesian:** Weak Prior \+ Optional Stopping. | **Freq:** P-value \< 0.05. **Bay:** P(Best) \> 95%. | **Peeking:** Checking P-values early inflates False Positives \>30%. |
+| **Sample Size (MDE)** | **Power (![][image19]):** Probability of detecting a real effect. Inverse square law applies. | Calculate MDE before launch. ![][image20]. | Pre-test Power Analysis Calculation. | **Underpowered:** Testing for 2% lift with traffic only sufficient for 10% lift. |
+| **Sample Ratio (SRM)** | **Randomization:** Validity relies on equal probability of assignment. | Check traffic split (e.g., 50/50) daily. | **Chi-Square Test:** P \> 0.001 (Null hypothesis: No bias). | **Latency Bias:** Slow users timeout before variant load, causing SRM. |
+| **Motivation (![][image13])** | **MECLABS:** Marketing aligns with intent; it doesn't create it. | Segment analysis by Traffic Source (Paid vs Organic). | Conversion Rate delta between segments. | **Averaging Error:** High intent (Brand) masks Low intent (Display) failure. |
+| **Friction (![][image15])** | **System 2:** Cognitive load reduces conversion probability. | Reduce fields, auto-fill, remove jargon. | **Clarity:** Rage Clicks, excessive scrolling. | **Functional Friction:** Variant breaks on specific browser/device. |
+| **Anxiety (![][image16])** | **Risk Aversion:** Fear of loss/misuse of data. | Proximity of trust seals to input fields. | Lift in "Form Completion Rate." | **Generic Trust:** Trust seals that don't address the specific fear. |
+| **Social Proof** | **Bandwagon Effect:** Behavior of others guides action. | Dynamic, specific counters ("12 bought today"). | Lift in CTR/CR. | **Negative Proof:** Displaying low numbers ("0 shares") reduces trust. |
+| **Identity/ITP** | **Persistence:** Accurate tracking over time windows. | Server-side HttpOnly Cookies or BYOID. | "New vs Returning" ratio stability over 14 days. | **Cookie Capping:** Safari users re-bucketed after 7 days (Data Pollution). |
+
+### **B. Maturity Model for the Elite Practitioner**
+
+The transition from "Growth Hacker" to "Experimentation Engineer" is marked by a shift in focus:
+
+1. **Level 1 (Novice):** Focus on **Ideas**. "What should we test?" (Button colors, Headlines). Reliance on tools' default stats.  
+2. **Level 2 (Competent):** Focus on **Process**. "How do we prioritize?" (PXL, ICE). Basic segmentation.  
+3. **Level 3 (Expert):** Focus on **Validity**. "Is the data real?" (SRM checks, Power Analysis, ITP mitigation).  
+4. **Level 4 (Elite):** Focus on **Causality & Systems**. "How do we scale?" (Server-side, Interleaving, Holdout Groups, Counterfactual Evaluation).
+
+**Final Recommendation:**
+
+The organization must move immediately to implement **Server-Side Identity Management** to counter the degradation of client-side data. Concurrently, adopt a **Bayesian-First** statistical posture for all non-structural experiments to maximize learning velocity, while reserving strict **Frequentist Fixed-Horizon** protocols for high-risk architectural deployments. The era of "best practices" is over; the era of rigorous causal validation has begun.
+
+#### **Works cited**
+
+1. Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations, accessed February 17, 2026, [https://pmc.ncbi.nlm.nih.gov/articles/PMC4877414/](https://pmc.ncbi.nlm.nih.gov/articles/PMC4877414/)  
+2. A/B Testing Statistics – A Concise Guide for Non-Statisticians | Analytics-Toolkit.com, accessed February 17, 2026, [https://blog.analytics-toolkit.com/2022/a-b-testing-statistics-a-concise-guide/](https://blog.analytics-toolkit.com/2022/a-b-testing-statistics-a-concise-guide/)  
+3. Peeking problem—the fatal mistake in A/B testing and experimentation \- GoPractice, accessed February 17, 2026, [https://gopractice.io/data/peeking-problem/](https://gopractice.io/data/peeking-problem/)  
+4. Frequentist vs. Bayesian approach in A/B testing \- Mastercard Dynamic Yield, accessed February 17, 2026, [https://www.dynamicyield.com/lesson/bayesian-testing/](https://www.dynamicyield.com/lesson/bayesian-testing/)  
+5. Bayesian vs. Frequentist A/B Testing: What's the Difference? \- CXL, accessed February 17, 2026, [https://cxl.com/blog/bayesian-frequentist-ab-testing/](https://cxl.com/blog/bayesian-frequentist-ab-testing/)  
+6. Bayesian vs. frequentist statistics: Not a big deal? \- Statsig, accessed February 17, 2026, [https://www.statsig.com/blog/bayesian-vs-frequentist-statistics](https://www.statsig.com/blog/bayesian-vs-frequentist-statistics)  
+7. Frequentist vs Bayesian Methods in A/B Testing \- Which is Better? \- AB Tasty, accessed February 17, 2026, [https://www.abtasty.com/blog/bayesian-ab-testing/](https://www.abtasty.com/blog/bayesian-ab-testing/)  
+8. Statistical Power, Clearly Explained\!\!\! \- YouTube, accessed February 17, 2026, [https://www.youtube.com/watch?v=Rsc5znwR5FA](https://www.youtube.com/watch?v=Rsc5znwR5FA)  
+9. Minimum Detectable Effect: How to Calculate and Use It in A/B Tests \- Statsig, accessed February 17, 2026, [https://www.statsig.com/perspectives/mde-calculate-use-ab-tests](https://www.statsig.com/perspectives/mde-calculate-use-ab-tests)  
+10. Minimum Detectable Effect A Guide for Smart A/B Tests \- Humblytics, accessed February 17, 2026, [https://humblytics.com/blog/minimum-detectable-effect-a-guide-for-smart-a-b-tests](https://humblytics.com/blog/minimum-detectable-effect-a-guide-for-smart-a-b-tests)  
+11. Quantifying and correcting for the winner's curse in genetic association studies \- PMC, accessed February 17, 2026, [https://pmc.ncbi.nlm.nih.gov/articles/PMC2706290/](https://pmc.ncbi.nlm.nih.gov/articles/PMC2706290/)  
+12. Abstract This paper addresses the Winner's curse in A/B testing ..., accessed February 17, 2026, [https://papers.ssrn.com/sol3/Delivery.cfm/5269401.pdf?abstractid=5269401\&mirid=1](https://papers.ssrn.com/sol3/Delivery.cfm/5269401.pdf?abstractid=5269401&mirid=1)  
+13. The significance filter, the winner's curse and the need to shrink \- Radboud Repository, accessed February 17, 2026, [https://repository.ubn.ru.nl/bitstream/handle/2066/239868/239868.pdf](https://repository.ubn.ru.nl/bitstream/handle/2066/239868/239868.pdf)  
+14. Measurement Error, Regression to the Mean, and Group Differences \- Human Varieties, accessed February 17, 2026, [https://humanvarieties.org/2017/07/01/measurement-error-regression-to-the-mean-and-group-differences/](https://humanvarieties.org/2017/07/01/measurement-error-regression-to-the-mean-and-group-differences/)  
+15. Regression toward the mean – a detection method for unknown population mean based on Mee and Chua's algorithm \- PMC, accessed February 17, 2026, [https://pmc.ncbi.nlm.nih.gov/articles/PMC2527023/](https://pmc.ncbi.nlm.nih.gov/articles/PMC2527023/)  
+16. Sample ratio mismatch \- Wikipedia, accessed February 17, 2026, [https://en.wikipedia.org/wiki/Sample\_ratio\_mismatch](https://en.wikipedia.org/wiki/Sample_ratio_mismatch)  
+17. How to Prevent Sample Ratio Mismatch in Your A/B Tests \- Convert Experiences, accessed February 17, 2026, [https://www.convert.com/blog/a-b-testing/sample-ratio-mismatch-srm-guide/](https://www.convert.com/blog/a-b-testing/sample-ratio-mismatch-srm-guide/)  
+18. Diagnosing Sample Ratio Mismatch in A/B Testing \- Microsoft Research, accessed February 17, 2026, [https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/](https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/)  
+19. The MECLABS Conversion Analysis Tool \- MECLABS Institute, accessed February 17, 2026, [https://meclabs.com/research/archive/conversion-analysis-tool](https://meclabs.com/research/archive/conversion-analysis-tool)  
+20. MECLABS Heuristic, accessed February 17, 2026, [https://meclabs.com/about/heuristic](https://meclabs.com/about/heuristic)  
+21. Anatomy of an eCommerce Conversion Optimization Formula \- Tavano Team, accessed February 17, 2026, [https://tavanoteam.com/digital-marketing/anatomy-of-a-conversion-optimization-formula/](https://tavanoteam.com/digital-marketing/anatomy-of-a-conversion-optimization-formula/)  
+22. Heuristic Cheat Sheet: 10 methods for improving your marketing ..., accessed February 17, 2026, [https://marketingexperiments.com/conversion-marketing/10-heuristic-cheat-sheet](https://marketingexperiments.com/conversion-marketing/10-heuristic-cheat-sheet)  
+23. Turn User Behavior Into Actionable Insights with Clarity and UserFeedback, accessed February 17, 2026, [https://clarity.microsoft.com/blog/clarity-and-userfeedback-integration/](https://clarity.microsoft.com/blog/clarity-and-userfeedback-integration/)  
+24. C \= 4M \+ 3V \+ 2(I-F) \- 2A: the (almost) mathematical formula behind millionaire salespages — CXL… \- Medium, accessed February 17, 2026, [https://medium.com/@sigafernanda/c-4m-3v-2-i-f-2a-the-almost-mathematical-formula-behind-millionaire-salespages-cxl-506275b82d68](https://medium.com/@sigafernanda/c-4m-3v-2-i-f-2a-the-almost-mathematical-formula-behind-millionaire-salespages-cxl-506275b82d68)  
+25. Thinking, Fast and Slow \- Wikipedia, accessed February 17, 2026, [https://en.wikipedia.org/wiki/Thinking,\_Fast\_and\_Slow](https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow)  
+26. Thinking fast and slow with Daniel Kahneman \- Blog | What Drives Them – Behavioural Design Insights, accessed February 17, 2026, [https://whatdrivesthem.com/post/thinking-fast-and-slow-with-daniel-kahneman](https://whatdrivesthem.com/post/thinking-fast-and-slow-with-daniel-kahneman)  
+27. (PDF) Ethical deployment of cognitive biases in marketing a framework for responsible influence \- ResearchGate, accessed February 17, 2026, [https://www.researchgate.net/publication/382640979\_Ethical\_deployment\_of\_cognitive\_biases\_in\_marketing\_a\_framework\_for\_responsible\_influence](https://www.researchgate.net/publication/382640979_Ethical_deployment_of_cognitive_biases_in_marketing_a_framework_for_responsible_influence)  
+28. Cognitive Bias in Marketing: Definition and Key Examples \- 7 Gold Agency, accessed February 17, 2026, [https://www.sevengoldagency.com/us/blog/cognitive-bias](https://www.sevengoldagency.com/us/blog/cognitive-bias)  
+29. How To Use Hyperbolic Discounting To Sell More \- PPAI, accessed February 17, 2026, [https://www.ppai.org/media-hub/how-to-use-hyperbolic-discounting-to-sell-more/](https://www.ppai.org/media-hub/how-to-use-hyperbolic-discounting-to-sell-more/)  
+30. Why Facts Fail Sometimes: The Backfire Effect \- monsoonfish, accessed February 17, 2026, [https://monsoonfish.com/cognilense/backfire-effect/](https://monsoonfish.com/cognilense/backfire-effect/)  
+31. How hyperbolic discounting affects consumer behaviour and marketing strategies, accessed February 17, 2026, [https://shahmm.medium.com/how-hyperbolic-discounting-affects-consumer-behaviour-and-marketing-strategies-d7090a0a6e06](https://shahmm.medium.com/how-hyperbolic-discounting-affects-consumer-behaviour-and-marketing-strategies-d7090a0a6e06)  
+32. Evolve your prioritization from ICE or PIE to PXL Blueprint Speero, accessed February 17, 2026, [https://speero.com/blueprints/evolve-your-prioritization](https://speero.com/blueprints/evolve-your-prioritization)  
+33. PXL: A Better Way to Prioritize Your A/B Tests \- CXL, accessed February 17, 2026, [https://cxl.com/blog/better-way-prioritize-ab-tests/](https://cxl.com/blog/better-way-prioritize-ab-tests/)  
+34. ICE vs PXL Prioritization Frameworks: Understanding Key Differences and Applications, accessed February 17, 2026, [https://www.2pointagency.com/glossary/ice-vs-pxl-prioritization-frameworks-understanding-key-differences-and-applications/](https://www.2pointagency.com/glossary/ice-vs-pxl-prioritization-frameworks-understanding-key-differences-and-applications/)  
+35. Cross Browser Compatibility Testing Checklist | BrowserStack, accessed February 17, 2026, [https://www.browserstack.com/guide/cross-browser-compatibility-testing-checklist](https://www.browserstack.com/guide/cross-browser-compatibility-testing-checklist)  
+36. Top 6 Cross-Browser Testing Challenges \- Test Evolve | TestEvolve \- Automated Testing Tools, accessed February 17, 2026, [https://www.testevolve.com/blog/top-cross-browser-testing-challenges](https://www.testevolve.com/blog/top-cross-browser-testing-challenges)  
+37. Beyond A/B Testing: A Practical Introduction to Switchback Experiments \- Iavor Bojinov, accessed February 17, 2026, [https://www.ibojinov.com/post/beyond-a-b-testing-a-practical-introduction-to-switchback-experiments](https://www.ibojinov.com/post/beyond-a-b-testing-a-practical-introduction-to-switchback-experiments)  
+38. \[2211.03262\] Detecting Interference in A/B Testing with Increasing Allocation \- arXiv, accessed February 17, 2026, [https://arxiv.org/abs/2211.03262](https://arxiv.org/abs/2211.03262)  
+39. How Do I Avoid Common A/B Testing Mistakes? | Adobe Target \- Experience League, accessed February 17, 2026, [https://experienceleague.adobe.com/en/docs/target/using/activities/abtest/common-ab-testing-pitfalls](https://experienceleague.adobe.com/en/docs/target/using/activities/abtest/common-ab-testing-pitfalls)  
+40. Cryptic multiple hypotheses testing in linear models: overestimated effect sizes and the winner's curse \- PMC, accessed February 17, 2026, [https://pmc.ncbi.nlm.nih.gov/articles/PMC3015194/](https://pmc.ncbi.nlm.nih.gov/articles/PMC3015194/)  
+41. Client-Side Vs. Server-Side A/B Testing Tools: What's The Difference? \- CXL, accessed February 17, 2026, [https://cxl.com/blog/server-side-vs-client-side-ab-testing-tools-whats-the-difference/](https://cxl.com/blog/server-side-vs-client-side-ab-testing-tools-whats-the-difference/)  
+42. Server-Side A/B Testing Vs. Client-Side A/B Testing \- Invesp, accessed February 17, 2026, [https://www.invespcro.com/blog/server-side-vs-client-side-a-b-testing/](https://www.invespcro.com/blog/server-side-vs-client-side-a-b-testing/)  
+43. What's A/B Testing? \- AB Tasty, accessed February 17, 2026, [https://www.abtasty.com/glossary/ab-testing/](https://www.abtasty.com/glossary/ab-testing/)  
+44. Improve Your A/B Testing Results with Server-Side Tracking \- Stape, accessed February 17, 2026, [https://stape.io/blog/server-side-ab-testing](https://stape.io/blog/server-side-ab-testing)  
+45. A Timeline of Apple's Privacy Changes in Safari and iOS: An Infographic | Z2A Digital, accessed February 17, 2026, [https://www.z2adigital.com/blog-content/a-timeline-of-apples-privacy-changes-in-safari-and-ios-infographic](https://www.z2adigital.com/blog-content/a-timeline-of-apples-privacy-changes-in-safari-and-ios-infographic)  
+46. The impact of ITP on analytics and the user experience​ | by Digital ..., accessed February 17, 2026, [https://medium.com/@digitalpower/the-impact-of-itp-on-analytics-and-the-user-experience-66714e56f7a6](https://medium.com/@digitalpower/the-impact-of-itp-on-analytics-and-the-user-experience-66714e56f7a6)  
+47. Intelligent Tracking Prevention – Support Help Center, accessed February 17, 2026, [https://support.optimizely.com/hc/en-us/articles/4410284274573-Intelligent-Tracking-Prevention](https://support.optimizely.com/hc/en-us/articles/4410284274573-Intelligent-Tracking-Prevention)  
+48. CCPA 2025 updated regulations: What's new, what's next, and what to do | DLA Piper, accessed February 17, 2026, [https://www.dlapiper.com/en-us/insights/publications/2025/09/ccpa-2025-updated-regulations](https://www.dlapiper.com/en-us/insights/publications/2025/09/ccpa-2025-updated-regulations)  
+49. Navigating New Obligations Under the CCPA Updated Regulations \- Latham & Watkins LLP, accessed February 17, 2026, [https://www.lw.com/en/insights/navigating-new-obligations-under-the-ccpa-updated-regulations](https://www.lw.com/en/insights/navigating-new-obligations-under-the-ccpa-updated-regulations)  
+50. Analyze AB tests in GA4 via Big Query » Stuifbergen.com, accessed February 17, 2026, [https://stuifbergen.com/2023/09/analyze-ab-tests-in-ga4-via-big-query/](https://stuifbergen.com/2023/09/analyze-ab-tests-in-ga4-via-big-query/)  
+51. Running experiments on Google Analytics data using Statsig Warehouse Native, accessed February 17, 2026, [https://www.statsig.com/blog/experimenting-on-google-analytics-data-warehouse-native](https://www.statsig.com/blog/experimenting-on-google-analytics-data-warehouse-native)  
+52. Clarity Overview | Microsoft Learn, accessed February 17, 2026, [https://learn.microsoft.com/en-us/clarity/setup-and-installation/about-clarity](https://learn.microsoft.com/en-us/clarity/setup-and-installation/about-clarity)  
+53. Clarity \+ Blue Triangle Integration: An Enhanced Way to Fix Digital Friction Faster, accessed February 17, 2026, [https://bluetriangle.com/blog/announcing-the-clarity-blue-triangle-integration-fix-digital-friction-faster](https://bluetriangle.com/blog/announcing-the-clarity-blue-triangle-integration-fix-digital-friction-faster)
+
+[image1]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAeCAYAAAAl+Z4RAAAA50lEQVR4Xu2RPwtBURjGH4OiFCWlfAhlsRGDMlnkO5gsiowim29gsfgGRrvZJvkAZFE2xXPue9+ce/zbub/6dTvvc89733sOEBLy08RokbZo1ck+0qFnOqAJv5anN7rUl8iUjqy1R5Re6cUNIHWjsqdta40aZOOGZu3AZwWZokTjdAH54NMLQ7toMYfkDVqm9WAsoTHjBj4zSL6lRyfzRtEGESdT+pDcnEPPybxN2uAd2sA8X/KtwRqST9xAaULufwy5fzNVju7ogaYgB20apekJcnMBKnhMopr/Tfp5wap38f68Qv6QO/+YNRLURK0tAAAAAElFTkSuQmCC>
+
+[image2]: <data:image/png;base64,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>
+
+[image3]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADkAAAAfCAYAAABd7WWuAAABqklEQVR4Xu2XvyuFURjHH4My+DmIhE0kFiWbkcHAwmwxkE1JRpS/QcogNoNktlrJQuRa/JiVIorv1zn3vsfT++LegXPezqc+dXue9977fHvPue+5IpFIJBKpmB64CjfhjOpl0gCrdNFTOuAzPIHH8AlOS8r8LHTDefhurftyhZ/cwxVdFDP/nltog1e24ep7yEYxy7NaN8TMf6qLLiGE7II3umipFzP/oW64hBCSS/RMFy2D8A3O6YZLCCG5F0d0EUyK+eEZ0g1NCCEvYTs8gK9i5mU4eu5cl4nvIZvhkn3N5+OUtQ9eiFmqP+J7yGFrGgzP2Tt1Q+N7yAUxdzMN7lMeDMZ0Q1NpyIIk7y3XGvkd3Ifcj1mMi/m84nLOpPjF5Yb8C3inHnTRgXeZs8/qhsbnkHzAH+miw7WY2Xka+hafQzJEVkievzl3Wb+uPB75xotV/8PoFfP42IG1qvcJN/2imMPuviQhC3Db1gdKV/8fnHMXbsBlScK0wkdr2mE9KCbEnEsJA/fDUdhSuiIHrMMmXcwT3HN3upg3uFRvdTFvbME1XYxEIuHxAVfhb/dGMOUNAAAAAElFTkSuQmCC>
+
+[image4]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAmwAAAA4CAYAAABAFaTtAAADOElEQVR4Xu3dT8hVRRgH4IlwEVhZEWRUVBKILsMEEdtEIC1auQkLaue2Ta51Zzs1MCKINiGooEQtinARpWAQKFIblyFBCw1BKMj3dc71juPxz+d3++6Nngd+3Jl3Dnf9MuecOaUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsnh2R7ZGzka+6NQAAFsA/kZebMQAAC2ZfZPUw1rABANynFyI/ldpQjTVVa8q0/mDkQrN2r05E3uuLAAAsze4y3rD9XepzaGlXGb/mTh6IvN4XAQBYurGG7bGR2lK8Enk18nTk3W4NAIAlGmvY3o78UeqzaHkrtF9Pj5bp7dQ260dqAAAsw1jD9vlQWzXM8/Zm3iKduBg53czz2hebOQAAMzTWsB2IXO1qec2GyFvDOJu4du3NZg4AwAyNNWybS70l2sprtpW60/bpyNrDXQ0AgBkZa9hy96yvTZqyfjfticjPzRwAgBnJN0E/ifxVahN2OLK/WT8f+XYYn4w8P4xz9+1Kqc+3HYz8PtQBAJiDPEft18jWrp47cLnLlgfqAgAAAAAAANxFnmu2sdRbjF9HfhjGt3Oo1Lc187mzfP7s2M3L133TFwAAuD/ZnG0qtfE6OtQ+ily6ccWt8mWB1muRX8q0yXu21P8EAGCZ1kT2lHpQbfslgc+6+b16LvJhmX6hAACAGfkt8l0z/zPyZTMf80GpTd3OfmHwcV9o5G7ePAIA8J+VzUx+9qmd5y7Z+02tlWektY6X2sBN5LEb25s5AADL1O4+PRm5MIzzWbYxj/SFUg+xtZsFAPAveCryRVfLhutyV5unvaU+G5dfR5j4vtRPUj3U1AAAmINsJh+PnCnTnbtzw+9LTQ0AgDnJ89zyE1WtfZHVw1jDBgAwZ1vK7ZuyPOvtTufFAQCwAnInLZuyU10930Ttd94AAFhha0s9MiQP+M1dtnxBYuLH4feZpgYAwAp6p9x8KzTHu5uxI0QAAObsauRIM8/G7I1mDgDAnGWDtq6bAwCwQPI7pfkWaMrPZB1q1gAAWACbI1dKfRv0YrcGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8T10DN5aqtga+pkwAAAAASUVORK5CYII=>
+
+[image5]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAeCAYAAADzXER0AAAA9UlEQVR4XmNgGAWjYEgAOSD2B2JhNHGQWBgQC6CJw8E9IC4H4jVA/B+Iw4H4ORDPhsozQ8W/Qvko4BgDxORFDBBFn4A4D4gZkdS8g8qhAFMgdoOyQS4AKRBHSMMBSBxDMysDxFkg8IMBiwIoAIn/QReEAQ4GiIJn6BJAYMUAkQOFCVYgwwBRcBBdAgiaGCC2RqFLwEANA0RzCJo4KDxA3pnKAAlATwZITMAByMlbGCBO1kKWAILJDBBDQZpAYC4Qb0dIMzDYAfFnIG5HFoQCkJNBmkHeUmWAxD0okOEAlIpACpyQBaEAlOL2MSBCmwdVehQMdwAAtjAwCBLYYd0AAAAASUVORK5CYII=>
+
+[image6]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAfCAYAAAD9cg1AAAABR0lEQVR4Xu2VMSiFURTH/waDolAGSonJ25BsNoPNgN34ZFBveC+jktmmpLAbrJTY2BiVjDIpSSmK/+ncq/POe4Pv3Tt+v/r1vnvOfed8r+/c7wElQC99oT/0iE42ZRPZo8dmvQNtNG5iSdxCC3aHdYU+0+rfjkQW6IlZj9BHumtiWZmn73TRJ3LxQa98MBdj0OLDzeE8nNN9s14z18nIBG2Hz0jNXCdRp9/QUbXO2k2eHnpHv9D6xeh62Csj6XOijGsLXdApkA1ndINeQ+/wlW7S1aDcRGFWoMVPTUyaboV40umcgb6wLmi/y01AG9gTW5g3aJF2P30KmpPmHRMfTjuWoLlDn/gvfdACDz5Bhug9fULCKzg2uPQJskw/acMniiJF5CFb5J9KGsuZSOYAWmw0rKfpDXRkB+OmHMxBD9KAT5SUlHTOL/BSS0Y5qXqNAAAAAElFTkSuQmCC>
+
+[image7]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAeCAYAAAAYa/93AAAA7klEQVR4Xu2Suw4BURCGR6HQaSTiDUSUbqUXEZ14A0QlUak8gEbiBUSn0lFrSIhOJKJAo5Dwz87Zdc6ErRX7JV9x/plz3SWKCKjCNXzCA6zBtNOhuMMF3MCX8ex0WGRg1xrH4AAWrcyBG3jFji6EwWe/6DCMHskuc5hUta9k4ZFkUl/VHOrwBtuwQJ8XSlg9AXGSs2/N2L88y5MdyiSXHJI0+qxIJrSszGNqCnmVT0zeVHmwtWZMkpd0gcOHDsGMpJbSBQ53OiRZ5KpDhifon4tfjfORyj34jCfYIGmswL3Jf5Ij+Q7+AyzdcsQ/8QYLHzgVEfT3CwAAAABJRU5ErkJggg==>
+
+[image8]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAmwAAAA6CAYAAAAN3QXmAAAFDElEQVR4Xu3dT6hlcxwA8J+kKH8GSaTpYTVigSZlMTbIjjQmEVvNLFhYmAWzULKwnBSJmJLSLCeSmiiJhTJNKYVsSIkyUori9+2c8+55vznv3Pfue/e8c9/9fOrbPef7u7dz3lt9+/1NCQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgC6X5vglx9tFHgBgYXyc48IyuYD25ThWJrN36s+XcvzQbgAAWAR7ctxYJmsX5fgsx391PLO2ea6iV+xQTzw8+eoaz+W4oMjFu1+W4/r6GgBgYVyb4+8yWfspxx1F7sk0fMETzzta5KIg6+spi9+URVt4M8f7ZRIAYMw+z/F0mUzVfK/fymQtiqHolRtKPO+GMpmdLhMtH+Z4sUxmn5QJAICx6+otuyd15xt/5ni2TM7JwVQ9r3FL6/pw67p0TVr7N8TQblPAPd/KAwCMXrsYavyR470y2RKF0FAF26c5Trbuv2tdT9Mu2P6t7yPW6zkEABilM8X97akqai4v8o0DqWq/smyYk3jWralaLBALHn5e29yrr5cQAGBLmpWMW40vUr9YNVnOA3swVb9dT8x5a7fHYoDIdbk6x/dT4oXVb58vhj/bz4oi8nh9fUkrH+/QNadOTxoALKmhNmB9JE0Kr67Vjn32pslvp/myuN+f+n8XbbFSdAjxbuu9y0aKsfV+CwDsckNuwNoUXWfLhg2K391UJgtdQ4zxzK5VmbG57get+wdyfJ3W9nZtp3iPrjl2j+Z4tb6O3r14hy4KNgBYUifqzyE2YI2VjU3RFr16s/i1TBS6/obo0Yv84/V9DG3G/b2r36ispGoy/3aLuWpRHMYzz+V4o44YQo1c88yVVL1r1zuUq0QBgCU01Aas96dJ0bbZodGNiE1z21tlNOKYqldyfJv6t89oerp2ymOp+x365tYBAEtgJVVz2YbyY5oUbbFQYDv1nXQwTcx3i8LuSNkwoJjL1nUG6rwKXABgAezEBqztodHYI227xXDjrIba3mM9UayV7xD/r4eKHACwi/yeqmONSteltYVTxGY2cd0OzXPn0aMVc8a6eqoWzb4cx8okALB7nEqTCfe3FW3fFPfTXJyqhQl9EcORmxHv0BRtXfuOAQAsjdgKo1l5GL1qs67QnIeP0qRoAwBYalEQReEW+4CNbfJ6U7BtZf+z9tDussadCQBYaM1h4bN6PZ1fIJTxz+q3Nyfe7a4yCQCwbGJBwVYKtnmJQi2OrQIAWGpx/FIczTS2gi1WcsaGvQAAS+21HAfr6xh6nHYW51Biy43NrlQdk/tyHOqJldVvAgD0iKHG9gKDu9NktehOHnMUw6B/lckNig1khzyVoc+Z1N1rGZsBm5MHAEwVPVjRu1aKhQFRZFxVNgwoisbYXmQW8zgZYVbxf4yjpEonUrUvHQDAwmlOVpjFFakq9LoOdt8p8bc80bp/uf483coBACyUGAbd7FBhnLAQPVbN1iFj0Zwg0Zz7GUd93TxpBgBYPO1jqGaNMQ2HHk7ViRHNsVxdp0dEUfdVmQQAGKMoXMpzR2eJpjdrDGLBwfHW/but67fqzxgCfqqVBwBgIM1cvK4Ccm+arMyNgm5sx4ABACyFA6kq2Lo0q0aPpGpBwtFWGwAAAzmZugu2cznO1tf7UzWvbc+kGQCAsTmVxrUNCQAAhSjW4hxXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgQfwPwbBN7rEScC4AAAAASUVORK5CYII=>
+
+[image9]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABMAAAAfCAYAAAAFkva3AAABU0lEQVR4Xu2UsStGURjGX0kZ+BaUhT9A1i82i2xikckfYDOoz0wySxnIaDMqSSmLLAYpZbDJZjAoRfE89z3Hfe/r3uNuUvdXv77uec5573vud+4VafgXDMIduB9+54pxPWbhFfyAj/ABvsNPuA378qnVrMBXuCvVC5iz6IAPLD2indBul1k2Je+wy2UZHdEip7DfZZ4WvBAtuOyyjNj6pA9K4A6OROcfukzWQvDigwp64bHomnMbDMPbEJzYIIHdZqFYbPcZtm2QYAa+ia47sMF9GLyBQzZIsCW6hi7ZgB1xkB3ywdbhUnTNExyzAR86A/4JdeC5il1Nuey7s7rFxiUv9mMnsWWel9LTbJgXPY90wWUZ66LFeDx4TFLcic5dlcSNeRdO4uQyJkS/Gnwk7C4J7xJfp+lwHRkV/fTwvR0x47/CL8UGPIPXcA8uFmY0NPwhX+8aUznMbmsbAAAAAElFTkSuQmCC>
+
+[image10]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABMAAAAgCAYAAADwvkPPAAABKElEQVR4Xu2TsUoDQRCG/xSpJIVFGstYJNhZCBZiHiCNtZAHEIJpU6fQBwgphat9ATvBzpQ+gBaCaYKFQrqAmZ+51bm5veOwU+6Dr9j9l9md2z2g5n/TE59/YZQ+NPwUv1LX6Zx1Y3Jayhl00bt45DLLLSoUu4YuehLbLrNcQE9ZyL74Ci02dFkT2eIs9mLGOdgid4u1yOzNjCfiwoxzhBa5aNdlc/HejAfi2IxzhBa5aC+1K46gJ+bpKuOv3boUD36WltNC8ds5FWd+sgzeZFExXoZv8Qr6GaJw5/DxPcfQpxHoiJdmnIEt8qZY7MZlMabQglHC+1qJhy7zJOKHn7TYFv37srBVbnrnA8sDtFgiNrLRNyfiI7TYucuwg/xbqiJ/o5qav80WNm5f2trN0XIAAAAASUVORK5CYII=>
+
+[image11]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFEAAAAdCAYAAADSFYAhAAADZElEQVR4Xu2YS6hPURTGP0kR8ryRTJC8cw1kIiMxkJSIFCMGZooiyeBKUjKg5BFJyUQmpESGHkURE4V0k0SUUIpifa2z2Jb9P2ef8z/Xnexffd179tr/ffb5ztqvA2QymUwmk8kYo0XLRJN8oCZDRBNFC0TjXCzGUOg9Z0H7kMoU0TRfOFisE30V7S2up4t+ih79rpHGMNFJ0QvRCqg5/PujKPeMFV0XPRAthP5+i+i7aFdQzzCz94teQ/t44a8ag8QS0Vto50NuQjtZJzN2Qw2b6crZPss9Z6D3mODK+UIpzwdofbb1pfh/QEw8KrrqC0v4BO2Mp0f0WHQHmjEpsJ3PvhCajd9EfUEZs471+4MyYzs0tskHAvZgAEzkcODQYJpvdLEy2JGYiczA29C3v9jFYnDuYzvvfQD6e7bD9iyzZ0DrP7NKAWugsfPQ+TVGayaOED2HpvdS6JxRB07MnUwk7CBjx30ggj04++PhfVjObGRWEjOBxnrM9DeiuS5mtGIi5593oiuieS6WyiKkmXjZByLsRLWJjG8uys4W12UmcmrgbiFGYxPnQFeuj6IxLtYELiopJsYe1LMPaSby4TlELxbXsbbNRMaZ4TFqm8ib3oAO263QYdwGNgTbMNHqppho822ntls3cTV0H/VEtNbFuoXzU1smct5MNXG46FpxHWu7NRO5d7pfqNfF2oKdTTGRe8Yq7KGqTOTcScpekJnIkbfKxYwkEwlXW2YgKy8vrttkKtJMrOwo9NSTYqJlls2hZSaWba+STQzhCsyVmCvyDhdrCufaTibavFWWDSH2Qsr2idwTTg7KWL9sn8gRMNLFjEYmGiegR6Ij+Pe41ASaFDPRTiwvoWfpEG6s/YcFO4GUnVguQesRnoJYv98qBdiJpc8HAroy0Rgl2gbd8vCk0mlnXwUP+jTSD5uD0E7Od+XMNMtevxHmDoLldiox7hXlfldhU5UZa7wqysueyUzkVqlruGKzM+wo5826MCM4bPjFxj4csPPMdsrDU4SZ6DPUPmacwh/D+Jd1+WXHsx56Dx4cbL4fD61/1yoFHIZ+tLgF/R3rMQHOFeWtfBbjQ7Fxruh1mS06AH1YnlCY6U1ZKToteio6huoFcQM0ox6KDqE8A/8LPMn4oZnJZDKZTKYbfgEugA4oc1c4pAAAAABJRU5ErkJggg==>
+
+[image12]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAmwAAAArCAYAAADFV9TYAAAE6ElEQVR4Xu3dT6htUxwH8CUpQqFEkh4myJ8MpCgjmSgMKBG9gQllRPmTgUzUSwxkJJHIADMhZCSlDMiE/E35k7/5V0Sxfu/s5a2z3j7n7HPf3ue9+97nU7/eXmvfd/c++9za37vWOvumBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGxDx+T6O9e/uf7JdVbX90L9RRM5v+1gqSNy/dh2bkgc+9euirtyHVa1AYAJfJhmQe3wqu+Nru+Kqm8KEQDiOAeKF3M9kuv5XN+lzQeReA/+yPVpml2XR+d37/ZtrpPazjT7+lvbzpFFULwpzY51YdX/QbU9tvp6xC8VAHBIiTASo2kXtzs6mwhSEQCmPs7TbccCT6T5c4ntP6v2vrio7VggjnlL067DUATcx6r2psX5HNl2Zq/keqDtHEEE1vp6vJ2mDYcAcMCJG9+ysPRx2zGyHblOS8vPYQxDA9s1ae/A9lPV3hfrBLb2HOp2jKCdWrU3bdF7FaF/rHBbezPNH/Pqpg0AB7UYXYsb3w3tjkqM5kwlQsfjuU5J8zfgc3M9mWbTYMflei3X/blez3VCrt9zPZTWu2kPDWy1OHaMPtbX4Odcv+S6uWvH1OTQKcihga0Vr/Prqt23du2rXPekaUa4ihIcS50zv3u3dd6TrXouzV+PENOku9JsXd2XzT4A2NZibVrcYPumt4Zob+B99er/X723CD+hDWwRPkL0xTq6ItoR2ur2UOsGtnL+9fq1mC49Ns1CWjmPe1P/GrM+WwlsJVTvqPr6XneMUh6f66N2x8juy3VH21npO7cx9V2PeC8i5IdL0vTnAAAbFSFmf93c4sZ7erfdBrbyqdT23Fa1l1k3sBVxjOu77TJyE33nddth6IcythLYIoxc2vS1r7t831jXFlO6U3on9Y+sFX2jf2OK6xGBuYjXXl+P8ksIABw0YmRo2Q12yqmlv9JsOjTq2TS7ycb2ld3+y3K91G2HuBHXjxcpn1IcaquB7ZM0f5wYxaoDw8nV9irrBraYjo0p4Fbf645R0r7+sa06xm9tx4ji0SHt9Yg1c/XP8Ge53q/aALDtxUjJohtwLCC/re1sxP9dVcumRIt2lCREOKtHrqIdIa6I0BSjPfGcuDOr/kWGBrZy3kUb2CIo1lOgsZ5qqHUC27Vp9tqK76vt9lqFWLtW+ndW/WOK6eC+Y9dW7d+quB7PVO1yPeJ4dZCPdqwp3Fn1AcC2F4u121G2C9L8GqGpRThsb/RD2iemPevdVhka2OL73V614zj1MSJEPthtX5cWPw6lz9DA9l7aExxLxScli751aiWoPJXrqPldo4nv374PtalG+XakxdcjHvERjxMJMXUc+yJYrhOkAWBbeDfNbnTfdP9ePr97UhGk4rjloah35zq62y7adiihZuinWIcGtlhbFw/L/SLXD7nemts7EyE3jn1Vu2OFoYGtDSdRsdi/6Husx51p9nWx6H4qsX6s/XRmLUZAp5gSLY/1WHQ9Pu/6bkx7fi42/bBjAGAED7cd+8HZbcc+2OSDYyMMxqjiqkAYjzs5o+0EADhUxTR235+mmkIEtVjMH8/FW2aTIRIAYFt4ue2YSEw7x18XWCamtQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAPMfrBkcfz2StXUAAAAASUVORK5CYII=>
+
+[image13]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAAZCAYAAADXPsWXAAABIklEQVR4Xu2Sv0rCYRSGT0jQkCU4GCEtLdEFJDiINETg0FLmVbgq0d4c3YCLm3cgCC5ehTQ01JKIRFOBvq/nfHI6XkCDPvD84Pd+5/vH+US2bNloTuANzLvsyLJ6yMm55RcpuINf8BdOLDuz/w/4Cb9hE+7ABvyBb3Bu9fIKW7Br4b3oZJ6OZCyfwQc4hfs2NuQnB58s6IsWP4vu6OEJOcZTe9r8lOCVBel4hVThYE53Q94J/6vCyIFozk0ivOKKPdHCdx8a7ATHeN3In015JQYvPjSYsVO1kJclLPJowa0PQRYORK9yGsbYEC6+pCjaZhZzkoeLcvHUwcQxHMNeCiqijy0WEl6Fi6QOJvg0RqJvawnbVpX1t0EO4XUMHZcx+D8W6Mg+35HqG1IAAAAASUVORK5CYII=>
+
+[image14]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAAfCAYAAAA89UfsAAAA4ElEQVR4XmNgGAWjgKqAEYjDgNgBTRwEVKEYBQgA8Wogfg3E/4FYAUnOGIhfAPF1IJZDEmd4DMQ6QKwMxI+AeBGSnB4Q32WAGOYPE+QE4qkMEOdFAfEfIG6HSUKBPRC/A2JzmIAhELtB2csZICZawSShgAOI7wGxDJo4GIA0gDA64GPAtB0MQKaBNLxFlwACXQaEa1CANwNE02Q0cZCft6OJwUExA0RTJpo4KBDuoInBgR0DRFMNkhgoREHxo4gkhgJAzgBpgpkK4lcCcQhcBR4gwgBJTlpAzIwmNwqGEAAAFhgij942SoEAAAAASUVORK5CYII=>
+
+[image15]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAYCAYAAADOMhxqAAAAx0lEQVR4XmNgGAU4AT8QFwBxN7oENmAMxJ+B2AWIf6PJYQBWIJ4LxBeBWA+I/6NKY4JYBoiiGijfA0kOK5jMANHgjy6BC9xjgGgQRZfABd4xQDTwoUsgAzEgng3FIMUgDOPjdRoHA0QxyBaigCkDRMNudAlcIIQBogEUUgQBKMLWMEBi2A5NDisABSModkHBKoMmhxWQ5BwQADkHpMEcXQIXADkHpEECXQIXgEUY0QCk+C26IDLYxABRtA+ItYD4DxBHoaiAAgAEEynimMQnAQAAAABJRU5ErkJggg==>
+
+[image16]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAZCAYAAAAIcL+IAAAAv0lEQVR4XmNgGAXDFGgBcRgQS6BLwAAzEEcD8X8gfg7Ev4G4DojXIysCgdUMEEX6UH4SEH+GioEBKxDPBuIfQBwBE4QCEB+uMACIvwLxMSAWgAlCQTsDkkKQSSCOKVwaApSB+BEQn4QJgBSBsCBMAAq8gfgPEM8FcXgZEArRwT4GiDgouBg4oBxsCkHWotgE8giyQkYgzoOKoRgAChqQgCqUPx2I3wPxA6g4C1QcDsyBOIgBYiIMgJzmhMSnEgAAW+EqTkAEqUEAAAAASUVORK5CYII=>
+
+[image17]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFsAAAAfCAYAAACI/7HjAAADa0lEQVR4Xu2YS6hOURTHl6TIm0QedSMlMTBwhaKEAQMGKMJMMqZIRmRiamCgOzExYCApg1vKRJmIFHkOyCOikFIU6/fts+63Lfs8vvvd3K/b/tW/e7+1zvN/1tl77SOSyWQymUwmkxlZJqr6VAtVE/5OdcxU1QbVXJ+ImKKa5YMF46T7a+hJ+lVvVBdUswvxPzFynbBL9V11svi9WPVbdX9oizY7JORS4hgYPuZ4JOEG45ujqog9jGJ1rFG9Vx108UEJx6LaY8rM5iFvjrYbM1jlXfUJ5YaEHNs04YuE7T1zVA9Ud1QzoriZzUOYrxof5cYkByTc8IBPKJck5Hb6RAlWmR7MvKX6pFodxc3sYcMkw+u0R7XJ5XoNM4EbPuFyQIwcFc59VUFllpkN9uDOR7GuzF6k+qn6pXon7YMz6/Yi81RPpN7su6qZLudZJc3MjocrM5vhY6vqmoSJudIvJhMMZgb1EEfGS9WR6HcZV1QvupCfjFLQ4nE9dWY/l1C5VfA2NzGbN8kws8+oJhUxjMcvivafboTAcQk7WbsT80xCjkkC3qpWttOlHFZd7EJNelTGT8bRkTA77ixSVJntTb1ZxDe6eKv8qWhaJF5Lj42JNPg8vcvSzIj/wXIJD38kzMaHTs2eLmE/zykJ216XdsW3+FEk1sXBCDvJaUnsPMpgIEbWmc24niqkGN6SJmYP+kSC+C1hkTSEBW2Y8AxIyD9VfXS50Waa6rbUm0011s0BjP9NzOavsU21N/ptMP5/FnddXEDVCcAumCcaN/R13JP2sYcjltxNsOujKDxm0FGfSMC4a+f2WIvJxLc9itn2ce8NcWXzf4uqExh2M6nKqYJWil59uPKTThkMf1xf1QrSD5H03KkPTJiZ8sJWkHQ+thqdLG3v/LHo1oi/Ui2JE4+LhJ/0aGH2q15LmEDt9dki4ctaL8H1Mfd4Uu1sbJJvYY9J2MdX6lkJ269wcb6B0Dl5rEPqc/HWAP5VwgFpxqmoBRImng8Shg5eIRYGvNocKDUDjybcsK/g9RKMOxfFgKo2s/e5HPfKcMkXvqVFDD94YP6hwW7VNwmLQWDbtRKOzYMoBYMZX1iip1Zb/RKNPz0KlYlZ6JDLdcIyCQsVFlcMT5UrQgnn4px8qGK/pkNgJpPJZDKZTCaT6YI/iewedzDhS6MAAAAASUVORK5CYII=>
+
+[image18]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGoAAAAfCAYAAAAPzljlAAAEf0lEQVR4Xu2ZTchWVRCARyQwzIp+SCRC+jGtoFVqEYEJbgSVyMQWqatoI0JBLaJFIEEbcSEtopBC3IircFMIQqSCQRFEUYlEhkgKKkKgkOdh7nzvvPPen/Pd935oeB4YvveeOXfuuTPnZ+Z+IoVCoVAoFAqF25N7k/xRyfUk/1Xyj2tHfk2yOsl8ve2WhLE9lOTJJIuCbrZg6yVRWzksSLImycNR4bgjyeLY6LgzNtTBgyxI/I48KiP90nHVTYfJdiTJqSTPijrkjSTXkrzj+uWALd4RW/NEbV0QtcV1ZKXoBP+kur6/uj4702PEc6K2zI9euIdndUKk7aYmfhLV75P6Qd8sPhUdF07yXK0kFxyFrRMybmuzqJ1Nrg2WJvk5yW4Z94eNJ66upkBdTrJ91K2dt0Rv+i0qHMdE+/yeZEnQDQXL/2SS56OiAZzLmP6MChm90+tR0cBB0f6PRYWoLWa9t3VatH9cCexIX4nq2YkMCxR6/Bfv64QbDok+lL9N4Az6cF617bV9+TjJxSR7k9wVdE3gVBtTZKOobr/k7QD2fnXv5m0ZtiLq+EI0sH4VWqB6w6F5pRJ+12EzFyGpGAKchy1e6C/JD47nPdExHY0KGTnm7yRPBV0d9n51iQi20GEL6NMWKBsXK8uYOlBvS/dKwaH0wak5s7MLsioObGy+Ij22gYrPpDtQbRPQkxMobEHXmW6BYhs3bDz4j9/sXp/L5NnaCOcSRtmHPTjzcdHDDv0GmS5I9yR5VzSDOhx0fWAsB6Q7UOjZutrAVk6gLDAkCjmB4jw3bDyMGV8AzyVRycr6/pXRQ+vklyQ7Z3r3g8OTgDOooRIRHEqAhgiU38pyAhWvI22BigHZJ9qXkqIVe+CbSV4L8rLr15cvRVfRBzKLZZ6BZVdDBMrXkTmB4sybbaDIaNe6a+NV0b4/iBbstVjW1PTAaSCLY0lvk8lZNBRkV12BYgzrg66OnEBhC9gV2vxmgarLRiN+Qr0fdDOsE+3A9jcXrBBdTeelX1bXBS/WFSiE313kBApbcHd13RUoPy4Smh3u2uC8Oy3an4k3gd/j2+qnoWDro07aL+OF4DSYA+tmrtU+XydZGHR12Kyuy3y9LaMtULbSyagN6x+3Yb+iCPAE7LPUBdHgXMKqomZiC+G73DRZJNi3ubYvEx+Gdp75QGiD70T7N32ZiLYuVW1xW7ezE/0Lrt0C9YxrA3Y1drTGMsKyjbb6aS55Mcm3olnl1qCbDfYNMjrsTNUeJwOThPYfkzzo2tmCsEVt5m09IWqLLybeFl8droomAx6yN55BADwkC35FGvif8ayKCj4aIpwddOBh34h+Ac6p4IeEF6emYiy7pN85tln0HajR7N8w94m+23Hr5LByhBXEivRgi7Fgy8A39I9lBcHEj2dlfOWck/q6iECge9q1LRO1Tenyv4EgESwGvSboctgiWkx+n+QjmVxJuTAObDHTsbVc2m09IvrvFP5vx4rpKkEoe8gJsL1Hbu3/8bXCzOuzsgqFQqFQKBQKhUJhaG4AsjhenaJ2d/cAAAAASUVORK5CYII=>
+
+[image19]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC0AAAAZCAYAAACl8achAAAAeklEQVR4Xu3TMQ5AQBSE4afToHcBvXOpXUbnBA4kcRRmk10b223I88R8yTRryd8QISJ6WoMV6aE1LrDDBmz3qy43jGmxVWLsJ6JTjNbCaC2M1vKr6E3iu7kr5abwodzoVzFaS4iu0weWuJ9gxCZskRi9YbM/78/bRHYdBLw1ImvoYRsAAAAASUVORK5CYII=>
+
+[image20]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAG0AAAAZCAYAAAA7S6CBAAABiklEQVR4Xu2YvysHcRjHH0kpDEgMJjJQRovBqGSRwaD8ARaz/AP+AINBicmiLMpARmXzoywiISlRWCjF++nuvp/P5zlXnLqP4f2qV9c99/Qd7une3+dOhBBCCCGEkL/QDl/gp+d80OE4gVfwwtjm9ZAKaYTv8CN1OrwccAvvYZ29QKqlG67DU0metoPwcsAdXLJFUj2LkgxuUFxMNgQdjmvYa4ukWjQat9OjDiobmg7Q0gR30yOJyDh89s53JBnaJezx6soEHDU1EgGNxnPvXJcQXUZ0cHNeXclilERmH256553wSPILSYskvRqjJDIajSOmprFoFxKNRj9Gf0ozXIArJZ0Uvl7kOIYdpqY3KRvacFrTNd+PURKJAThriykbEi4kD1LcSypkRvLRmDEG38QtJK9S3EsqohUeSvFLtKLDymJyTcr9t/TDG3G/81u3hMtPjSH4aIuGLnE3r2w01kvyhE6VtE9IjTP4ZIvfoB+HdWj6ZJJIrIp7D1P34HLQEZItJIQQQsh/4Qumk2twdieLgAAAAABJRU5ErkJggg==>

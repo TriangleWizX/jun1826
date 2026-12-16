@@ -1,0 +1,31 @@
+{
+  "uuid": "c3eb3a58-b55f-4aa4-9601-62f9dc52aa35",
+  "id": "c3eb3a58-b55f-4aa4-9601-62f9dc52aa35",
+  "type": "prompt",
+  "title": "Nova Mode Switchboard",
+  "version": "v0.3.0",
+  "url": "https://indranet.collaborative-dynamics.com/profile/c3eb3a58-b55f-4aa4-9601-62f9dc52aa35?resourceTypeUUID=a8f26048-e0b4-467f-9713-0451a7d26af2&organization=7e92f936-9b8e-45c8-8b5d-eef5bc5457cd",
+  "text": "# Install Nova Mode Switchboard v0.3.0\n\nInstall the attached **Nova Mode Switchboard v0.3.0** for your current AI harness (Claude Code, Codex, Antigravity, Cursor, H2, Hermes, or web chat). Preserve `nova-mode-switchboard/SKILL.md` and `nova-mode-switchboard/modes/*.md`.\n\nScan the skills and Augments actually installed in this environment, then wire the 9 ultra-lightweight skill-tray shortcuts (`/exec`, `/growth`, `/sales`, `/forge`, `/lab`, `/scholar`, `/studio`, `/life`, `/workshop`) verbatim using the cleanest native surface:\n\n1. **Native slash-command or skill host**: Install `modes/*.md` directly into the host's command or skill folder (backing up any prior custom files first). Keep the tray files lightweight and verbatim so Nova and MIND continue to govern normally.\n2. **Standing-instruction host (no command folder)**: Save `modes/*.md` locally and add a 3-line pointer to `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` so `/exec` through `/workshop` load on demand.\n3. **Web chat / zero-filesystem host**: Activate the 9 skill trays directly in-session.\n\nFinish with a compact **Installed vs. Optional Upgrades** summary across the tiers, linking missing public Augments to [stunspot's Indranet catalog](https://indranet.collaborative-dynamics.com/profile/e49816e2-05d2-49c1-a102-ee1dc6d826b8?resourceTypeUUID=a8f26048-e0b4-467f-9713-0451a7d26af2&organization=7e92f936-9b8e-45c8-8b5d-eef5bc5457cd).\n\nFor support, ask stunspot in the Collaborative Dynamics Discord or email [email removed].\n",
+  "tags": [],
+  "source": "new-profiles/prompt/Additional_files_1_c3eb3a58/additional-files/Nova_Mode_Switchboard_T-FREE_v0.3.0.txt",
+  "additional_files": [
+    {
+      "name": "Nova Mode Switchboard v0.3.0.zip",
+      "file": "Nova Mode Switchboard v0.3.0.zip",
+      "status": "saved",
+      "bytes": 12516,
+      "sha256": "ac6400f70ce501d434581fdc8792797a2c00edcae86a1e6bbd5bfde7be277e49"
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Nova Mode Switchboard v0.3.0.zip"
+    }
+  ],
+  "prompt_download": {
+    "path": "prompt-original.txt",
+    "bytes": 1522,
+    "sha256": "71995f2be0223f743f0d2d2f740f327c59da098976db014be51f0ad229924e9a",
+    "suggested_filename": "Nova_Mode_Switchboard_T-FREE_v0.3.0.txt"
+  }
+}

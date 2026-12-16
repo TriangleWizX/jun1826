@@ -5,7 +5,12 @@
   "main": "exporter.js",
   "scripts": {
     "start": "node exporter.js",
-    "view": "node view.js"
+    "view": "node view.js",
+    "sync:profiles": "node export-new-profiles.js",
+    "sync:attachments": "node fetch-missing-attachments.js",
+    "sync:thumbs": "node harvest-thumbnails.js",
+    "audit": "python3 mcp/lib/auto_persona.py --audit",
+    "test": "python3 -m unittest discover -s mcp/tests -p 'test_*.py'"
   },
   "dependencies": {
     "playwright": "^1.40.0"

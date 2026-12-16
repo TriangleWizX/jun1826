@@ -39,24 +39,24 @@
   ],
   "uuid": "9991c520-8f9a-48dd-9cea-63bf231a9edc",
   "id": "9991c520-8f9a-48dd-9cea-63bf231a9edc",
-  "text": "No items found",
+  "text": "# Gridmason\r\n\r\nInstall and onboard the attached **Gridmason v0.1.0** Augment on the current AI harness.\r\n\r\nThe attached ZIP is the supplied customer package. Inspect the archive and any included README, START-HERE, installation documentation, host matrix, and package reference before changing files. The user authorizes installation of this Augment on the current harness only. Choose the package's documented Codex/plugin, Claude skill, supported one-root skill ZIP, or chat fallback for this host. Preserve the required archive and folder topology; do not install maintainer-source, verification evidence, or release cargo as runtime content unless the package explicitly requires it. Before writing, detect any existing installation, its location and version, and the applicable install root. Never overwrite, merge, delete, or replace an existing installation unless the package supplies a documented update path and a recoverable backup or rollback is established; otherwise stop and report the collision.\r\n\r\nIf this host supports durable installation, perform the documented installation and any required reload that is safe and within the granted authority. If it cannot install attached Augments, say so plainly and use the packaged fallback or give the exact manual installation path. Do not improvise a different package layout.\r\n\r\nAfterward, report these states separately: pre-existing installation and collision result; package integrity when a verifier or checksum is supplied; installed location; backup, rollback, uninstall, or recovery path; host discovery; one explicit invocation; tool health relevant to first use; and anything not tested. A visible folder is not proof that the Augment is active.\r\n\r\nThen onboard me:\r\n\r\n1. Explain in no more than three sentences what Gridmason helps me accomplish.\r\n2. State its governing boundary: Gridmason cannot see a world it has not been shown, silently mutate a game, or guarantee version-specific behavior without the exact edition, version, and environment.\r\n3. Ask me for Minecraft edition; exact game version; vanilla, server, Realm, modded, or Add-On environment; your goal; your authority; and the smallest useful screenshots, logs, dimensions, configs, or examples.\r\n4. Offer this first request: \"Help me design or repair this Minecraft project. Establish the exact edition and version, use only the evidence I provide, and produce the smallest reproducible build or diagnosis artifact that advances the work.\"\r\n5. Begin the first task when I provide the material. Preserve supplied facts, mark unknowns, and ask only for information that could change the next consequential move.\r\n",
   "prompt_download": {
-    "path": "prompt-original.txt",
-    "suggested_filename": "prompt-original.txt",
-    "sha256": "949da6a3278e2d66078bda0e06f569110d872e46548e354c508af456e3c18715",
-    "bytes": 14,
-    "status": "extracted_from_dom"
+    "path": "prompt-recovered.txt",
+    "suggested_filename": "Gridmason_T-MEMBER_v0.1.0.txt",
+    "sha256": "5468006dda3f7a3516c31a423e5e50f3468e2b70b74606ea04b2bf960b44499f",
+    "bytes": 2652,
+    "status": "recovered_from_additional_files"
   },
   "url": "https://indranet.collaborative-dynamics.com/prompt/9991c520-8f9a-48dd-9cea-63bf231a9edc?userOrganizationUUID=7e92f936-9b8e-45c8-8b5d-eef5bc5457cd",
   "scraped_at": "2026-09-15T17:53:11.299Z",
   "additional_files": [
     {
       "name": "Gridmason T-Member v0.1.0.zip",
-      "href": null,
-      "file": "Gridmason_T-MEMBER_v0.1.0.txt",
-      "bytes": 2652,
-      "sha256": "5468006dda3f7a3516c31a423e5e50f3468e2b70b74606ea04b2bf960b44499f",
-      "status": "saved"
+      "file": "Gridmason T-Member v0.1.0.zip",
+      "sha256": "ffa3da876fc50626883eef4be4746584482839657417070d0b3326093efbab09",
+      "bytes": 9605027,
+      "status": "saved",
+      "href": null
     }
   ],
   "missing_fields": [],

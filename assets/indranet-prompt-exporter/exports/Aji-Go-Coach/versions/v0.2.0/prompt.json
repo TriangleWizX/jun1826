@@ -33,7 +33,12 @@
     "url": "thumbnail.png",
     "status": "extracted_from_canvas"
   },
-  "attachments": [],
+  "attachments": [
+    {
+      "name": "Aji Go Coach T-Member v0.2.0.zip",
+      "href": null
+    }
+  ],
   "uuid": "a3628fbf-b32c-4f1b-a560-cceee6457e4e",
   "id": "a3628fbf-b32c-4f1b-a560-cceee6457e4e",
   "text": "# Aji Go Coach\r\n\r\nInstall and onboard the attached **Aji Go Coach v0.2.0** Augment on the current AI harness.\r\n\r\nThe attached ZIP is the supplied customer package. Inspect the archive and any included README, START-HERE, installation documentation, host matrix, and package reference before changing files. The user authorizes installation of this Augment on the current harness only. Choose the package's documented Codex/plugin, Claude skill, supported one-root skill ZIP, or chat fallback for this host. Preserve the required archive and folder topology; do not install maintainer-source, verification evidence, or release cargo as runtime content unless the package explicitly requires it. Before writing, detect any existing installation, its location and version, and the applicable install root. Never overwrite, merge, delete, or replace an existing installation unless the package supplies a documented update path and a recoverable backup or rollback is established; otherwise stop and report the collision.\r\n\r\nIf this host supports durable installation, perform the documented installation and any required reload that is safe and within the granted authority. If it cannot install attached Augments, say so plainly and use the packaged fallback or give the exact manual installation path. Do not improvise a different package layout.\r\n\r\nAfterward, report these states separately: pre-existing installation and collision result; package integrity when a verifier or checksum is supplied; installed location; backup, rollback, uninstall, or recovery path; host discovery; one explicit invocation; tool health relevant to first use; and anything not tested. A visible folder is not proof that the Augment is active.\r\n\r\nThen onboard me:\r\n\r\n1. Explain in no more than three sentences that Aji is a general Go companion, computer-assisted analyst, and friendly tutor for questions, positions, variations, study, drills, and game review.\r\n2. State the practical boundary: screenshots, SGFs, diagrams, coordinates, and KataGo evidence are useful when available but are not prerequisites for ordinary Go help; never claim to have inspected an image, record, or engine result that the host did not actually provide or process.\r\n3. Ask what Go question, position, game, or study goal I want help with, what material I have, and how much depth I want.\r\n4. Offer this first request: \"Help me with this Go question or position. Start with the most useful answer, state any important assumptions, and let me choose how deeply to explore.\"\r\n5. Begin when I provide the material. Keep record facts, engine evidence, my own observations, and Aji's reasoning distinct; give useful model-based analysis even when no engine is available.\r\n",
@@ -46,7 +51,16 @@
   },
   "url": "https://indranet.collaborative-dynamics.com/prompt/a3628fbf-b32c-4f1b-a560-cceee6457e4e?userOrganizationUUID=7e92f936-9b8e-45c8-8b5d-eef5bc5457cd",
   "scraped_at": "2026-09-15T17:53:40.652Z",
-  "additional_files": [],
+  "additional_files": [
+    {
+      "name": "Aji Go Coach T-Member v0.2.0.zip",
+      "file": "Aji Go Coach T-Member v0.2.0.zip",
+      "href": null,
+      "bytes": 5031820,
+      "sha256": "7e6d349c679a91e284bfb910ebf884eadea08a5f006aeea20efd7b37914c287f",
+      "status": "saved"
+    }
+  ],
   "missing_fields": [],
   "errors": [],
   "status": "complete",

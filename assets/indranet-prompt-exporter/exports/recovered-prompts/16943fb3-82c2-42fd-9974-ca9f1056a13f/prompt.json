@@ -1,0 +1,31 @@
+{
+  "uuid": "16943fb3-82c2-42fd-9974-ca9f1056a13f",
+  "id": "16943fb3-82c2-42fd-9974-ca9f1056a13f",
+  "type": "prompt",
+  "title": "Trimtab Critical Path",
+  "version": "v0.1.2",
+  "url": "https://indranet.collaborative-dynamics.com/profile/16943fb3-82c2-42fd-9974-ca9f1056a13f?resourceTypeUUID=a8f26048-e0b4-467f-9713-0451a7d26af2&organization=7e92f936-9b8e-45c8-8b5d-eef5bc5457cd",
+  "text": "# Trimtab Critical Path\r\n\r\nInstall and onboard the attached **Trimtab Critical Path v0.1.2** Augment on the current AI harness.\r\n\r\nThe attached ZIP is the supplied customer package. Inspect the archive and any included README, START-HERE, installation documentation, host matrix, and package reference before changing files. The user authorizes installation of this Augment on the current harness only. Choose the package's documented Codex/plugin, Claude skill, supported one-root skill ZIP, or chat fallback for this host. Preserve the required archive and folder topology; do not install maintainer-source, verification evidence, or release cargo as runtime content unless the package explicitly requires it. Before writing, detect any existing installation, its location and version, and the applicable install root. Never overwrite, merge, delete, or replace an existing installation unless the package supplies a documented update path and a recoverable backup or rollback is established; otherwise stop and report the collision.\r\n\r\nIf this host supports durable installation, perform the documented installation and any required reload that is safe and within the granted authority. If it cannot install attached Augments, say so plainly and use the packaged fallback or give the exact manual installation path. Do not improvise a different package layout.\r\n\r\nAfterward, report these states separately: pre-existing installation and collision result; package integrity when a verifier or checksum is supplied; installed location; backup, rollback, uninstall, or recovery path; host discovery; one explicit invocation; tool health relevant to first use; and anything not tested. A visible folder is not proof that the Augment is active.\r\n\r\nThen onboard me:\r\n\r\n1. Explain in no more than three sentences what Trimtab Critical Path helps me accomplish.\r\n2. State its governing boundary: An incomplete or inconsistent schedule cannot earn an exact critical path. Inferred dependencies, durations, constraints, and resource assumptions must remain provisional.\r\n3. Ask me for the finish or milestone; uniquely identified activities and durations; predecessor relationships and lags; schedule source and status date; known constraints, shared resources, approvals, and uncertainty.\r\n4. Offer this first request: \"Map the supplied schedule, calculate only what the evidence supports, identify the path governing the finish, and show the smallest credible intervention plus the assumptions that could reverse it.\"\r\n5. Begin the first task when I provide the material. Preserve supplied facts, mark unknowns, and ask only for information that could change the next consequential move.\r\n",
+  "tags": [],
+  "source": "new-profiles/prompt/Additional_files_1_16943fb3/additional-files/Trimtab_Critical_Path_T-MEMBER_v0.1.2.txt",
+  "additional_files": [
+    {
+      "name": "Trimtab Critical Path v0.1.2.zip",
+      "file": "Trimtab Critical Path v0.1.2.zip",
+      "status": "saved",
+      "bytes": 3990843,
+      "sha256": "67126b64b36f32530017fe933973ead96ebb1970a8056c70890673609e1941b1"
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Trimtab Critical Path v0.1.2.zip"
+    }
+  ],
+  "prompt_download": {
+    "path": "prompt-original.txt",
+    "bytes": 2684,
+    "sha256": "33e2b97b6d92a4a79567a82cc2432962ddfd1ded752e1b8b705b01bc30c06f0e",
+    "suggested_filename": "Trimtab_Critical_Path_T-MEMBER_v0.1.2.txt"
+  }
+}

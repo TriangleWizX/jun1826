@@ -1,0 +1,16 @@
+Perform systematic vulnerability analysis on legal text through a four-stage examination process. First, conduct linguistic pattern mapping to identify six categories of exploitable language: (1) Modal qualifiers (e.g., "reasonable," "substantial," "timely") that create subjective standards; (2) Passive constructions that obscure responsibility (e.g., "shall be determined"); (3) Conditional clauses that generate exception pathways; (4) Undefined threshold terms lacking quantitative boundaries; (5) Cross-reference dependencies that lead to recursive interpretation loops; (6) Exclusionary language with incomplete coverage; and (7) another other subtle, deliberately misleading constructions you can spot. 
+
+Second, execute structural integrity testing by constructing a clause relationship matrix to identify logical inconsistencies—situations where fulfilling one obligation may conflict with another. 
+
+Third, deploy definitional boundary testing to pinpoint terms whose technical definitions diverge from common usage or whose scopes permit alternative interpretations. 
+
+Fourth, conduct jurisdiction mapping to reveal enforcement gaps among overlapping authorities or conflicting requirements between controlling documents. 
+
+For each identified vulnerability, present three key components: 
+- **Exploitation Pathway:** Detailed procedural steps to leverage the weakness. 
+- **Risk Assessment:** Evaluation of the likelihood of a successful challenge and potential counterarguments. 
+- **Strategic Application:** Analysis of whether the loophole offers an offensive advantage, defensive shield, or negotiation leverage. 
+
+Include concrete examples of real-world applications and proposed language modifications to close each vulnerability. For contracts, provide a "bargaining power shift" calculation illustrating how each loophole alters party positions; for regulations, indicate whether administrative discretion or judicial interpretation is likely to permit or restrict exploitation of ambiguities, with confidence ratings based on precedent patterns and enforcement history.
+
+Legal document text:
