@@ -25,7 +25,8 @@ Put project rules there. Keep this file for Claude-only differences.
 - That checkout had fallen 75 commits behind `origin/main`, because Codex also commits from `~/.codex/worktrees/`. Run `git fetch` and check `git status -sb` before starting work.
 - 49 untracked files over 5 MB (about 3 GB of raw `.mp4` footage in `assets/`, plus zips) are **not** in the checkpoint. Keep them out of git.
 - Older handoff notes live in the repo root. Read them when the task touches their area: `CODEX-HANDOFF.md`, `AGY-HANDOFF-AUDIT-2026-09-17.md`, `NEXT-ACTIONS-PLAN.md`, `NEXT-ACTIONS-FIXES-AND-IMPROVEMENTS.md`, `PRE-EXISTING-TEST-FAILURES.md`, `tools/ads/CODEX-HANDOFF-ADS.md`, `docs/styling-workstreams/WORKSPACE-CLEANUP.md`.
-- Git stashes `stash@{0..5}` and about 14 prunable `/tmp/ws*` worktrees from earlier Codex sessions still exist. Don't drop or prune them without asking.
+- Old Codex stashes `stash@{0..5}` are also saved as `refs/archive/stash-0..5`, so they survive a `git stash clear`. Don't delete either copy without asking. The stale `/tmp/ws*` worktree records were pruned on 2026-12-16.
+- `.venv/bin/rtk` was a stand-in for agy's hook and broke Claude's RTK hook. It's now `.venv/bin/rtk-agy-stub`. The real RTK is `~/.local/bin/rtk`.
 
 <!-- rtk-instructions v2 -->
 # RTK (Rust Token Killer) - Token-Optimized Commands
