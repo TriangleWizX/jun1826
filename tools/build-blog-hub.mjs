@@ -595,7 +595,7 @@ permalink: "/blog/index.html"
         <a class="ss-featured-card" href="/schedule">
           <span class="ss-featured-tag">Schedule</span>
           <strong>Find the Class That Fits Your Week</strong>
-          <p>Youth classes meet at 5:00 PM. Adult classes meet at 6:00 PM. Saturday at 10:30 AM.</p>
+          <p>Youth classes meet at 5:00 PM. Adult classes meet at 6:00 PM. Saturday at 9:00 AM.</p>
           <span class="ss-featured-cta">View Times →</span>
         </a>
         <a class="ss-featured-card" href="/show-up-kit">
@@ -689,7 +689,7 @@ permalink: "/blog/index.html"
               </div>
               <div class="ss-schedule-mini-row">
                 <strong>Saturday No-Gi:</strong>
-                <span>10:30 AM (Adults)</span>
+                <span>9:00 AM (Adults)</span>
               </div>
             </div>
             <a class="ss-card-link" href="/schedule">View Full Schedule →</a>
@@ -723,7 +723,7 @@ permalink: "/blog/index.html"
       <p style="color: var(--ss-muted); max-width: 700px; margin-inline: auto; margin-bottom: 1.5rem; line-height: 1.6;">
         Youth/Teen classes run at 5:00 PM: No-Gi Monday and Wednesday, Gi Tuesday and Friday.<br>
         Adult classes run at 6:00 PM: Gi Monday, Tuesday, Wednesday, and Friday.<br>
-        Saturday Adult No-Gi meets at 10:30 AM.
+        Saturday Adult No-Gi meets at 9:00 AM.
       </p>
       <div class="d-flex flex-wrap justify-content-center gap-3">
         <a class="ss-btn ss-btn-primary" href="/free-bjj-intro-tannersville-ny">Reserve Your Free First Visit</a>

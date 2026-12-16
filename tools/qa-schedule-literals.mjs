@@ -25,7 +25,7 @@ const CHECKS = [
   { label: '5:30 PM', pattern: /5:30 PM/g },
   { label: 'Private Lessons', pattern: /Private Lessons/g },
   { label: 'Private Lessons', pattern: /Private Lessons/g },
-  { label: 'Saturday 10:30 AM', pattern: /Saturday[^.\n]{0,24}10:30 AM/g }
+  { label: 'Saturday 9:00 AM', pattern: /Saturday[^.\n]{0,24}9:00 AM/g }
 ];
 
 const walk = async (dir) => {
