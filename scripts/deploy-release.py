@@ -146,6 +146,7 @@ def changed_outputs(commit, only=(), *, names=None, base=None, missing=None):
     requested_outputs = set(only)
     requested = lambda rel: not requested_outputs or rel in requested_outputs
     preview_range = missing is not None
+    redirects = redirected_outputs() if preview_range else set()
     if names is None:
         names = git_output('diff-tree', '--root', '--no-commit-id', '--name-only', '-z', '-r', commit).decode().split('\0')[:-1]
     if 'package.json' in names and not package_affects_build(base or f'{commit}^', commit):
@@ -850,6 +851,9 @@ def changed_outputs(commit, only=(), *, names=None, base=None, missing=None):
                 if cand_par.is_file():
                     outputs.add((cand_par, 'local-bjj-tournaments-for-parents.html'))
                 continue
+            elif name.startswith(('src/_includes/', 'src/_data/')) and name.endswith('.njk'):
+                # Layouts and components are not pages; their dependants are mapped elsewhere.
+                continue
             elif name.startswith('src/') and name.endswith('.njk'):
                 relative = name[4:]
                 if relative.endswith('/index.njk'):
@@ -869,7 +873,7 @@ def changed_outputs(commit, only=(), *, names=None, base=None, missing=None):
         if rel in ROOT_FILES or rel.startswith(DEPLOYABLE_ROOTS):
             if candidate.is_file():
                 outputs.add((candidate, rel))
-            elif preview_range:
+            elif preview_range and rel not in redirects:
                 missing.add(rel)
     brand_release = any(
         name.startswith('src/assets/img/brand/') or
@@ -1003,7 +1007,29 @@ def changed_outputs(commit, only=(), *, names=None, base=None, missing=None):
             outputs.add((audience_page, audience_rel))
             outputs.add((bundle, bundles[0]))
             outputs.add((route_bundle, route_bundles[0]))
+    # Legacy /schedule.html must mirror the fresh /schedule build, never the stale
+    # dist/schedule.html that older builds left behind.
+    schedule_dir = DIST_ROOT / 'schedule' / 'index.html'
+    if any(rel == 'schedule.html' for _, rel in outputs) and schedule_dir.is_file():
+        outputs = {item for item in outputs if item[1] != 'schedule.html'} | {(schedule_dir, 'schedule.html')}
     return sorted(outputs, key=lambda item: (1 if item[1].endswith('.html') else 0, item[1]))
+
+
+def redirected_outputs():
+    """Deploy-relative paths whose URL is a 301 in url-dispositions; they have no page to upload."""
+    path = ROOT / 'src' / '_data' / 'url-dispositions.json'
+    try:
+        records = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return set()
+    result = set()
+    for record in records if isinstance(records, list) else []:
+        if record.get('action') != 'redirect_301':
+            continue
+        url_path = re.sub(r'^https?://[^/]+', '', record.get('url', '')).strip('/')
+        if url_path:
+            result.add(url_path if url_path.endswith('.html') else f'{url_path}/index.html')
+    return result
 
 def connect(cfg):
     client = paramiko.SSHClient(); client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
