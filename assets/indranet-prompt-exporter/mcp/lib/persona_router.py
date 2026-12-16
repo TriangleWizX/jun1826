@@ -76,6 +76,21 @@ def _digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
+# Author contact addresses are byline metadata, not prompt content. Exports may have
+# them redacted while the mirror keeps them, so copies are compared without them.
+_EMAIL = re.compile(r"\[email removed\]|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*")
+
+
+def _without_emails(value):
+    if isinstance(value, str):
+        return _EMAIL.sub("", value)
+    if isinstance(value, list):
+        return [_without_emails(v) for v in value]
+    if isinstance(value, dict):
+        return {k: _without_emails(v) for k, v in value.items()}
+    return value
+
+
 def _source_type(record):
     """Distinguish executable persona prompts from app introductions."""
     declared = record.get("type")
@@ -132,7 +147,7 @@ def load_profiles(exports_dir, *, only_uuid=None, routing_evidence=None, mirror_
         retained = []
         for record, source in records:
             current = mirror_records.get(_uuid(record))
-            if current is None or current["text"] != record.get("text"):
+            if current is None or _without_emails(current["text"]) != _without_emails(record.get("text")):
                 retained.append((record, source))
         records = retained + [(record, "mirror:index.html") for record in mirror_records.values()]
     grouped = {}
@@ -151,7 +166,7 @@ def load_profiles(exports_dir, *, only_uuid=None, routing_evidence=None, mirror_
         if only_uuid is not None and uid != only_uuid:
             continue
         record = variants[0][0]
-        hashes = {_digest({k: p.get(k) for k in fields}) for p, _ in variants}
+        hashes = {_digest(_without_emails({k: p.get(k) for k in fields})) for p, _ in variants}
         title, body = record.get("title"), record.get("text")
         title = title if isinstance(title, str) else ""
         body = body if isinstance(body, str) else ""

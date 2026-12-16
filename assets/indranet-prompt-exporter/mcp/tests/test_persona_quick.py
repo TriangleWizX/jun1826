@@ -10,6 +10,30 @@ sys.path.insert(0, str(BASE_DIR))
 from mcp.lib.persona_quick import build_result, _print_human
 
 
+class TestAuthorEmailIndependence(unittest.TestCase):
+    """Routing must not depend on author contact emails in prompt bylines."""
+
+    def _catalog(self, export_text, mirror_text):
+        import json, tempfile
+        from mcp.lib import persona_router as router
+        uid = "0a71d6c7-0000-4000-8000-000000000001"
+        base = {"uuid": uid, "title": "Prompt Engineer - Test", "format": "Prompt", "description": "Designs system prompts."}
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "Test").mkdir()
+            (Path(tmp) / "Test" / "prompt.json").write_text(json.dumps(dict(base, text=export_text)))
+            catalog = router.load_profiles(tmp, mirror_records={uid: dict(base, text=mirror_text)})
+        return next(p for p in catalog["profiles"] if p["uuid"] == uid)
+
+    def test_redacted_export_matches_mirror_with_email(self):
+        body = "You are a prompt engineer. Improve system prompts with a clear role and output format.\nBy {}"
+        profile = self._catalog(body.format("[email removed]"), body.format("author@example.com"))
+        self.assertEqual(profile["readiness"], "ready")
+
+    def test_real_content_difference_still_conflicts(self):
+        profile = self._catalog("You are a prompt engineer. Version A.", "You are a prompt engineer. Version B.")
+        self.assertEqual(profile["readiness"], "conflicting_sources")
+
+
 class TestPersonaQuick(unittest.TestCase):
     def test_single_task_returns_ranked_persona_evidence(self):
         result = build_result("Write a Python script to parse CSV data", BASE_DIR / "exports")
