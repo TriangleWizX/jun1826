@@ -3,6 +3,27 @@
   if (!root) return;
   let schedule;
   try { schedule = JSON.parse(root.dataset.schedule); } catch { return; }
+  const introDays = new Map();
+  try {
+    const parsedIntro = JSON.parse(root.dataset.introDays || '[]');
+    if (Array.isArray(parsedIntro)) parsedIntro.forEach((entry) => { if (entry && entry.date && entry.focus) introDays.set(entry.date, entry.focus); });
+  } catch {}
+  const warriorCubsDays = new Map();
+  try {
+    const parsedWarriorCubs = JSON.parse(root.dataset.warriorCubsDays || '[]');
+    if (Array.isArray(parsedWarriorCubs)) parsedWarriorCubs.forEach((entry) => { if (entry && entry.date && entry.focus) warriorCubsDays.set(entry.date, entry.focus); });
+  } catch {}
+  const weekStrip = root.querySelector('[data-week-strip]');
+  const readRows = (value) => {
+    try {
+      const rows = JSON.parse(value || '[]');
+      return Array.isArray(rows) ? rows : [];
+    } catch { return []; }
+  };
+  const festivities = new Map(readRows(root.dataset.festivusDays).map(({date, focus}) => [date, focus]));
+  const schoolClosures = new Set(readRows(root.dataset.scheduleExceptions)
+    .filter((item) => item.status === 'closed' || /snow|school (?:is )?closed/i.test([item.label, item.reason, item.note].join(' ')))
+    .map((item) => item.date));
   const days = root.querySelector('[data-calendar-days]');
   const mobileDays = root.querySelector('[data-calendar-mobile-days]');
   const title = root.querySelector('[data-calendar-month]');
@@ -27,8 +48,31 @@
     if (text !== undefined) element.textContent = text;
     return element;
   };
-  const name = (item) => item.label || item.publicLabel || (item.format === 'Bootcamp' ? 'Alley Bootcamp' : `${item.audience === 'Youth/Teen' ? 'Kids and teens' : item.audience} ${item.format}`);
+  const name = (item) => item.label || item.publicLabel || (item.format === 'Bootcamp' ? 'Alley Bootcamp' : `${item.audience === 'Youth/Teen' ? 'Warrior Wildcats' : item.audience} ${item.format}`);
   const kind = (item) => item.format === 'Bootcamp' ? 'bootcamp' : item.audience === 'Women' ? 'women' : item.publicLabel === 'White Belt Foundations' ? 'foundations' : item.audience === 'Youth/Teen' ? 'youth' : item.audience ? 'adult' : 'special';
+  const classHref = (item) => item.programUrl || (item.format === 'Bootcamp' ? '/alley-bootcamp/' : item.audience === 'Women' ? '/womens-jiu-jitsu-tannersville.html' : item.audience === 'Youth/Teen' ? '' : item.audience === 'Adult' ? '/bjj-classes/adults-tannersville-ny/' : '');
+  const className = (item, className = 'ss-calendar-class-link') => {
+    if (item.audience === 'Youth/Teen') {
+      const group = make('span', `${className} ss-calendar-class-link-group`);
+      const label = name(item);
+      const audienceText = 'Kids and teens';
+      const audienceAt = label.indexOf(audienceText);
+      const kidsLink = make('a', '', 'Kids');
+      kidsLink.href = '/bjj-classes/kids-tannersville-ny/';
+      const teensLink = make('a', '', 'Teens');
+      teensLink.href = '/bjj-classes/teens-tannersville-ny/';
+      if (audienceAt >= 0) {
+        group.append(document.createTextNode(label.slice(0, audienceAt)), kidsLink, document.createTextNode(' and '), teensLink, document.createTextNode(label.slice(audienceAt + audienceText.length)));
+      } else {
+        group.append(document.createTextNode(`${label} (`), kidsLink, document.createTextNode(' and '), teensLink, document.createTextNode(')'));
+      }
+      return group;
+    }
+    const href = classHref(item);
+    const link = href ? make('a', className, name(item)) : make('span', '', name(item));
+    if (href) link.href = href;
+    return link;
+  };
   const isUpcoming = (slot, date) => {
     const match = String(slot.time || '').match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
     if (!match) return false;
@@ -47,10 +91,31 @@
     if (closed) return [{ ...closed, label: `${closed.label} · Closed`, time: '' }];
     const special = schedule.specialEvents.filter((item) => item.date === key);
     if (special.length) return special.map((item) => ({ ...item, time: item.time || 'Text Sandy for time' }));
-    const regular = key >= schedule.season.effectiveDate ? schedule.groupClasses.filter((item) => item.active && item.dayOrder === date.getUTCDay()) : [];
-    return [...regular, ...schedule.datedClasses.filter((item) => item.date === key)].sort((a, b) => {
+    const regular = key >= schedule.season.effectiveDate ? schedule.groupClasses.filter((item) => item.active && item.dayOrder === date.getUTCDay() && (!item.effectiveFrom || key >= item.effectiveFrom)) : [];
+    const slots = [...regular, ...schedule.datedClasses.filter((item) => item.date === key)].sort((a, b) => {
       const minutes = (item) => { const match = item.time.match(/(\d+):(\d+)\s*(AM|PM)/); return match ? (+match[1] % 12 + (match[3] === 'PM' ? 12 : 0)) * 60 + +match[2] : 0; };
       return minutes(a) - minutes(b);
+    });
+    const janDate = key.startsWith('2027-01-') ? format(date, { month: 'short', day: 'numeric' }) : undefined;
+    const introFocus = janDate ? introDays.get(janDate) : undefined;
+    const warriorCubsFocus = janDate ? warriorCubsDays.get(janDate) : undefined;
+    const festivitiesFocus = key.startsWith('2026-12-') ? festivities.get(format(date, { month: 'short', day: 'numeric' })) : undefined;
+    if (!introFocus && !warriorCubsFocus && !festivitiesFocus) return slots;
+    return slots.map((slot) => {
+      if (festivitiesFocus && slot.audience === 'Adult' && slot.format !== 'Bootcamp' && slot.format !== 'Open Mat') {
+        const timing = date.getUTCDay() === 6 ? root.dataset.festivusSaturdayTime : root.dataset.festivusAdultTime;
+        const parts = timing?.match(/^(\d{1,2})(?::(\d{2}))? to (\d{1,2})(?::(\d{2}))? (AM|PM)$/);
+        const time = parts ? `${parts[1]}:${parts[2] || '00'} ${parts[5]}` : slot.time;
+        const endTime = parts ? `${parts[3]}:${parts[4] || '00'} ${parts[5]}` : slot.endTime;
+        return { ...slot, label: 'Festivus open mat', programUrl: '/festivus', focus: festivitiesFocus, time, endTime };
+      }
+      if (introFocus && slot.audience === 'Adult' && slot.format !== 'Bootcamp') {
+        return { ...slot, focus: introFocus, format: date.getUTCDay() === 4 ? 'No-Gi' : 'Gi', publicLabel: 'Intro to BJJ', programUrl: '/white-belt-foundations/#intro-january-title', time: '6:00 PM', endTime: '7:00 PM' };
+      }
+      if (warriorCubsFocus && slot.audience === 'Youth/Teen') {
+        return { ...slot, focus: warriorCubsFocus, programUrl: '/bjj-classes/kids-tannersville-ny/#warrior-cubs-title' };
+      }
+      return slot;
     });
   };
   const nextClass = () => {
@@ -66,16 +131,11 @@
     const { date, slot } = upcoming;
     const day = make('time', 'ss-next-class-date', format(date, { weekday: 'long', month: 'long', day: 'numeric' }));
     day.dateTime = iso(date);
-    nextClassDetails.append(day, make('strong', 'ss-next-class-time', slot.endTime ? `${slot.time}–${slot.endTime}` : slot.time), make('span', 'ss-next-class-name', name(slot)));
-    if (slot.programUrl) { const link = make('a', '', 'View class plan'); link.href = slot.programUrl; nextClassDetails.append(link); }
+    nextClassDetails.append(day, make('strong', 'ss-next-class-time', slot.endTime ? `${slot.time}–${slot.endTime}` : slot.time), className(slot, 'ss-next-class-name ss-calendar-class-link'));
     const href = bookingHref(slot, date);
     if (href) { const link = make('a', 'ss-class-booking-link', 'Plan a free visit for this class'); link.href = href; nextClassDetails.append(link); }
   };
   const onDateKeydown = (event, date) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      if (!event.currentTarget.classList.contains('ss-month-mobile-date')) select(date);
-      return;
-    }
     if (event.key === 'PageUp' || event.key === 'PageDown') { event.preventDefault(); shiftMonth(event.key === 'PageUp' ? -1 : 1, true); return; }
     const moves = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -date.getUTCDay(), End: 6 - date.getUTCDay() };
     if (!(event.key in moves)) return;
@@ -107,17 +167,68 @@
     if (!slots.length) entries.append(make('p', 'ss-month-mobile-rest', 'Rest day'));
     for (const slot of slots) {
       const item = make('div', `ss-month-mobile-class is-${kind(slot)}`);
-      item.append(make('strong', '', slot.endTime ? `${slot.time}–${slot.endTime}` : slot.time), make('span', '', name(slot)));
+      item.append(make('strong', '', slot.endTime ? `${slot.time}–${slot.endTime}` : slot.time), className(slot));
       if (slot.focus) item.append(make('small', '', slot.focus));
       if (slot.ages) item.append(make('small', '', `Ages ${slot.ages} · ${slot.format}`));
       if (slot.note) item.append(make('small', '', slot.note));
-      if (slot.programUrl) { const link = make('a', '', 'View class plan'); link.href = slot.programUrl; item.append(link); }
       const href = bookingHref(slot, date);
       if (href) { const link = make('a', 'ss-class-booking-link', 'Plan a free visit for this class'); link.href = href; item.append(link); }
       entries.append(item);
     }
     card.append(entries);
     return card;
+  };
+  const motion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+  let renderedWeek;
+  const dayOffset = (date, offset) => civil(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + offset);
+  const renderWeek = (date) => {
+    if (!weekStrip) return;
+    const monday = dayOffset(date, -((date.getUTCDay() + 6) % 7));
+    const weekKey = iso(monday);
+    if (renderedWeek !== weekKey) {
+      renderedWeek = weekKey;
+      const cells = Array.from({length: 7}, (_, offset) => {
+        const day = dayOffset(monday, offset);
+        const key = iso(day);
+        const isToday = key === iso(today);
+        const cell = make('button', 'ss-week-day');
+        cell.type = 'button';
+        cell.dataset.weekDate = key;
+        if (isToday) cell.setAttribute('aria-current', 'date');
+        cell.append(make('strong', 'ss-week-date', format(day, {weekday: 'short', month: 'short', day: 'numeric'})));
+        const slots = classes(day);
+        if (!slots.length) cell.append(make('span', 'ss-week-chip is-special', 'Rest day'));
+        for (const slot of slots) {
+          const label = slot.audience === 'Youth/Teen' && slot.focus ? `Warrior Cubs: ${slot.focus}` : name(slot);
+          const focus = slot.focus && slot.audience !== 'Youth/Teen' ? slot.focus : '';
+          const snow = kind(slot) === 'youth' && schoolClosures.has(key) ? 'School closed' : '';
+          cell.append(make('span', `ss-week-chip is-${kind(slot)}`, [label, slot.time, focus, snow].filter(Boolean).join(' · ')));
+        }
+        if (isToday && slots.some((slot) => slot.time)) {
+          const next = slots.find((slot) => isUpcoming(slot, day));
+          cell.append(make('span', 'ss-week-next', next ? `Next class today: ${next.time} ${name(next)}` : 'Classes done today'));
+        }
+        cell.addEventListener('click', () => {
+          if (day.getUTCMonth() !== month.getUTCMonth() || day.getUTCFullYear() !== month.getUTCFullYear()) {
+            selected = day;
+            month = civil(day.getUTCFullYear(), day.getUTCMonth(), 1);
+            render();
+          } else {
+            select(day);
+          }
+          root.querySelector('[data-calendar-selected]').scrollIntoView({block: 'start', behavior: motion()});
+        });
+        return cell;
+      });
+      weekStrip.replaceChildren(...cells);
+    }
+    for (const cell of weekStrip.children) {
+      const active = cell.dataset.weekDate === iso(date);
+      cell.setAttribute('aria-pressed', String(active));
+      if (active && isPhone()) {
+        weekStrip.scrollTo({left: cell.offsetLeft - weekStrip.offsetLeft, behavior: motion()});
+      }
+    }
   };
   const select = (date, toggleDetails = false) => {
     const dateKey = iso(date);
@@ -126,17 +237,20 @@
       ? null
       : dateKey;
     selected = date;
+    renderWeek(date);
     root.querySelector('[data-calendar-selected-title]').textContent = format(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
     const slots = classes(date);
     const cardFragment = document.createDocumentFragment();
     if (!slots.length) cardFragment.append(make('p', '', 'Rest day. Pick a class date above.'));
+    if (date.getUTCDay() === 6 && dateKey >= '2026-12-12' && slots.length) {
+      cardFragment.append(make('p', 'small text-muted mb-2', 'Doors open 8:45 AM. Coffee is on.'));
+    }
     for (const slot of slots) {
       const card = make('article', `ss-selected-class is-${kind(slot)}`);
-      card.append(make('strong', '', slot.endTime ? `${slot.time}–${slot.endTime}` : slot.time), make('span', '', name(slot)));
+      card.append(make('strong', '', slot.endTime ? `${slot.time}–${slot.endTime}` : slot.time), className(slot));
       if (slot.focus) card.append(make('small', '', slot.focus));
       if (slot.ages) card.append(make('small', '', `Ages ${slot.ages} · ${slot.format}`));
       if (slot.note) card.append(make('small', '', slot.note));
-      if (slot.programUrl) { const link = make('a', '', 'View class plan'); link.href = slot.programUrl; card.append(link); }
       const href = bookingHref(slot, date);
       if (href) { const link = make('a', 'ss-class-booking-link', 'Plan a free visit for this class'); link.href = href; card.append(link); }
       cardFragment.append(card);
@@ -158,8 +272,22 @@
     selected = civil(month.getUTCFullYear(), month.getUTCMonth(), Math.min(selected.getUTCDate(), civil(month.getUTCFullYear(), month.getUTCMonth() + 1, 0).getUTCDate()));
     render(focus);
   };
+  const MONTH_TITLES = [
+    'Joint-Lock January',
+    'Footlock February',
+    'Mount March',
+    'Arm-Drag April',
+    'Mat-Return May',
+    'Jiu-Jitsu June',
+    'Judo July',
+    'Ankle-Lock August',
+    'Side-Control September',
+    'Open-Guard October',
+    'Kneecut November',
+    'Defense December',
+  ];
   const render = (focus = false) => {
-    title.textContent = format(month, { month: 'long', year: 'numeric' });
+    title.textContent = `${MONTH_TITLES[month.getUTCMonth()]} ${month.getUTCFullYear()}`;
     const fragment = document.createDocumentFragment();
     const mobileFragment = document.createDocumentFragment();
     let currentRow = null;
@@ -185,14 +313,16 @@
       if (iso(date) === iso(today)) button.setAttribute('aria-current', 'date');
       content.append(button);
       for (const slot of slots) {
+        const item = make('div', `ss-date-class is-${kind(slot)}`);
+        item.append(make('strong', '', slot.endTime ? `${slot.time}–${slot.endTime}` : slot.time), className(slot));
         const href = bookingHref(slot, date);
-        const card = make(href ? 'a' : 'span', `ss-date-class is-${kind(slot)}${href ? ' ss-date-class-link' : ''}`);
         if (href) {
-          card.href = href;
-          card.title = `Plan a free visit for ${name(slot)} on ${format(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}`;
+          const link = make('a', 'ss-class-booking-link', 'Plan a free visit');
+          link.href = href;
+          link.title = `Plan a free visit for ${name(slot)} on ${format(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}`;
+          item.append(link);
         }
-        card.append(make('strong', '', slot.endTime ? `${slot.time}–${slot.endTime}` : slot.time), make('span', '', name(slot)));
-        content.append(card);
+        content.append(item);
       }
       button.addEventListener('click', () => select(date));
       button.addEventListener('keydown', (event) => onDateKeydown(event, date));
