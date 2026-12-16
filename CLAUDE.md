@@ -1,3 +1,32 @@
+@AGENTS.md
+
+# Claude Code notes
+
+AGENTS.md (imported above) is the shared source of truth for Codex, agy and Claude.
+Put project rules there. Keep this file for Claude-only differences.
+
+## Codex/agy mechanics that do not exist in Claude Code
+
+- **Persona routing hook**: AGENTS.md refers to the Codex `UserPromptSubmit` hook in `~/.codex/hooks.json`. That hook does not run in Claude Code. Treat it as "hook unavailable" and use the fallback AGENTS.md describes: run `python3 /home/twizss/Documents/Indranet/router/mcp/lib/persona_router_cli.py <message|plan|goal|review>` once when persona routing is called for.
+- **`.agents/skills/<name>/SKILL.md`** are not Claude Code skills and do not show up in the Skill tool. When a task matches one, Read its SKILL.md and apply it by hand.
+- **`<!-- GOAL_COMPLETE -->`** and other Codex goal markers do nothing here. In Claude Code, a `/goal` finishes when its condition is met.
+- **Subagents**: the "one orchestrator, one worktree per worker" swarm rule maps to the Agent tool with `isolation: "worktree"` (or EnterWorktree). Never let workers share write paths.
+
+## Build, test, deploy (from package.json and README)
+
+- Eleventy: `src/` → `dist/`. Edit `src/`; `dist/` is generated output. `src/assets/` is the only canonical asset tree. The root-level page folders (`bjj-classes/`, `blog/`, …) are legacy copies, so check which file is live before you edit one.
+- `rtk npm run dev` gives a local preview on :8000. `rtk npm run build` builds the site.
+- Checks (all optional under the owner release policy; pick the ones that fit the change): `rtk npm run qa:volatile-facts` (always run this after schedule, price or address edits), `qa:schedule`, `validate:fast`, `validate` (includes Playwright), `test:ads`.
+- Deploy: `npm run deploy` → `scripts/deploy-release.py`. Production changes still need confirmation unless the user says otherwise.
+
+## Handoff state (2026-12-16)
+
+- `checkpoint/agy-codex-2026-12-16` is a snapshot of everything agy and Codex left uncommitted in the main checkout (tracked edits plus untracked files under 5 MB). It was integrated onto `origin/main` on 2026-12-16. Where both sides changed the same file, origin's newer Saturday schedule won, matching `vibe-editing/brand/schedule-authority.json`.
+- That checkout had fallen 75 commits behind `origin/main`, because Codex also commits from `~/.codex/worktrees/`. Run `git fetch` and check `git status -sb` before starting work.
+- 49 untracked files over 5 MB (about 3 GB of raw `.mp4` footage in `assets/`, plus zips) are **not** in the checkpoint. Keep them out of git.
+- Older handoff notes live in the repo root. Read them when the task touches their area: `CODEX-HANDOFF.md`, `AGY-HANDOFF-AUDIT-2026-09-17.md`, `NEXT-ACTIONS-PLAN.md`, `NEXT-ACTIONS-FIXES-AND-IMPROVEMENTS.md`, `PRE-EXISTING-TEST-FAILURES.md`, `tools/ads/CODEX-HANDOFF-ADS.md`, `docs/styling-workstreams/WORKSPACE-CLEANUP.md`.
+- Git stashes `stash@{0..5}` and about 14 prunable `/tmp/ws*` worktrees from earlier Codex sessions still exist. Don't drop or prune them without asking.
+
 <!-- rtk-instructions v2 -->
 # RTK (Rust Token Killer) - Token-Optimized Commands
 
