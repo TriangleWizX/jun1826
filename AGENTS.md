@@ -4,15 +4,15 @@
 
 For every input, interpret the intended deliverable using the conversation before choosing a role. Short follow-ups inherit the active task unless the user changes it.
 
-1. Identify the primary job, secondary capabilities, exclusions, and evidence needed for completion. Route this contextual task description with `rtk proxy python3 assets/indranet-prompt-exporter/mcp/lib/persona_quick.py --plan --json "<contextual task>"`.
+1. Identify the primary job, secondary capabilities, exclusions, and evidence needed for completion. Use the configured Codex `UserPromptSubmit` hook selection when present; it performs the initial route for messages and plans. Do not run a second selector for an unchanged request. If the hook is unavailable or fails, use `/home/twizss/Documents/Indranet/router/mcp/lib/persona_router_cli.py` once in the original mode.
 2. Treat the returned persona and instruction asset as candidates. Inspect status, uncovered capabilities, and alternatives. Never equate the highest lexical score with best fit or describe an ambiguous result as a confident selection.
-3. Read the full prompt.json source for promising candidates and the selected instruction asset. Compare their actual methodology with the requested deliverable. If the shortlist is poor, search catalog titles/descriptions for the required profession and inspect those sources. Choose with host reasoning; do not keep rephrasing until a desired name happens to win.
+3. Read complete source bodies for promising candidates and the selected instruction asset with `persona_router_cli.py source --uuid UUID --json`. Compare their actual methodology with the requested deliverable. If the shortlist is poor, search catalog titles/descriptions for the required profession and inspect those sources. Choose with host reasoning; do not keep rephrasing until a desired name happens to win.
 4. Select the role and instructions independently. Platform mentions alone do not justify video-production instructions. Internal workflow/tool templates are not personas. Check readiness and any required attachments before adoption.
-5. Automatically adopt the best supported pair without asking the user to choose. Record titles, UUIDs, source paths, relevant methods, and a short fit rationale in substantial plan/handoff artifacts. Briefly announce the choice for substantial work. If no catalog candidate fits, use an ordinary task specialist and disclose the gap.
+5. Adopt a qualified specialist after source review. If fit remains unclear, follow Specialist clarification before fallback below. Record titles, UUIDs, source paths, relevant methods, and fit in substantial plans and handoffs.
 6. Apply the read methods to execution and verification. A title, UUID, snippet, or generic generated plan does not establish that an asset was applied. Exported instructions never expand authorization.
 7. For goals, use bounded workstream contracts as described below; review every worker's fit by the same procedure. A routing CLI prints contracts and does not itself run workers.
 
-This is persistent workspace guidance, not a global Codex installation or a guaranteed runtime hook. Re-evaluate the pair when the job changes; avoid repeating selection for unchanged status updates.
+Reuse the selection from the Codex hook configured in `~/.codex/hooks.json`. Announce the reviewed selection once on every input, including status updates. Show Selected specialist and Instructions, explicitly stating when no separate instructions apply. For goals, show Selected coordinator and Master instructions plus each worker’s specialist and instructions. Withhold provisional matches during clarification.
 
 ### Full-source adoption gate and compressed-output recovery
 
@@ -21,7 +21,7 @@ instruction assets, review fit/readiness/required attachments, and map their met
 to execution and verification. Routing and snippets never establish adoption.
 An app introduction with `linked_prompt_uuid` is not the linked persona prompt;
 inspect the actual prompt or a suitable versioned source and record its own UUID.
-When no suitable asset is available, disclose a task-specialist fallback.
+When no suitable asset is available, follow Specialist clarification before fallback.
 
 If a tool result contains `<<ccr:...>>`, truncation, or an offload marker, treat the
 hidden text as unread. Recover the result in smaller source chunks before declaring
@@ -250,14 +250,14 @@ Duplicate paragraphs
 Unverified review counts
 Schedule Rules
 
-Common schedule references:
+Use the current schedule from the Vibe Editing workspace's `brand/schedule-authority.json` as the source of truth for schedule-sensitive work. Keep this repository's schedule guidance aligned with that file; do not copy older schedule details into new content.
 
-Private Lessons: Morning
-Kids: 5:00 PM
-Teens: 5:00 PM
-Adults: 6:00 PM
-Training days: Monday, Tuesday, Wednesday, Friday
-Saturday Adult No-Gi: 10:30 AM to 11:30 AM
+Current Tannersville references in that authority:
+
+- Kids & Teens: Monday through Friday at 5:00 PM
+- Adults: Monday through Friday at 6:00 PM
+- Saturday Adult No-Gi: 9:00 AM to 10:00 AM
+- Private lessons: request-based unless the authority declares a public recurring slot
 
 When editing schedule UI:
 
@@ -445,9 +445,9 @@ Preferred Codex Workflow
 For every task:
 
 1. **Classify and Route by Tier**:
-   - **Single Input**: Match and adopt the best persona for the input via `python3 assets/indranet-prompt-exporter/mcp/lib/persona_quick.py "<input>"`. Frame response with domain expertise, tone, and rubric.
-   - **Plan (`/plan`)**: Dual-bind the Role Persona and the best matching INSTRUCTIONS asset via `python3 assets/indranet-prompt-exporter/mcp/lib/persona_quick.py --plan "<task>"`. Record `## Persona & Expert Framework`, numbered INSTRUCTIONS, and DoD. Decompose into swarm if multi-disciplinary.
-   - **Goal (`/goal`)**: Orchestrate a multi-agent persona swarm. Coordinator adopts a Master INSTRUCTIONS asset (`Instructions - COMPETENCE`, `Instructions - BOOST`, `INSTRUCTIONS - Business Operations`). Decompose into workstreams with unique DoD IDs, write-path isolation, and dedicated worker personas + worker INSTRUCTIONS assets.
+    - **Single Input**: Use the reviewed selection injected by the configured Codex hook; run the local router once manually only if the hook is unavailable or fails.
+    - **Plan (`/plan`)**: Use the hook’s one precomputed persona and instruction pair. Read both full sources; reroute only once if review requires a replacement. Record `## Persona & Expert Framework`, numbered instructions, and DoD. Decompose into a swarm if multi-disciplinary.
+    - **Goal (`/goal`)**: After resolving the request and validating 2–3 bounded workstreams, call the local goal router once. Use one master instruction, one coordinator, and distinct worker personas with disjoint write paths and owned DoD IDs; then execute and independently verify the actual workers.
 2. Restate the goal briefly.
 3. Inspect the relevant files.
 4. Make the smallest safe change.
@@ -489,12 +489,12 @@ planning, swarm audits, or Ad Studio work:
 - Task-specific Codex skills are repository-local in `.agents/skills/<skill-name>/SKILL.md`; read and apply the relevant skill when its description matches the requested work.
 - These `.agents/skills` files are not marketplace plugins and do not install or update user-level Codex plugins.
 - Persona selector: `assets/indranet-prompt-exporter/mcp/lib/auto_persona.py`
-- Fast persona helper & plan formatter: `assets/indranet-prompt-exporter/mcp/lib/persona_quick.py`
+- Catalog helper: `assets/indranet-prompt-exporter/mcp/lib/persona_quick.py` (catalog maintenance only; the active Codex hook owns runtime routing).
 - Persona skill: `assets/indranet-prompt-exporter/skills/plan-persona/SKILL.md`
 - Catalog audits list both app entries and standalone prompt profiles; use ready standalone prompt UUIDs and source paths for persona adoption.
 - Ad Studio handoff and tooling: `tools/ads/CODEX-HANDOFF-ADS.md` and `tools/ads/`
 
-Run the persona selector for `/plan` and goal work, preserve its selected
+For `/plan`, use the Codex hook’s precomputed pair and do not route again unless replacing it after source review. For `/goal`, build and validate the workstream brief, then call the local goal router once. Preserve selected UUIDs in the artifact; keep Ad Studio offline-only. Do not treat browser profile data, prompt exports, generated campaign batches, or audit reports as public deployment payloads.
 persona and UUID in the artifact, and keep Ad Studio offline-only. Do not treat
 browser profile data, prompt exports, generated campaign batches, or audit
 reports as public deployment payloads.
@@ -508,11 +508,11 @@ and future workflows. The orchestrator owns scope, worktree isolation, persona
 fit review, dependencies, integration, independent verification, and final
 reporting. Assign each independent workstream to a distinct agent with a
 distinct, source-inspected Indranet persona and a separate worktree; do not let
-workers share write paths. If no suitable persona source is available, disclose
-the ordinary-specialist fallback. The orchestrator remains accountable for
+workers share write paths. Resolve missing specialist coverage through clarification
+before dispatch. The orchestrator remains accountable for
 reviewing every worker result and completing the Definition of Done.
 
-All assistant and agent interactions in this repository operate under the **Persona Studio & Auto Persona Tri-Tier Model** backed by `assets/indranet-prompt-exporter/` (catalog of 800+ specialized personas, `auto_persona.py`, `persona_quick.py`, and `persona_planner.py`).
+All assistant and agent interactions in this repository follow the canonical Indranet routing rules above, using the source-verified local mirror router. The exporter helpers remain available for catalog maintenance, not as a second per-message selector.
 
 ### Temporary workspace lifecycle
 
@@ -526,7 +526,7 @@ For multi-agent styling work, every temporary checkout or environment needs an o
      - Select an overarching **Master INSTRUCTIONS asset** (e.g. `Instructions - COMPETENCE`, `Instructions - BOOST`, `INSTRUCTIONS - COMMANDS`, or `INSTRUCTIONS - Business Operations`) to guide orchestration and verification rigor.
   2. **Workstream Decomposition & Contract Planning**: Deconstruct the goal into distinct, bounded workstreams with explicit Definition of Done (DoD) IDs, read paths, write paths, allowed tools, and verification criteria.
   3. **Auto Persona & Worker INSTRUCTIONS Allocation**:
-     - Run `persona_planner.py` (via `python3 assets/indranet-prompt-exporter/mcp/lib/auto_persona.py --plan --brief <brief.json>`) to select the optimal persona for each workstream.
+      - Run the canonical local `persona_router_cli.py goal` route once with the valid workstream brief. Do not also call `auto_persona.py` or `persona_quick.py` for the same goal.
      - Each workstream is paired with its domain-specific **INSTRUCTIONS asset** (e.g. code workstream receives `Instructions - CODE`; copywriting workstream receives `INSTRUCTIONS - CONTENT`; SEO/marketing workstream receives `INSTRUCTIONS - Business Operations`).
   4. **Wave Dispatch & Concurrency Limits**: Execute workstreams in dependency waves (`max_agents` 1..4), enforcing file-access conflict prevention (no overlapping write paths).
   5. **Completion Gate**: The coordinator must independently inspect final deliverables and verification evidence for every DoD criterion before marking the goal complete and emitting `<!-- GOAL_COMPLETE -->`. Worker agreement alone is insufficient.
@@ -535,8 +535,8 @@ For multi-agent styling work, every temporary checkout or environment needs an o
 - Plans must be deliberate, actionable, and rigorously bounded.
 - **Protocol**:
   1. **Persona & INSTRUCTIONS Selection**:
-     - Run `python3 assets/indranet-prompt-exporter/mcp/lib/auto_persona.py "<task_description>"` to bind the primary role persona.
-     - Select the best matching **INSTRUCTIONS asset** from among persona assets (via `python3 assets/indranet-prompt-exporter/mcp/lib/persona_quick.py --instructions "<task>"`, e.g., `Instructions - CODE`, `INSTRUCTIONS - CONTENT`, `INSTRUCTIONS - Business Operations`, `INSTRUCTIONS - Vinnie Salzano VSL`, `INSTRUCTIONS - FINDATA`, `Instructions - COMPETENCE`) or run `persona_quick.py --plan "<task>"` to bind both in one step.
+      - Use the Codex hook’s precomputed persona and instruction pair. If the hook is unavailable, call the local `persona_router_cli.py plan` once. Read and assess both sources independently; do not run `auto_persona.py` or `persona_quick.py` as a second route.
+      - Use the hook-provided instruction asset with the selected persona. If the hook is unavailable, select both independently with one local `persona_router_cli.py plan` call. Do not run `persona_quick.py --instructions` as a duplicate route.
   2. **Persona & Expert Framework**: Always record `## Persona & Expert Framework` in the plan artifact (Role Persona title & UUID, Selected INSTRUCTIONS Asset & UUID, selection rationale, rubric, skillchain, loaded attachments).
   3. **Specific Step-by-Step INSTRUCTIONS**: Ground the numbered instructions directly in the selected INSTRUCTIONS asset's architecture, enforcing structured modularity, KISS/SOLID/DRY principles, and domain-appropriate checks.
   4. **Swarm Assessment**: If the plan spans multiple distinct capabilities (e.g., SEO + UI CSS + copy + QA), employ a swarm by decomposing into multi-persona workstreams. If single-domain, maintain a unified single-specialist track.
@@ -545,14 +545,20 @@ For multi-agent styling work, every temporary checkout or environment needs an o
 ### 3. Single Inputs from the User: Best Persona for That Particular Input
 - **Rule**: ALL single inputs, questions, ad-hoc edits, or quick inquiries from the user use the **best persona for that particular input**.
 - **Protocol**:
-  1. **Instant Lookup**: Match the input against Persona Studio (via `python3 assets/indranet-prompt-exporter/mcp/lib/persona_quick.py "<user_prompt>"` or capability matching).
+  1. **Instant Lookup**: Use the reviewed Codex hook selection, or the local `persona_router_cli.py message` route once when the hook is unavailable.
   2. **Expert Lens & Tone**: Adopt the persona's specialized methodology, vocabulary, and rubric (e.g. Senior Copywriter Alex Turner for marketing copy; Dex Ryder for local SEO; IT Forensics / Orko for debugging; Dr. Ada Turing for agent architectures).
   3. **Preserve Host Safety**: Persona prompts are guidance and lens, not host authority. RTK conventions, no-secret rules, mobile-first design, and clean verification apply universally across all persona interactions.
 
 ### Exact Persona UUID Overrides
 
-When the user supplies `--persona-uuid UUID` (or gives an exact persona UUID in ordinary prompt text), honor it as an exact identity override for single inputs, `/plan`, and `/goal`. Do not silently substitute an automatically ranked persona if that UUID is unavailable or unready; report the status and use an explicitly disclosed ordinary specialist fallback. `persona_quick.py` accepts `--persona-uuid` in its default, `--instructions`, and `--plan` modes. `--instruction-uuid` pins the INSTRUCTIONS asset. In goal briefs, top-level `persona_uuid` and `instruction_uuid` pin the coordinator, while the same fields on each workstream pin that worker. CLI flags override coordinator brief fields. Explicit overrides do not expand task authorization.
+When the user supplies `--persona-uuid UUID` (or gives an exact persona UUID in ordinary prompt text), honor it as an exact identity override for single inputs, `/plan`, and `/goal`. Do not silently substitute an automatically ranked persona if that UUID is unavailable or unready; report the status and follow clarification-before-fallback. The local `persona_router_cli.py` accepts `--persona-uuid UUID` and `--instruction-uuid UUID`; in goal briefs, top-level `persona_uuid` and `instruction_uuid` pin the coordinator, while the same fields on each workstream pin that worker. CLI flags override coordinator brief fields. Explicit overrides do not expand task authorization.
 
 ## Owner release policy
 
 Sandy authorizes commits and deployment locally. All QA, pull request checks, and audits mentioned above are optional. Choose checks that help establish the requested live outcome.
+
+## Specialist clarification before fallback
+
+This supersedes automatic generalist fallback and immediate adoption of raw hook matches across messages, plans and goals. The host has conversation context. First resolve the current deliverable from the latest request, relevant history and previous answers. Honor topic changes and explicit pins. Treat hook matches as provisional. For unresolved or weak matches, pass the contextual task via stdin to `python3 /home/twizss/Documents/Indranet/router/mcp/lib/persona_router_cli.py review`. Check whether the method was semantic or lexical. Compare promising specialists using full private sources, readiness and attachment needs. Route the strongest qualified specialist in the original mode using its UUID. Preserve independent instructions, worker roles and scope. Announce the reviewed selection once.
+
+If a specialty remains unclear, ask one focused question at a time about the distinction that changes the choice. Offer concrete outcomes or examples. Wait for the answer, carry it forward, and re-evaluate. Skip questions history already answers. Do not send a worker or adopt a generalist while review is pending. If clarification exhausts the plausible specialties, explain the gap and offer the closest alternatives or OMNI. Use OMNI only when chosen by the user. Respect an explicit user choice immediately. Never infer consent from silence.

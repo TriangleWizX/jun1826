@@ -389,6 +389,15 @@ The hold stash now contains 427 untracked files totaling 51,757,583 bytes: `docs
 
 Raw path totals are not guaranteed disk savings because Git packs and deduplicates blobs. Superseded stash commits were dropped from the stash list; no repository-wide garbage collection was run.
 
+## Hold-stash document review — 2026-11-01
+
+Reviewed the 87 retained `docs/` paths in hold stash `65ff7e174c0086b6d7eab1ee29db099fc4eadd40` individually. The owner approved removal of only three completed approval sheets: `docs/styling-workstreams/2026-11-03-832-path-deployment-approvals.md`, `docs/styling-workstreams/2026-11-03-clean-worktree-release-approval.md`, and `docs/styling-workstreams/2026-11-03-workspace-unblock-approval.md` (13,958 raw bytes combined). Rebuilt only the stash's untracked-file tree; preserved its tracked/index parents and every other path. Verified the tree diff contains exactly those three deletions and the retained document count is 84. The hold stash reference now points to replacement commit `4a09d9e716c4d2c2495b6324ae12f9ca5a70d835`; the previous commit remains in the reflog for recovery. No garbage collection was run, so disk-space savings are not confirmed.
+
+Correction: the first replacement commit omitted Git stash's third parent. It was not applied to the working tree. The valid replacement is `633b3416b047ec973fede8c2dc21d50f9d8489f6`, with the original worktree and index parents and a new third parent for the filtered untracked tree. Verification against the original untracked tree shows exactly the three approved deletions and 424 remaining paths. `refs/stash` points to this valid commit. The stash reflog still lists prior snapshots for recovery, so use immutable commit IDs when reviewing this stash; `stash@{n}` indices can shift.
+
+The owner then approved removing only `docs/styling-workstreams/full-keyboard-traversal-3/findings.json` (2,169,729 raw bytes) from that hold stash. Rebuilt the third-parent untracked tree and stash commit, preserving the original worktree/index parents and all other files. Verified the untracked tree diff contains exactly this deletion, the companion `report.md` remains, and 423 paths remain. Updated `refs/stash` to `572a7d6d4b064d75dc5bb072926e7a98d807c764`; the previous snapshot remains in the reflog. No garbage collection was run, so reclaimed disk space is unconfirmed.
+
+
 ## Historical release roots retained on owner direction
 
 | Exact path | Release evidence |
