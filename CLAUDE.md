@@ -1,9 +1,9 @@
-@AGENTS.md
+@AGENTS-CORE.md
 
 # Claude Code notes
 
-AGENTS.md (imported above) is the shared source of truth for Codex, agy and Claude.
-Put project rules there. Keep this file for Claude-only differences.
+AGENTS-CORE.md (imported above) is a lean subset of AGENTS.md, the full shared source for Codex, agy and Claude. Put project rules in AGENTS.md and mirror them into the core.
+Keep this file for Claude-only differences.
 
 ## Codex/agy mechanics that do not exist in Claude Code
 
