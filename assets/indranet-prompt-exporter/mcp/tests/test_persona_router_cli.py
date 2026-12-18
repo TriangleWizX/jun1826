@@ -6,7 +6,7 @@ import io
 import json
 from unittest.mock import patch
 from mcp.lib import persona_prompt_hook as hook
-from mcp.lib.persona_router_cli import host_catalog, main, assign_goal, public_contract, select_message
+from mcp.lib.persona_router_cli import host_catalog, main, assign_goal, public_contract, select_message, persona_pin
 from pathlib import Path
 
 from mcp.lib import persona_router
@@ -215,6 +215,26 @@ class SelectionNoticeTests(unittest.TestCase):
         for mode in ("plan", "goal"):
             self.assertIn("Generalist (generalist fallback)", selection_notice(mode, result))
             self.assertIn("Checklist", selection_notice(mode, result))
+
+
+class PersonaPinTests(unittest.TestCase):
+    def test_single_bare_uuid_remains_a_persona_pin(self):
+        chosen = "a95a4efd-7741-4f01-a6e1-44c05de2cb64"
+        self.assertEqual(persona_pin(f"Use this persona UUID: {chosen}"), chosen)
+
+    def test_multiple_cited_uuids_are_context_not_persona_pins(self):
+        coordinator = "b53a4cf8-54a2-4bdd-97de-8959031d38c1"
+        worker = "a95a4efd-7741-4f01-a6e1-44c05de2cb64"
+        instruction = "25a8fe8a-c164-4e8e-8236-3a6585bfa165"
+        prompt = f"Report cites coordinator {coordinator}, worker {worker}, and instructions {instruction}."
+        self.assertIsNone(persona_pin(prompt))
+
+    def test_explicit_persona_flag_wins_over_other_cited_uuids(self):
+        chosen = "a95a4efd-7741-4f01-a6e1-44c05de2cb64"
+        cited = "b53a4cf8-54a2-4bdd-97de-8959031d38c1"
+        self.assertEqual(persona_pin(
+            f"The report also mentions {cited}; --persona-uuid {chosen} is the requested pin."
+        ), chosen)
 
 
 if __name__ == "__main__":

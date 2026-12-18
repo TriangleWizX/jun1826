@@ -8,6 +8,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from mcp.lib import agy_preinvocation_hook as hook  # noqa: E402
+
 LIB_DIR = Path(__file__).resolve().parents[1] / "lib"
 HOOK_SCRIPT = LIB_DIR / "agy_preinvocation_hook.py"
 
@@ -25,6 +28,11 @@ def run_hook(payload: dict) -> dict:
 
 
 class AgyPreInvocationHookTests(unittest.TestCase):
+    def test_slash_command_mentions_do_not_switch_message_mode(self):
+        self.assertEqual(hook._detect_mode("The report mentions /plan and /goal."), "message")
+        self.assertEqual(hook._detect_mode("/plan validate a Python script"), "plan")
+        self.assertEqual(hook._detect_mode("/goal inspect the router"), "goal")
+
     def test_invocation_zero_injects_strict_protojson_and_deduplicates(self):
         with tempfile.TemporaryDirectory() as tmp:
             payload = {

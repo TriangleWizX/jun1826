@@ -147,7 +147,11 @@ def persona_pin(task, explicit=None):
         text = re.sub(r"--instruction-uuid(?:=|\s+)\S+", "", task)
         pins = set(re.findall(r"(?i)\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b", text.lower()))
     if len(pins) > 1:
-        raise ValueError("multiple persona UUIDs, specify one with --persona-uuid")
+        # Pasted audits and transcripts often cite several UUIDs. Only an
+        # explicit --persona-uuid flag can disambiguate those references.
+        if flags:
+            raise ValueError("multiple persona UUIDs, specify one with --persona-uuid")
+        return None
     return next(iter(pins), None)
 
 
@@ -421,8 +425,8 @@ def source_page(result, budget, offset=0, expected=None):
     """Bound serialized UTF-8 output, retaining exact Unicode character offsets."""
     body = result["asset"]["promptText"]
     digest = result["body_sha256"]
-    if not 512 <= budget <= 8192:
-        raise ValueError("page bytes must be between 512 and 8192")
+    if not 512 <= budget <= 42000:
+        raise ValueError("page bytes must be between 512 and 42000")
     if not 0 <= offset < len(body):
         raise ValueError("invalid prompt offset")
     if offset and not expected:

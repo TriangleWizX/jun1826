@@ -96,12 +96,11 @@ def build_plan_context(prompt: str, exports: Path | None = None) -> dict:
         ],
     }
     reads = [shlex.join([sys.executable, str(cli), "source", "--uuid", uid,
-                         "--json", "--page-bytes", "3000"])
+                         "--json", "--page-bytes", "42000"])
              for uid in (persona_id, instruction_id)]
     context = (REVIEW + "\nThe Codex hook has already made the single initial /plan routing call for this unchanged request. "
         "Review the persona and instructions independently using this metadata and their complete sources. Do not call "
-        "persona_quick.py or rerun the plan router for the same pair. Read each listed source command once and verify "
-        "complete paging and hashes. If source review shows weak fit, compare the listed alternatives, ask one focused "
+        "persona_quick.py or rerun the plan router for the same pair. Read every selected source through eof=true using next_offset; concatenate promptText exactly and verify the full UTF-8 SHA-256 against the first page body_sha256. If source review shows weak fit, compare the listed alternatives, ask one focused "
         "question when needed, then rerun plan at most once with exact --persona-uuid and --instruction-uuid pins for "
         "the replacement pair. Announce only the final reviewed selection_notice once. Keep source bodies private.\n"
         "Plan selection metadata: " + json.dumps(summary, ensure_ascii=False) + "\n"
@@ -153,8 +152,10 @@ def main() -> int:
         if command == "/plan" or (command != "/goal" and native_plan(event)):
             context = build_plan_context(prompt)["additionalContext"]
         elif command == "/goal":
+            goal_cli = Path(__file__).resolve().with_name("persona_router_cli.py")
+            goal_command = shlex.join([sys.executable, str(goal_cli), "goal", "--json"])
             context = (REVIEW + "\nFor /goal, build bounded workstreams from the conversation first, then call the local goal router once "
-                       "with a schema-valid brief. Do not run message or plan routing for the same goal. If the router rejects "
+                       f"with a schema-valid brief on stdin: `{goal_command} <<'INDRANET_GOAL'`, followed by the JSON object and a line containing `INDRANET_GOAL`. The CLI consumes stdin, so no brief file is needed. Do not append `-` as a positional argument. Use top-level definition_of_done entries with id and criterion. Each workstream must include a unique id, task, deliverable, contribution, verification steps, repository-relative read_paths, a unique persona_uuid, the shared instruction_uuid, and dod_ids listing the known DoD IDs it owns. Every DoD ID must be owned exactly once. Pin the coordinator persona and shared master instruction with their UUIDs. If the router rejects "
                        "the contract, fix the contract and retry once; do not dispatch workers until it returns valid selections. "
                        "Review the master instructions and every persona source, ask focused clarification before fallback, "
                        "and show the final goal selection_notice once before worker execution.")

@@ -2,6 +2,7 @@ import io
 import json
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from mcp.lib import persona_prompt_hook as hook
@@ -66,7 +67,10 @@ class PlanHookTests(unittest.TestCase):
         self.assertIn("Do not call persona_quick.py or rerun the plan router", result["additionalContext"])
         self.assertEqual(result["additionalContext"].count(f"source --uuid {PERSONA}"), 1)
         self.assertEqual(result["additionalContext"].count(f"source --uuid {INSTRUCTIONS}"), 1)
-        self.assertNotIn("promptText", result["additionalContext"])
+        self.assertIn("--page-bytes 42000", result["additionalContext"])
+        self.assertIn("eof=true", result["additionalContext"])
+        self.assertIn("full UTF-8 SHA-256", result["additionalContext"])
+        self.assertNotIn('"promptText":', result["additionalContext"])
 
     def test_unresolved_plan_does_not_select_a_fallback(self):
         with patch.object(hook.subprocess, "run", return_value=type("Run", (), {
@@ -92,6 +96,99 @@ class PlanHookTests(unittest.TestCase):
         event = json.loads(output.getvalue())
         self.assertEqual(event["hookSpecificOutput"]["hookEventName"], "UserPromptSubmit")
         self.assertEqual(event["hookSpecificOutput"]["additionalContext"], routed["additionalContext"])
+
+
+class NativePlanDetectionTests(unittest.TestCase):
+    def test_native_plan_reads_current_turn_context(self):
+        with TemporaryDirectory() as directory:
+            transcript = Path(directory) / "session.jsonl"
+            transcript.write_text(
+                json.dumps(
+                    {
+                        "type": "turn_context",
+                        "payload": {
+                            "turn_id": "plan-turn",
+                            "collaboration_mode": {"mode": "plan"},
+                        },
+                    }
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+
+            event = {"transcript_path": str(transcript), "turn_id": "plan-turn"}
+            self.assertTrue(hook.native_plan(event))
+            self.assertFalse(hook.native_plan({**event, "turn_id": "another-turn"}))
+
+    def test_native_plan_accepts_plan_permission_mode(self):
+        self.assertTrue(hook.native_plan({"permission_mode": "plan"}))
+        self.assertFalse(hook.native_plan({"permission_mode": "default"}))
+
+    def test_native_plan_user_prompt_submit_uses_plan_router(self):
+        with TemporaryDirectory() as directory:
+            transcript = Path(directory) / "session.jsonl"
+            transcript.write_text(
+                json.dumps(
+                    {
+                        "type": "turn_context",
+                        "payload": {
+                            "turn_id": "plan-turn",
+                            "collaboration_mode": {"mode": "plan"},
+                        },
+                    }
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            payload = {
+                "prompt": "Review the routing integration",
+                "transcript_path": str(transcript),
+                "turn_id": "plan-turn",
+            }
+            routed = {"additionalContext": "reviewed plan routing context"}
+            output = io.StringIO()
+            with (
+                patch("sys.stdin", io.StringIO(json.dumps(payload))),
+                patch("sys.stdout", output),
+                patch.object(hook, "build_plan_context", return_value=routed) as build,
+            ):
+                hook.main()
+
+        build.assert_called_once_with(payload["prompt"])
+        event = json.loads(output.getvalue())
+        self.assertEqual(
+            event["hookSpecificOutput"]["additionalContext"], routed["additionalContext"]
+        )
+
+
+class GoalHookTests(unittest.TestCase):
+    def test_goal_command_requests_one_local_goal_routing_call(self):
+        payload = {"prompt": "/goal Verify the Codex goal workflow"}
+        output = io.StringIO()
+        with (
+            patch("sys.stdin", io.StringIO(json.dumps(payload))),
+            patch("sys.stdout", output),
+            patch.object(hook, "build_context") as message_route,
+            patch.object(hook, "build_plan_context") as plan_route,
+        ):
+            hook.main()
+
+        message_route.assert_not_called()
+        plan_route.assert_not_called()
+        event = json.loads(output.getvalue())
+        context = event["hookSpecificOutput"]["additionalContext"]
+        self.assertIn("local goal router", context)
+        self.assertIn("do not dispatch workers", context)
+        self.assertIn("selection_notice", context)
+        self.assertIn("persona_router_cli.py goal --json", context)
+        self.assertIn("<<'INDRANET_GOAL'", context)
+        self.assertIn("no brief file is needed", context)
+        self.assertIn("append", context)
+        self.assertIn("on stdin", context)
+        self.assertIn("definition_of_done", context)
+        self.assertIn("repository-relative read_paths", context)
+        self.assertIn("dod_ids", context)
+        self.assertIn("Every DoD ID must be owned exactly once", context)
 
 
 if __name__ == "__main__":
