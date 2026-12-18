@@ -236,7 +236,7 @@ for (const page of blogPages) {
   ));
 
   if (owned.length > 0) {
-    html = html.replace(owned[0].tag, `<style id="article-delivery-inline">${css.trim()}</style>`);
+    html = html.replace(owned[0].tag, `<link rel="stylesheet" href="${href}"/>`);
     for (const l of owned.slice(1)) {
       html = html.replace(l.tag, '');
     }
